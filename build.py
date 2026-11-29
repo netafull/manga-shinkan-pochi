@@ -27,9 +27,11 @@ SITE_URL = "https://shinkan.netaful.jp"
 CNAME = "shinkan.netaful.jp"
 NAME = "マンガ新刊ポチ"
 TAGLINE = "コミック新刊の発売日を、まとめてチェック"
-DESCRIPTION = ("コミック新刊（マンガの新刊）の発売日を発売日順にまとめたサイトです。"
+DESCRIPTION = ("コミック新刊の発売日を発売日順にまとめたサイトです。"
                "小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・講談社・集英社の紙のコミックスについて、今日・今週・来週の発売をひと目で確認できます。")
 MANGA_POCHI = "https://manga.netaful.jp/"
+# 日付・月別ページの説明文の後半（出典の説明）。出版社を増やしたら社数も直す
+SOURCE_NOTE = "小学館・集英社・講談社・KADOKAWAなど9社の紙のコミックスを、出版社の発売予定とAmazonの商品情報からまとめています。"
 WEEKDAYS = "月火水木金土日"
 PUBLISHERS = {  # slug -> (表示名, 公式ページ)
     "shogakukan": ("小学館", "https://www.shogakukan.co.jp/calendar/paper/comics"),
@@ -558,7 +560,7 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
         wd = WEEKDAYS[datetime.date.fromisoformat(d).weekday()]
         crumb_html, crumb_ld = crumbs([("トップ", "/"), (f"{d[:4]}年{int(d[5:7])}月", f"/month/{d[:7]}/"), (fmt_date(d), None)])
         page(f"{lab}発売のマンガ・コミック新刊｜{NAME}",
-             f"{lab}（{wd}）発売のマンガ・コミック新刊{len(bs)}冊の一覧です。作品名・巻数・出版社を確認できます。",
+             f"{lab}（{wd}）発売のマンガ・コミック新刊{len(bs)}冊の一覧です。" + SOURCE_NOTE,
              f"date/{d}/index.html",
              crumb_html + f"<h1>{lab}発売のマンガ・コミック新刊</h1><ul class=\"cards\">" + "".join(card(b) for b in bs) + "</ul>",
              jsonld(crumb_ld))
@@ -575,7 +577,7 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
                 f'<p class="intro">{len(mb)}冊</p>{nav}')
         body += "".join(day_section(d, bs) for d, bs in sorted(md.items()))
         page(f"{ml}発売のコミック新刊（マンガ）一覧｜{NAME}",
-             f"{ml}に発売されるコミック新刊（マンガ）{len(mb)}冊を発売日順にまとめた一覧です。", f"month/{m}/index.html", body, jsonld(crumb_ld))
+             f"{ml}に発売されるコミック新刊（マンガ）{len(mb)}冊を発売日順にまとめた一覧です。" + SOURCE_NOTE, f"month/{m}/index.html", body, jsonld(crumb_ld))
 
     for slug, (name, url) in PUBLISHERS.items():
         pb = [b for b in books if b["publisher"] == name]
@@ -590,7 +592,10 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
                 f'<p class="intro">{src}</p>')
         body += "".join(day_section(d, bs) for d, bs in upcoming) or '<p class="empty">登録がありません。</p>'
         page(f"{name}のコミック新刊 発売日一覧｜{NAME}",
-             f"{name}のコミック新刊（紙のコミックス）を発売日順にまとめた一覧です。", f"publisher/{slug}/index.html", body, jsonld(crumb_ld))
+             f"{name}のコミック新刊（紙のコミックス）を発売日順にまとめた一覧です。"
+             + (f"{name}公式の発売予定ページをもとに、今日以降に発売される作品の書名・巻数・発売日を確認できます。" if url
+                else f"Amazonの商品情報から拾っているため網羅はしていませんが、今日以降に発売される作品の書名・巻数・発売日を確認できます。"),
+             f"publisher/{slug}/index.html", body, jsonld(crumb_ld))
 
     for w in works.values():
         bs = sorted(w["books"], key=lambda b: (b["release_date"], b["volume"] or 0))
@@ -617,7 +622,11 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
                 '<ul class="cards">' + "".join(card(b, True) for b in bs) + "</ul>")
         lb = latest_book(w)
         desc = (f'{w["title"]}の最新刊{lb["volume"]}巻は{date_label(lb["release_date"], t)}発売。' if lb.get("volume")
-                else f'{w["title"]}の新刊は{date_label(lb["release_date"], t)}発売。') + "既刊・新刊の発売日を一覧で確認できます。"
+                else f'{w["title"]}の新刊は{date_label(lb["release_date"], t)}発売。')
+        # 本文は把握している発売予定の巻だけ（それ以前の既刊は載せていない）ので、説明文もそれに合わせる
+        desc += ((f'{w["author"]}・' if w["author"] else "") + f'{w["publisher"]}のコミックス。'
+                 + ('当サイトが把握している発売予定はこの1冊だけで、それ以前の巻は載せていません。' if len(bs) == 1
+                    else f'当サイトが把握している{len(bs)}冊の発売日と巻数を発売日順に載せています（それ以前の巻は載せていません）。'))
         items = []
         for i, b in enumerate(bs, 1):
             book = {"@type": "Book", "name": b["title"], "datePublished": b["release_date"]}
