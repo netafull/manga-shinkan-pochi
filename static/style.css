@@ -22,6 +22,7 @@ main { max-width: 980px; margin: 0 auto; padding: 0 16px 40px; }
 h1 { font-size: 1.5rem; line-height: 1.4; margin: 16px 0 6px; }
 h2 { font-size: 1.1rem; line-height: 1.4; margin: 26px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
 h2 small { margin-left: 10px; font-weight: 400; color: var(--muted); font-size: 0.8rem; }
+.hero h2 { font-size: 1.5rem; margin: 16px 0 6px; padding-left: 0; border-left: 0; }  /* トップの見出し（h1 はヘッダーのサイト名） */
 h2.band { background: var(--accent-soft); border-left: 0; padding: 6px 10px; border-radius: 8px; }
 .intro, .note { color: var(--muted); font-size: 0.9rem; }
 .crumbs { font-size: 0.8rem; color: var(--muted); margin: 12px 0 0; }

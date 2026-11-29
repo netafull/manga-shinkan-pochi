@@ -191,8 +191,10 @@ def canonical_of(path):
     return f"{SITE_URL}/{path}"
 
 
-def head(title, desc, canonical=None, ld=""):
-    """canonical=None は 404 用（canonical・OGPなし）。"""
+def head(title, desc, canonical=None, ld="", top=False):
+    """canonical=None は 404 用（canonical・OGPなし）。
+    top=True（トップページ）だけ、ヘッダーのサイト名を h1 にする（他のポチと同じ）。"""
+    tag = "h1" if top else "p"
     meta = ""
     if canonical:
         t, d, c = escape(title, quote=True), escape(desc, quote=True), escape(canonical, quote=True)
@@ -223,7 +225,7 @@ def head(title, desc, canonical=None, ld=""):
 {ld}</head>
 <body>
 <header class="site-header">
-<p class="site-title"><a href="/"><img src="/static/assets/logo.png" width="44" height="44" alt="">{NAME}</a></p>
+<{tag} class="site-title"><a href="/"><img src="/static/assets/logo.png" width="44" height="44" alt="">{NAME}</a></{tag}>
 <p class="tagline">{TAGLINE}</p>
 <nav class="nav" aria-label="サイト内">
 <div class="nav-group"><span class="nav-label">発売日で探す</span><a href="/#today">今日</a><a href="/#week">今週</a><a href="/#nextweek">来週</a><a href="/month/{{MONTH}}/">月別</a></div>
@@ -530,7 +532,7 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
         return h.replace("{MONTH}", month_nav).replace("{PUBNAV}", pubnav)
 
     def page(title, desc, path, body, ld=""):
-        write(path, fill(head(title, desc, canonical_of(path), ld)) + body + foot())
+        write(path, fill(head(title, desc, canonical_of(path), ld, top=(path == "index.html"))) + body + foot())
 
     dd = by_date(books)
     iso = t.isoformat()
@@ -543,7 +545,7 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
     this_week = span(t + datetime.timedelta(days=1), week_end)
     next_week = span(week_end + datetime.timedelta(days=1), next_end)
 
-    body = (f'<div class="hero"><h1>マンガ・コミック新刊の発売日一覧</h1><p class="intro">{fmt_date(iso)} 時点。'
+    body = (f'<div class="hero"><h2>マンガ・コミック新刊の発売日一覧</h2><p class="intro">{fmt_date(iso)} 時点。'
             '小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・講談社・集英社の紙のコミックスを掲載しています。</p></div>')
     body += '<h2 class="band" id="today">今日発売</h2>'
     body += (day_section(iso, today_books, True) if today_books else '<p class="empty">今日発売の新刊は登録がありません。</p>')
