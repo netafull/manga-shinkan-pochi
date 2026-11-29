@@ -1,0 +1,65 @@
+{
+ "date": "2027-01-29",
+ "publishers": {
+  "小学館": [
+   {
+    "id": "9784098641888",
+    "title": "信仰2.0 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784098638307",
+    "title": "諸星大二郎短編集成 7巻",
+    "volume": 7,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784098642274",
+    "title": "釣りバカ日誌 120巻",
+    "volume": 120,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
+  "講談社": [
+   {
+    "id": "9784065464076",
+    "title": "傷モノの花嫁 13巻",
+    "volume": 13,
+    "label": "講談社キャラクターズA",
+    "url": "https://www.amazon.co.jp/dp/4065464072?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065464205",
+    "title": "婚約者に忘れられた私、隣国の皇太子殿下と偽装婚約することになりました(※ただし、殿下の本命は私みたいです!?) 6巻",
+    "volume": 6,
+    "label": "KCx",
+    "url": "https://www.amazon.co.jp/dp/406546420X?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065444924",
+    "title": "皇都陰陽学校 1巻",
+    "volume": 1,
+    "label": "KCx",
+    "url": "https://www.amazon.co.jp/dp/4065444926?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/61omMNTVEUL._SL500_.jpg"
+   },
+   {
+    "id": "9784065461808",
+    "title": "記憶を失ったらあなたへの恋心も消えました。 2巻",
+    "volume": 2,
+    "label": "KCx",
+    "url": "https://www.amazon.co.jp/dp/4065461804?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   }
+  ]
+ }
+}
