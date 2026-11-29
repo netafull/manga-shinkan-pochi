@@ -154,7 +154,8 @@ class BuildSmokeTest(unittest.TestCase):
         for i in ['id="today"', 'id="week"', 'id="nextweek"']:
             self.assertIn(i, h)
         self.assertEqual(h.count("<h1"), 1)
-        self.assertIn("<h1>マンガ・コミック新刊の発売日一覧</h1>", h)
+        self.assertIn('<h1 class="site-title"><a href="/">', h)  # トップの h1 はサイト名（他のポチと同じ）
+        self.assertIn("<h2>マンガ・コミック新刊の発売日一覧</h2>", h)
         self.assertIn("<title>マンガ新刊ポチ｜コミック新刊の発売日一覧（今日・今週・来週）</title>", h)
 
     def test_work_index_counts(self):
