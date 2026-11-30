@@ -15,6 +15,8 @@ FUTABA_CALENDAR_URL = "https://www.futabasha.co.jp/new-release-calendar/"
 TAKE_BASE = "https://www.takeshobo.co.jp"
 SGH_BASE = "https://www.shonengahosha.co.jp"
 SGH_COMICS_LIST_URL = SGH_BASE + "/comics.php?@ps@=none"   # コミックスの新着一覧(詳細ページ book_Info.php へのリンク元)
+SQEX_CALENDAR_URL = "https://magazine.jp.square-enix.com/top/calendar/"   # 発売予定(約1か月先まで。ISBN・詳細リンク無し)
+SQEX_COMICS_LIST_URL = "https://magazine.jp.square-enix.com/top/comics/"  # 新刊一覧(発売済み。詳細URLの末尾がISBN-13)
 
 
 def haku_months(today):
@@ -347,6 +349,96 @@ def parse_sgh_detail(page_html: str):
         isbn = v if len(v) == 13 and isbnlib.valid_isbn13(v) else None
     d = re.search(r"\[発売日\]\s*(\d{4}-\d{2}-\d{2})", page_html)
     return isbn, (d.group(1) if d else None)
+
+
+# ---------- スクウェア・エニックス ----------
+# カレンダーに載るのは雑誌・ブランド名（マンガUP!・ガンガンONLINE など）で、コミックスのレーベル名は載らない。
+# そのため label には雑誌・ブランド名を入れる。小説・ゲーム関連は区分ごと除く。
+SQEX_SKIP_MAGAZINES = {"SQEXノベル", "ゲーム関連"}
+
+
+def sqex_clean_title(s: str) -> str:
+    """書名（巻数つき）の整形。「（コミック）」と末尾の「(完)」を外し、空白をそろえる。
+    カレンダーと新刊一覧で同じ形になるので、突き合わせにも使う。"""
+    t = re.sub(r"\s*[(（]\s*コミック\s*[)）]", "", html.unescape(s))
+    t = re.sub(r"[\s　]+", " ", t).strip()
+    return re.sub(r"\s*[(（]\s*完\s*[)）]$", "", t).strip()
+
+
+def sqex_norm_title(s: str) -> str:
+    return "".join(unicodedata.normalize("NFKC", sqex_clean_title(s)).lower().split())
+
+
+def _sqex_authors(text: str):
+    """「原作：A　原作：B　漫画：C」→ (名前のリスト, 役割のリスト)。出版社注記「（…刊）」は外し、同じ名前は1回だけ。"""
+    items = []
+    for tok in re.split(r"　+", html.unescape(text).strip()):
+        tok = tok.strip()
+        if not tok:
+            continue
+        if "：" in tok:
+            role, name = tok.split("：", 1)
+            items.append([role.strip(), name])
+        elif items:
+            items[-1][1] += " " + tok
+    names, roles = [], []
+    for role, name in items:
+        name = re.sub(r"\s*[(（][^()（）]*刊[)）]", "", name)
+        name = re.sub(r"\s+", " ", name).strip()
+        if name and name not in names:
+            names.append(name)
+            roles.append(role)
+    return names, roles
+
+
+def parse_sqex_calendar(page_html: str):
+    """スクウェア・エニックスの発売予定カレンダー。ISBN・詳細リンクが無いので isbn13=None、sqex_id は「発売日-書名(巻数つき)のハッシュ」。
+    雑誌・ブランド名が「SQEXノベル」「ゲーム関連」のものは除く（そのほかの非コミックは noncomic.py が読み込み時に除く）。
+    価格は載っていても保存しない（価格はAmazonの商品情報だけ）。"""
+    if "calendarList" not in page_html:
+        raise ValueError("カレンダーが見つからない")
+    out = []
+    for blk in re.findall(r'<li><span class="dates">(.*?)</li>', page_html, re.S):
+        dm = re.match(r"\s*(\d{4})\.(\d{1,2})\.(\d{1,2})", blk)
+        mm = re.search(r'<span class="tit01[^"]*">(.*?)</span>', blk, re.S)
+        tt = re.search(r'<p class="tit02[^"]*">(.*?)</p>', blk, re.S)
+        if not dm or not mm or not tt:
+            continue
+        magazine = unicodedata.normalize("NFKC", re.sub(r"<[^>]+>", "", html.unescape(mm.group(1)))).strip()
+        if magazine in SQEX_SKIP_MAGAZINES:
+            continue
+        title = sqex_clean_title(re.sub(r"<[^>]+>", "", tt.group(1)))
+        if not title:
+            continue
+        rm = re.search(r'<div class="moreTxt"><p>(.*?)</p>', blk, re.S)
+        names, roles = _sqex_authors(re.sub(r"<[^>]+>", "", rm.group(1)) if rm else "")
+        rd = f"{int(dm.group(1)):04d}-{int(dm.group(2)):02d}-{int(dm.group(3)):02d}"
+        sid = rd.replace("-", "") + "-" + hashlib.sha1(sqex_norm_title(title).encode()).hexdigest()[:8]
+        out.append({
+            "isbn13": None, "title_raw": title, "author": " / ".join(names),
+            "publisher": "スクウェア・エニックス", "label": magazine or None,
+            **({"roles": roles} if roles else {}),
+            "release_date": rd, "source_url": SQEX_CALENDAR_URL, "sqex_id": sid,
+        })
+    return out
+
+
+def parse_sqex_comics_list(page_html: str):
+    """スクウェア・エニックスの新刊一覧(発売済み)から [(ISBN-13, 書名(巻数つき), 発売日)]。
+    詳細URLの末尾が ISBN-13。ISBN として正しくない ID（写真集などの管理番号）は捨てる。"""
+    out = []
+    for blk in page_html.split('<li class="comic_article">')[1:]:
+        blk = blk.split("</li>")[0]
+        im = re.search(r'href="/top/comics/detail/(97[89]\d{10})/"', blk)   # 978/979始まり（1000000000139 のような管理番号は除く）
+        dm = re.search(r'class="dates[^"]*">\s*(\d{4})\.(\d{1,2})\.(\d{1,2})', blk)
+        if not im or not dm or not isbnlib.valid_isbn13(im.group(1)):
+            continue
+        cols = [re.sub(r"<[^>]+>", "", c) for c in re.findall(r'<span class="numCol2?">(.*?)</span>', blk, re.S)]
+        title = sqex_clean_title(" ".join(c for c in cols if c.strip()))
+        if not title:
+            continue
+        out.append((im.group(1), title, f"{int(dm.group(1)):04d}-{int(dm.group(2)):02d}-{int(dm.group(3)):02d}"))
+    return out
 
 
 # ---------- 巻数表記の整形（volume_hint） ----------
