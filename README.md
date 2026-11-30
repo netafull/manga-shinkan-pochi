@@ -10,7 +10,7 @@
 - `pubfetch.py` 出版社ページの取得（1URL1回・間隔厳守・正直なUA・講談社ホストは拒否）。
 - `parse_pub.py` 小学館(Inertia JSON)・秋田書店(Next.js RSC)・白泉社(HTML表)のパーサとタイトル解析（巻数・series_key・版表記）。
 - `amazon.py` Creators API クライアント。1日の上限 `DAILY_CAP`（260）、429で停止、`slim()` で保存項目をホワイトリスト化。
-- `scripts/build_backbone.py` 出版社8社（小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス） → `data/books.json`（失敗したページの月は前回データを保持）。
+- `scripts/build_backbone.py` 出版社9社（小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社） → `data/books.json`（失敗したページの月は前回データを保持）。
 - `scripts/scan_kodansha.py` Amazon新着順検索で講談社・集英社のコミックスを拾う（出版社サイトにはアクセスしない）。
 - `scripts/enrich.py` getItems(ISBN-10)で画像・価格・URLを補う／価格を更新する。`data/amazon_items.json` に集約。
 - `scripts/update.py` 毎日の更新のエントリ（上の3つ＋ビルド）。
@@ -23,7 +23,7 @@
 ## データ（`data/`、コミットする）
 | ファイル | 内容 |
 |---|---|
-| `books.json` | 出版社8社の書誌事実（発売日・書名・巻数・著者・出版社・レーベル・ISBN・出典URL） |
+| `books.json` | 出版社9社の書誌事実（発売日・書名・巻数・著者・出版社・レーベル・ISBN・出典URL） |
 | `books_kodansha.json` | 講談社（Amazon新着スキャンの結果。蓄積する） |
 | `books_shueisha.json` | 集英社（同上） |
 | `amazon_items.json` | Amazon の応答から抜いた項目だけ（画像URL・価格・リンク・取得日 `updated`）。生応答は持たない |
@@ -87,6 +87,7 @@ python3 scripts/update.py
 - NewestArrivals検索は1クエリ100件までで、未来日付から降順。講談社・集英社はレーベル名キーワードで分割して掘っているため取りこぼしがあり得る。年明け以降は特に薄い。
 - 白泉社のISBNは詳細ページが必要で、今日〜30日先の未取得分だけ取得（1日最大40ページ）。それ以外は仮ID(`haku:ID`)でAmazonリンクなし。分かったISBNは `books.json` に残して再取得しない。
 - スクウェア・エニックスは発売予定カレンダー（ISBN無し）と新刊一覧（発売済み。詳細URL末尾がISBN）の2ページだけ取る。ISBNは発売後に一覧へ載ってから付くので、発売前は仮ID(`sqex:…`)でAmazonリンク・画像・価格なし。label はコミックスのレーベルではなく雑誌・ブランド名（マンガUP!・ガンガンONLINE 等。カレンダーにレーベルが無い）。SQEXノベル・ゲーム関連は除外、画集・ファンブック等は noncomic.py が読み込み時に除く。
+- 芳文社は XMLフィード（houbunsha.co.jp/xml/。<Comics>だけ、約3か月分）を1回取る。ISBNは画像URLのファイル名（ISBN-13）から。画像が無い本（発売が先の本）は、今日〜30日先の分だけ作品の詳細ページ（EUC-JP。最大10件・同じURLは1回）から巻数と発売日が一致した巻のISBNを採り、取れなければ仮ID(`houbun:…`)でAmazonリンクなし。レーベルはフィードの数値コードを表（parse_pub.py の HOUBUN_LABELS。コード6は近似）で変換し、未知コードは label なし＋警告。「花音コミックス」(BL)は config/embed_rules.json の ng_labels で埋め込みから外す（サイト本体には出る）。
 - 秋田書店は電子版を除外。月から年を推定（今月以降は今年、それより前の月は来年）。
 - 愛蔵版・新装版・完全版などは別作品として扱う（series_key統一は未対応）。
 - 漫画ポチ照合は題名一致＋著者の重なり／出版社の整合（`verify_pochi_links.py`）。著者の証拠が漫画ポチ側に無い作品は出版社の整合だけで通すため、同じ出版社内の同名別作品は防げない。リンクは `https://manga.netaful.jp/manga/{catalogId}`。

@@ -26,6 +26,12 @@ _last = {"any": 0.0}
 _last_host = {}
 
 
+def _charset(url: str) -> str:
+    """ページの文字コード。芳文社の作品詳細ページ(/comics/detail.php)だけ EUC-JP、ほかは UTF-8。"""
+    u = urlparse(url)
+    return "euc-jp" if u.netloc == "houbunsha.co.jp" and u.path.startswith("/comics/") else "utf-8"
+
+
 def cache_path(url: str) -> Path:
     return CACHE / (hashlib.sha1(url.encode()).hexdigest()[:16] + ".html")
 
@@ -48,7 +54,7 @@ def fetch(url: str, allow_network: bool = True, use_cache: bool = True):
     body, status = None, None
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
-            body = r.read().decode("utf-8", "replace")
+            body = r.read().decode(_charset(url), "replace")
             status = r.status
     except urllib.error.HTTPError as e:
         status = e.code
