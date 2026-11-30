@@ -554,6 +554,95 @@ def parse_houbun_detail(page_html: str):
     return out
 
 
+# ---------- 一迅社 ----------
+# 月別の発売カレンダー(今月・来月)と、判型が未確認の本だけ取る詳細ページ。どちらも UTF-8・サーバー描画のHTML。
+# カレンダーにはISBN・判型・レーベルが無い。判型とISBNは詳細ページにだけある。レーベルはどこにも載らない(label=None)。
+ICHI_BASE = "https://data.ichijinsha.co.jp"
+ICHI_PUB = "一迅社"
+ICHI_COMIC_FORMAT = "B6版"   # マルが12月の47冊で確認: B6版=コミックス全部、四六版・文庫版=小説、B5横版=画集
+
+
+def ichi_months(today):
+    """一迅社のカレンダーで見る年月 (YYYY-MM): 今月と来月。"""
+    return sgh_months(today)
+
+
+def ichi_month_url(ym):
+    return f"{ICHI_BASE}/month/{ym}"
+
+
+def ichi_detail_url(code):
+    return f"{ICHI_BASE}/detail/{code}"
+
+
+def _ichi_authors(text: str):
+    """「月神 サキ：作　アオイ 冬子：絵」「嶋二」→ (名前のリスト, 役割のリスト)。名前は全角空白で区切られ、役割は「：」の後ろ。
+    役割が書いてあるものだけ roles に入れる。同じ名前は1回だけ。"""
+    names, roles = [], []
+    for tok in re.split(r"　+", html.unescape(text or "").strip()):
+        tok = tok.strip()
+        if not tok:
+            continue
+        role, name = "", tok
+        if re.search(r"[：:]", tok):
+            name, role = re.split(r"[：:](?=[^：:]*$)", tok, maxsplit=1)   # 半角の「:」が混ざることがある
+        name = re.sub(r"\s+", " ", name).strip()
+        if name and name not in names:
+            names.append(name)
+            if role.strip():
+                roles.append(role.strip())
+    return names, roles
+
+
+def parse_ichijinsha_calendar(page_html: str, ym=None):
+    """一迅社の月別カレンダー。isbn13=None、ichi_code=詳細ページのコード、title_raw=一覧の書名(巻数は末尾に空白なしで付くことがある)。
+    ym を渡したら、その月の発売日の本だけ取る。構造が違うとき(月の見出しが無い)は ValueError。"""
+    if 'class="month"' not in page_html:
+        raise ValueError("カレンダーが見つからない")
+    out, date = [], None
+    for m in re.finditer(r'<div class="month" id="month_(\d{4}-\d{2}-\d{2})">|<li class="link">(.*?)</li>', page_html, re.S):
+        if m.group(1):
+            date = m.group(1)
+            continue
+        blk = m.group(2)
+        am = re.search(r'<h3><a href="/detail/(\d+)">(.*?)</a></h3>', blk, re.S)
+        if not am or not date:
+            continue
+        title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", am.group(2)))).strip()
+        if not title or (ym and not date.startswith(ym)):
+            continue
+        au = re.search(r'<a [^>]*class="author"[^>]*>(.*?)</a>', blk, re.S)
+        names, roles = _ichi_authors(re.sub(r"<[^>]+>", "", au.group(1)) if au else "")
+        out.append({
+            "isbn13": None, "title_raw": title, "author": " / ".join(names), "publisher": ICHI_PUB, "label": None,
+            **({"roles": roles} if roles else {}),
+            "release_date": date, "source_url": ichi_detail_url(am.group(1)), "ichi_code": am.group(1),
+        })
+    return out
+
+
+def parse_ichijinsha_detail(page_html: str):
+    """一迅社の詳細ページ → {"isbn13": ISBN-13またはNone, "format": 判型(「B6版」など)またはNone}。
+    「ISBN 9784825102811 ／ B6版 定価：…　発売日 …」の行から読む。価格・あらすじは読まない。"""
+    txt = unicodedata.normalize("NFKC", html.unescape(re.sub(r"<[^>]+>", " ", page_html)))
+    m = re.search(r"ISBN\s*([\d-]{10,17})\s*[／/]\s*([^\s／/]+?版)", txt)
+    if m:
+        isbn, fmt = m.group(1).replace("-", ""), m.group(2)
+    else:
+        m2 = re.search(r"ISBN\s*([\d-]{13,17})", txt)
+        isbn, fmt = (m2.group(1).replace("-", "") if m2 else None), None
+    return {"isbn13": isbn if isbn and isbnlib.valid_isbn13(isbn) else None, "format": fmt}
+
+
+def ichi_is_comic(fmt, roles):
+    """(採用するか, 食い違いか)。判型が B6版 ならコミックス。ただし著者欄に「作」と「絵」の両方があれば小説とみなして外す
+    (コミックスは「原作・漫画・作画」)。B6版なのに作+絵のときは食い違いとして True を返し、呼び出し側が警告する。"""
+    roles = roles or []
+    novel_roles = "作" in roles and "絵" in roles
+    is_b6 = fmt == ICHI_COMIC_FORMAT
+    return (is_b6 and not novel_roles), (is_b6 and novel_roles)
+
+
 # ---------- 巻数表記の整形（volume_hint） ----------
 _LABEL_WORDS = r"KC|コミックス|コミック|COMICS|Comics|文庫|デラックス|リミックス|キャラクターズ|講談社|集英社"
 LABEL_RE = re.compile(r"\s*[(（]([^()（）]*(?:" + _LABEL_WORDS + r")[^()（）]*)[)）]\s*$")
@@ -594,7 +683,7 @@ def volume_hint(raw: str, publisher: str) -> str:
     """parse_title に渡す前の巻数表記の整形（全出版社共通）。
     末尾のレーベル括弧・全集の番号を外し、「…（12）」「…vol.02」「…[2]」「VOLUME 2 TWO」「上・下」「二・VII」
     「N ～副題～」「（N） 副題」などを「… N」の形にそろえる。
-    KADOKAWA だけ「物語2」（空白なしで付く数字）も巻数とみなす。少年画報社の「全１巻」は「１巻」にする。
+    KADOKAWA・一迅社だけ「物語2」（空白なしで付く数字）も巻数とみなす。少年画報社の「全１巻」は「１巻」にする。
     すでに末尾から巻数が取れる題名は、中途の数字を見ずにそのまま返す。"""
     t, _label = split_label(raw)
     t = re.sub(r"(?<=\s)\S*全集\d{2,4}$", "", t).strip()   # 「本宮ひろ志漫画大全集030」の番号は巻数ではない
@@ -608,8 +697,10 @@ def volume_hint(raw: str, publisher: str) -> str:
     t = re.sub(r"\s*[Vv]ol\.?\s*(\d{1,4})$", lambda m: " " + str(int(m.group(1))), t)
     t = re.sub(r"\s*\[VOLUME\]\s*(\d{1,4})$", lambda m: " " + str(int(m.group(1))), t)
     t = re.sub(r"\s*VOLUME\s*(\d{1,4})(?:\s+[A-Za-z]+)?$", lambda m: " " + str(int(m.group(1))), t)
-    if publisher == "KADOKAWA":
-        t = re.sub(r"(?<=[^\d\s])(\d{1,3})$", r" \1", t)   # 「物語2」→「物語 2」
+    if publisher == "一迅社":   # 「…ですよ？４ 小冊子付特装版」: 巻数のあとに版表記が続く型は「… 4 特装版」にする
+        t = re.sub(r"(?<=[^\d\s])(\d{1,3})\s+\S*?(特装版|限定版|特別版|同梱版|通常版)$", r" \1 \2", t)
+    if publisher in ("KADOKAWA", "一迅社"):
+        t = re.sub(r"(?<=[^\d\s])(\d{1,3})$", r" \1", t)   # 「物語2」→「物語 2」（一迅社の「…。１４」も。NFKCで半角になっている）
     if _tail_has_volume(t):
         return t
     m = re.search(r"\s([上中下])巻?$", t)

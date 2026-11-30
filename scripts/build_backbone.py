@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""出版社9社(小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社)の発売予定から data/books.json を更新する。
+"""出版社10社(小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社)の発売予定から data/books.json を更新する。
 
   python3 scripts/build_backbone.py            # キャッシュのみ使う（ネットワークなし）
   python3 scripts/build_backbone.py --fetch    # 一覧ページを各1回取得して更新
@@ -18,6 +18,9 @@
 / 芳文社 XMLフィード1(<Comics>だけ。約3か月分。ISBNは画像URLのファイル名から)
   + 詳細ページ(EUC-JP。画像が無くISBNが取れない本のうち、今日〜30日先のものだけ、最大10件。巻数と発売日が一致した巻のISBNを採る)。
   ※それでもISBNが取れない本は ISBN 無し(仮ID houbun:…)で載せる。
+/ 一迅社 月別カレンダー今月・来月の2(ISBN・判型・レーベルは無い。label なし)
+  + 詳細ページ(判型が未確認の本だけ、発売日が近い順に最大30件。判型とISBNを読む)。B6版だけ採用(小説=四六版・文庫版、画集は載せない)。
+  ※判型が分かるまで(詳細未取得・失敗)は載せない(次回の実行でまた試す)。除外した本の判型は data/ichijinsha_formats.json に残して再取得しない。
 
 失敗に強くする:
 - ページ単位（出版社×ページ）で成功・失敗を判定する。取得失敗・パース例外・0件は「失敗」。
@@ -40,18 +43,41 @@ MAX_HAKU_DETAILS = 40
 MAX_TAKE_DETAILS = 30
 MAX_SGH_DETAILS = 20
 MAX_HOUBUN_DETAILS = 10
+MAX_ICHI_DETAILS = 30
 SQEX_PUB = "スクウェア・エニックス"
 SQEX_DETAIL = "https://magazine.jp.square-enix.com/top/comics/detail/{}/"   # 新刊一覧の詳細URL(末尾がISBN-13)
 MAX_TAKE_PAGES = 3
 HOUBUN_PUB = "芳文社"
+ICHI_PUB = pp.ICHI_PUB
 BOOKS = ROOT / "data" / "books.json"
+ICHI_FORMATS = ROOT / "data" / "ichijinsha_formats.json"   # 更新スクリプトが書く状態。手で編集しない
+
+
+def load_ichi_formats(path):
+    import json
+    try:
+        d = json.loads(Path(path).read_text(encoding="utf-8"))
+        return {str(k): str(v) for k, v in d.items()} if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def dump_ichi_formats(path, fmts):
+    """{詳細コード: 判型} をコード順・1件1行で書く。中身が変わらなければ書き直さない。"""
+    import json
+    body = ",\n".join(f"{json.dumps(k)}:{json.dumps(v, ensure_ascii=False)}" for k, v in sorted(fmts.items()))
+    text = "{\n" + body + "\n}\n" if fmts else "{}\n"
+    p = Path(path)
+    if (p.exists() and p.read_text(encoding="utf-8") == text) or (not fmts and not p.exists()):
+        return
+    p.write_text(text, encoding="utf-8")
 
 
 def _process(b):
     key, vol, display, flags = pp.parse_title(pp.volume_hint(b["title_raw"], b["publisher"]))
     uid = b["isbn13"]
     if not uid:
-        for k, pre in (("haku_id", "haku:"), ("take_id", "take:"), ("sgh_id", "sgh:"), ("sqex_id", "sqex:"), ("houbun_id", "houbun:"), ("kadokawa_id", "kadokawa:")):
+        for k, pre in (("haku_id", "haku:"), ("take_id", "take:"), ("sgh_id", "sgh:"), ("sqex_id", "sqex:"), ("houbun_id", "houbun:"), ("ichi_code", "ichi:"), ("kadokawa_id", "kadokawa:")):
             if b.get(k):
                 uid = pre + b[k]
                 break
@@ -68,6 +94,7 @@ def _process(b):
         **({"sgh_id": b["sgh_id"]} if b.get("sgh_id") else {}),
         **({"sqex_id": b["sqex_id"]} if b.get("sqex_id") else {}),
         **({"houbun_id": b["houbun_id"]} if b.get("houbun_id") else {}),
+        **({"ichi_code": b["ichi_code"]} if b.get("ichi_code") else {}),
     }
 
 
@@ -81,7 +108,7 @@ def _haku_id(rec):
 def _alt_ids(rec):
     """ISBNが分かる前後で id が変わる本を同じ本とみなすための、出版社内の別キー。"""
     s = set()
-    for k in ("take_id", "sgh_id", "sqex_id", "houbun_id", "kadokawa_id"):
+    for k in ("take_id", "sgh_id", "sqex_id", "houbun_id", "ichi_code", "kadokawa_id"):
         if rec.get(k):
             s.add((k, rec[k]))
     return s
@@ -106,11 +133,12 @@ def merge_publisher(old, new, today_iso):
     return keep + new
 
 
-def run(today, prev_books, net=True, use_cache=False, log=print):
-    """戻り値: (books, report)。report は {出版社: {"ok":bool,"new":n,"kept":n}} と warnings のリスト。"""
+def run(today, prev_books, net=True, use_cache=False, log=print, ichi_formats=None):
+    """ichi_formats: 一迅社の「詳細で判型を確認したが採用しない本」の {詳細コード: 判型}（data/ichijinsha_formats.json）。呼び出し側が読み書きし、ここでは追記だけする。
+    戻り値: (books, report)。report は {出版社: {"ok":bool,"new":n,"kept":n}} と warnings のリスト。"""
     today_iso = today.isoformat()
     warnings = []
-    units = {"小学館": [], "秋田書店": [], "白泉社": [], "KADOKAWA": [], "双葉社": [], "竹書房": [], "少年画報社": [], SQEX_PUB: [], HOUBUN_PUB: []}  # 出版社 -> ページ結果のリスト(None=失敗)
+    units = {"小学館": [], "秋田書店": [], "白泉社": [], "KADOKAWA": [], "双葉社": [], "竹書房": [], "少年画報社": [], SQEX_PUB: [], HOUBUN_PUB: [], ICHI_PUB: []}  # 出版社 -> ページ結果のリスト(None=失敗)
 
     def page(pub, url, parser, **kw):
         try:
@@ -179,6 +207,12 @@ def run(today, prev_books, net=True, use_cache=False, log=print):
     houbun = page(HOUBUN_PUB, pp.HOUBUN_FEED_URL, pp.parse_houbun_feed)
     units[HOUBUN_PUB].append(houbun)
     houbun = houbun or []
+
+    ichi_pages = []
+    for ym in pp.ichi_months(today):
+        r = page(ICHI_PUB, pp.ichi_month_url(ym), pp.parse_ichijinsha_calendar, ym=ym)
+        units[ICHI_PUB].append(r)
+        ichi_pages.append(r)
     for code in sorted({b["label_code"] for b in houbun if b["label"] is None}):
         n = sum(1 for b in houbun if b["label_code"] == code and b["label"] is None)
         warnings.append(f"{HOUBUN_PUB}: 未知のレーベルコード「{code}」({n}件)。レーベルなしで載せます")
@@ -326,6 +360,64 @@ def run(today, prev_books, net=True, use_cache=False, log=print):
                 if cands[0]["label"]:
                     b["label"] = cands[0]["label"]
 
+    # 一迅社: カレンダー(今月・来月)にはISBNも判型も無い。判型が未確認の本だけ詳細ページを取る(発売日が近い順・最大30件)。
+    # 判型が分かった本: B6版→採用(前回までに採用した本は再利用して取り直さない)、それ以外→採用せず ichi_formats に残す。
+    # 判型が分からない本(詳細が未取得・失敗)は載せない。次回の実行でまた試す。
+    if ichi_formats is None:
+        ichi_formats = {}
+    ichi_prev = {o["ichi_code"]: o for o in prev_books if o.get("ichi_code")}
+    ichi_all = [b for r in ichi_pages for b in (r or [])]
+    for b in ichi_all:
+        o = ichi_prev.get(b["ichi_code"])
+        if o and o.get("isbn13"):   # ISBNが付かないまま載った本(仮ID)は、また詳細を取ってISBNを試す
+            b["format"] = pp.ICHI_COMIC_FORMAT   # 前回までに採用した本は B6版
+            b["isbn13"] = o.get("isbn13")
+        elif b["ichi_code"] in ichi_formats:
+            b["format"] = ichi_formats[b["ichi_code"]]
+    todo = sorted((b for b in ichi_all if not b.get("format")),
+                  key=lambda b: (b["release_date"] < today_iso, b["release_date"], b["ichi_code"]))
+    n_ichi = 0
+    for b in todo[:MAX_ICHI_DETAILS]:
+        try:
+            h = pubfetch.fetch(b["source_url"], net, use_cache=use_cache)
+        except Exception:
+            h = None
+        if not h:
+            continue
+        n_ichi += 1
+        try:
+            d = pp.parse_ichijinsha_detail(h)
+        except Exception as e:
+            warnings.append(f"{ICHI_PUB}: {b['source_url']} の解析に失敗 ({type(e).__name__})")
+            continue
+        if not d["format"]:
+            warnings.append(f"{ICHI_PUB}: {b['source_url']} から判型が読めません。載せずに次回また試します")
+            continue
+        b["format"] = d["format"]
+        b["isbn13"] = d["isbn13"]
+        if d["isbn13"] and d["isbn13"][4:12] != b["ichi_code"]:
+            warnings.append(f"{ICHI_PUB}: 詳細コード {b['ichi_code']} とISBN {d['isbn13']} が対応しません")
+        if d["format"] != pp.ICHI_COMIC_FORMAT:
+            ichi_formats[b["ichi_code"]] = d["format"]
+    n_pending = 0
+    for i, r in enumerate(ichi_pages):
+        if not r:
+            continue
+        keep = []
+        for b in r:
+            if not b.get("format"):
+                n_pending += 1
+                continue
+            ok, conflict = pp.ichi_is_comic(b["format"], b.get("roles"))
+            if conflict:
+                warnings.append(f"{ICHI_PUB}: 判型はB6版だが著者欄が作+絵のため小説とみなして除外 ({b['title_raw']})")
+                ichi_formats.setdefault(b["ichi_code"], b["format"])
+            if ok:
+                keep.append(b)
+        units[ICHI_PUB][i] = keep
+    if n_pending:
+        warnings.append(f"{ICHI_PUB}: 判型が未確認の本が {n_pending} 件あります。載せずに次回また試します")
+
     out, report = [], {}
     for pub, results in units.items():
         ok = [r for r in results if r]
@@ -353,7 +445,7 @@ def run(today, prev_books, net=True, use_cache=False, log=print):
     out.sort(key=lambda x: (x["release_date"], x["publisher"], x["title"]))
     for w in warnings:
         log("WARNING: " + w)
-    return out, {"publishers": report, "warnings": warnings, "haku_details": n_detail, "take_details": n_take, "sgh_details": n_sgh, "sqex_isbns": n_sqex, "houbun_details": n_houbun}
+    return out, {"publishers": report, "warnings": warnings, "haku_details": n_detail, "take_details": n_take, "sgh_details": n_sgh, "sqex_isbns": n_sqex, "houbun_details": n_houbun, "ichi_details": n_ichi}
 
 
 def main():
@@ -362,9 +454,11 @@ def main():
     args = ap.parse_args()
     import json
     prev = json.loads(BOOKS.read_text(encoding="utf-8")) if BOOKS.exists() else []
-    books, rep = run(common.today(), prev, net=args.fetch, use_cache=not args.fetch)
+    fmts = load_ichi_formats(ICHI_FORMATS)
+    books, rep = run(common.today(), prev, net=args.fetch, use_cache=not args.fetch, ichi_formats=fmts)
     common.dump_records(BOOKS, books)
-    print(f"books={len(books)}", rep["publishers"], f"haku_details={rep['haku_details']} take_details={rep['take_details']} sgh_details={rep['sgh_details']} sqex_isbns={rep['sqex_isbns']} houbun_details={rep['houbun_details']}")
+    dump_ichi_formats(ICHI_FORMATS, fmts)
+    print(f"books={len(books)}", rep["publishers"], f"haku_details={rep['haku_details']} take_details={rep['take_details']} sgh_details={rep['sgh_details']} sqex_isbns={rep['sqex_isbns']} houbun_details={rep['houbun_details']} ichi_details={rep['ichi_details']}")
 
 
 if __name__ == "__main__":

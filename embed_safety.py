@@ -4,7 +4,7 @@
  1. config/embed_overrides.json の exclude / exclude_series … 必ず除外（最優先）
  2. Amazon の成人向けフラグ adult が True … 除外（include でも戻さない）
  3. include … 自動除外の誤判定を戻す
- 4. NG レーベル・NG キーワード … 除外
+ 4. NG レーベル・NG キーワード … 除外。出版社が require_label_publishers にあり、レーベルが分からない（Amazon の商品名からも取れない）本も除外
 表紙は上のチェックを通った本に出す。Creators API は isAdultProduct を返さないことが多い（2026-11-21確認）ので、
 キー無しは「成人向けではない」と同じ扱い（オーナー判断）。気になる本は目視確認ページから手動除外する。
 ルールは config/embed_rules.json。コードに直書きしない。
@@ -25,7 +25,8 @@ def _norm(s):
 def load_rules(path=None):
     p = path or CONFIG / "embed_rules.json"
     r = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
-    return {"ng_labels": r.get("ng_labels") or [], "ng_keywords": r.get("ng_keywords") or []}
+    return {"ng_labels": r.get("ng_labels") or [], "ng_keywords": r.get("ng_keywords") or [],
+            "require_label_publishers": r.get("require_label_publishers") or []}
 
 
 def load_overrides(path=None):
@@ -72,6 +73,8 @@ def judge(book, item, rules, overrides):
     included = book.get("id") in _ids(overrides["include"], "id")
     if not included:
         label = label_of(book, item)
+        if not label and book.get("publisher") in (rules.get("require_label_publishers") or []):
+            return False, False, f"レーベル不明（{book['publisher']}）"
         nl = _norm(label)
         for ng in rules["ng_labels"]:
             if _norm(ng) and _norm(ng) in nl:

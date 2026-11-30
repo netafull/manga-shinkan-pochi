@@ -1,5 +1,6 @@
 {
-  "_note": "埋め込み(docs/embed/)の自動除外ルール。迷ったら外す。ng_labels はレーベル名（NFKC・大小無視）に部分一致、ng_keywords は書名・レーベルに一致（ASCIIの語は前後が英字でないときだけ）。",
+  "_note": "埋め込み(docs/embed/)の自動除外ルール。迷ったら外す。ng_labels はレーベル名（NFKC・大小無視）に部分一致、ng_keywords は書名・レーベルに一致（ASCIIの語は前後が英字でないときだけ）。require_label_publishers に挙げた出版社の本は、レーベルが分からない（book.label も Amazon 商品名末尾の括弧も無い）間は埋め込みに出さない（一迅社はページにレーベルが無く、BLの gateauコミックス が混ざるため）。未記載なら空。",
+  "require_label_publishers": ["一迅社"],
   "ng_labels": [
     "蜜猫",
     "花音",
@@ -37,7 +38,8 @@
     "bamB",
     "バンブーコミックスmoment",
     "フラワーコミックスα",
-    "ガンガンBLiss"
+    "ガンガンBLiss",
+    "gateau"
   ],
   "ng_keywords": [
     "R18",

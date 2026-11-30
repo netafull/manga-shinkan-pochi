@@ -50,8 +50,9 @@ def run(data_dir=None, today=None, net=True, build_fn=None, log=print):
 
     # 1) 出版社
     prev = _read(data / "books.json", [])
+    ichi_formats = build_backbone.load_ichi_formats(data / "ichijinsha_formats.json")   # 一迅社: 判型を確認して採用しなかった本（run が追記する）
     try:
-        books, rep = build_backbone.run(today, prev, net=net, use_cache=False, log=log)
+        books, rep = build_backbone.run(today, prev, net=net, use_cache=False, log=log, ichi_formats=ichi_formats)
         warnings += rep["warnings"]
     except Exception as e:  # 想定外でも前回データを保つ
         warn(f"出版社の更新で例外 ({type(e).__name__})。前回のデータを保持")
@@ -59,6 +60,7 @@ def run(data_dir=None, today=None, net=True, build_fn=None, log=print):
     if prev and len(books) < len(prev) * 0.5:
         warn(f"出版社データが大きく減っています ({len(prev)} → {len(books)})")
     common.dump_records(data / "books.json", books)
+    build_backbone.dump_ichi_formats(data / "ichijinsha_formats.json", ichi_formats)
 
     # 2) Amazon（講談社・集英社スキャン・新規ISBN・価格更新）
     store = enrich.load_store(data / "amazon_items.json")
