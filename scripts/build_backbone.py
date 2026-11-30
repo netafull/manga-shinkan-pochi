@@ -305,7 +305,7 @@ def run(today, prev_books, net=True, use_cache=False, log=print):
             hb_urls.append(b["source_url"])
     for url in hb_urls[:MAX_HOUBUN_DETAILS]:
         try:
-            h = pubfetch.fetch(url, net)
+            h = pubfetch.fetch(url, net, use_cache=use_cache)
         except Exception:
             h = None
         if not h:
