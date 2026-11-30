@@ -1,4 +1,5 @@
 """出版社ページ(キャッシュ)のパーサ。ネットワークには触らない。"""
+import datetime
 import html
 import hashlib
 import json
@@ -438,6 +439,118 @@ def parse_sqex_comics_list(page_html: str):
         if not title:
             continue
         out.append((im.group(1), title, f"{int(dm.group(1)):04d}-{int(dm.group(2)):02d}-{int(dm.group(3)):02d}"))
+    return out
+
+
+# ---------- 芳文社 ----------
+# XMLフィード(UTF-8。<Comics>だけ使う。約3か月分)と、ISBNが画像名に無い本だけ取る詳細ページ(EUC-JP)から。
+HOUBUN_FEED_URL = "https://houbunsha.co.jp/xml/"
+HOUBUN_COMICS_BASE = "https://houbunsha.co.jp/comics/"
+# フィードの Label(数値コード) → レーベル名。2026-11-30 に各コード1作品ずつ詳細ページの表記と照らして作った表。
+# コード6は「まんがタイムＫＲコミックスフォワードシリーズ」と確認できたが、同じコードに別のレーベルが混じる可能性は未確認（近似）。
+# 表に無いコードは label=None（本は落とさず、run の警告に出す）。
+HOUBUN_LABELS = {
+    "1": "花音コミックス",
+    "4": "まんがタイムＫＲコミックス",
+    "5": "まんがタイムコミックス",
+    "6": "まんがタイムＫＲコミックスフォワードシリーズ",
+    "8": "芳文社コミックス",
+    "18": "芳文社コミックス/ＦＵＺコミックス",
+}
+
+
+def houbun_norm_title(s: str) -> str:
+    return "".join(unicodedata.normalize("NFKC", s).lower().split())
+
+
+def _houbun_authors(text: str):
+    """「原作:A;作画:B」「幌田」→ (名前のリスト, 役割のリスト)。役割が書いてあるものだけ roles に入れる。同じ名前は1回だけ。"""
+    names, roles = [], []
+    for tok in re.split(r"[;；]", text or ""):
+        tok = tok.strip()
+        if not tok:
+            continue
+        role, name = "", tok
+        m = re.match(r"([^:：]+)[:：](.*)$", tok)
+        if m:
+            role, name = m.group(1).strip(), m.group(2).strip()
+        name = re.sub(r"\s+", " ", name)
+        if name and name not in names:
+            names.append(name)
+            if role:
+                roles.append(role)
+    return names, roles
+
+
+def parse_houbun_feed(text: str):
+    """芳文社のXMLフィードの <Comics>/<Item>。<Magazines> は使わない。
+    ISBNは ImgURL のファイル名(ISBN-13)からだけ取る(画像自体は保存しない)。画像が無い本は isbn13=None で、houbun_id(発売日-書名のハッシュ)を持つ。
+    構造が違うときは ValueError。label_code は run が未知コードの警告に使う。"""
+    import xml.etree.ElementTree as ET
+    try:
+        root = ET.fromstring(text.encode("utf-8") if isinstance(text, str) else text)
+    except ET.ParseError as e:
+        raise ValueError("XMLが読めない") from e
+    comics = root.find("Comics") if root.tag == "BibliographicalData" else None
+    if comics is None:
+        raise ValueError("Comics が見つからない")
+    out = []
+    for it in comics.findall("Item"):
+        g = lambda t: (it.findtext(t) or "").strip()
+        title, vol, pd = g("Title"), g("VolumeNo"), g("PublicationDate")
+        if not title or not re.fullmatch(r"\d{6}", pd):
+            continue
+        try:
+            rd = datetime.date(2000 + int(pd[:2]), int(pd[2:4]), int(pd[4:])).isoformat()
+        except ValueError:
+            continue
+        if re.fullmatch(r"\d{1,4}", vol):
+            title_raw = f"{title}　{int(vol)}"
+        else:
+            # 巻数欄が空の「新装版（上）」型: parse_title が読める「 上」の形にして、上=1・下=2 とする
+            title_raw = re.sub(r"\s*[（(]([上中下])[）)]\s*$", r"　\1", title)
+        im = re.search(r"(97[89]\d{10})\.\w+$", g("ImgURL"))
+        isbn = im.group(1) if im and isbnlib.valid_isbn13(im.group(1)) else None
+        dp = g("DetailPageURL")
+        src = HOUBUN_COMICS_BASE + dp if re.fullmatch(r"detail\.php\?p=[A-Za-z0-9%._~-]+", dp) else HOUBUN_COMICS_BASE
+        code = g("Label")
+        label = HOUBUN_LABELS.get(code)
+        names, roles = _houbun_authors(g("Author"))
+        hid = rd.replace("-", "") + "-" + hashlib.sha1(houbun_norm_title(title_raw).encode()).hexdigest()[:8]
+        out.append({
+            "isbn13": isbn, "title_raw": title_raw, "author": " / ".join(names), "publisher": "芳文社",
+            "label": unicodedata.normalize("NFKC", label) if label else None, "label_code": code,
+            **({"roles": roles} if roles else {}),
+            "release_date": rd, "source_url": src, "houbun_id": hid,
+            "volume_no": int(vol) if re.fullmatch(r"\d{1,4}", vol) else None,
+        })
+    return out
+
+
+def parse_houbun_detail(page_html: str):
+    """芳文社の作品詳細ページ(1作品の全巻)。[{volume, release_date, label, isbn13}]。
+    巻数のない本は volume=None。構造が違うときは ValueError。あらすじ・価格は読まない。"""
+    blocks = re.findall(r'<dl class="txtarea">(.*?)</dl>', page_html, re.S)
+    if not blocks:
+        raise ValueError("詳細ページの構造が違う")
+    out = []
+    for blk in blocks:
+        blk = re.sub(r'<dd class="story">.*?</dd>', "", blk, flags=re.S)
+        txt = unicodedata.normalize("NFKC", html.unescape(re.sub(r"<[^>]+>", "", blk)))
+        dm = re.search(r"[（(]\s*(\d{4})/(\d{1,2})/(\d{1,2})\s*発売\s*[）)]", txt)
+        im = re.search(r"ISBN\s*[：:]\s*([\d-]{13,17})", txt)
+        if not dm or not im:
+            continue
+        isbn = im.group(1).replace("-", "")
+        if not isbnlib.valid_isbn13(isbn):
+            continue
+        cm = re.search(r'<dd class="comicsno">\s*<span>(.*?)</span>', blk, re.S)
+        vm = re.match(r"\s*(\d{1,4})\s*巻", unicodedata.normalize("NFKC", cm.group(1))) if cm else None
+        lm = re.search(r'<dd class="labeltype">(.*?)</dd>', blk, re.S)
+        label = unicodedata.normalize("NFKC", html.unescape(re.sub(r"<[^>]+>", "", lm.group(1)))).strip() if lm else None
+        out.append({"volume": int(vm.group(1)) if vm else None,
+                    "release_date": f"{int(dm.group(1)):04d}-{int(dm.group(2)):02d}-{int(dm.group(3)):02d}",
+                    "label": label or None, "isbn13": isbn})
     return out
 
 

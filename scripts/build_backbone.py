@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""出版社8社(小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス)の発売予定から data/books.json を更新する。
+"""出版社9社(小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社)の発売予定から data/books.json を更新する。
 
   python3 scripts/build_backbone.py            # キャッシュのみ使う（ネットワークなし）
   python3 scripts/build_backbone.py --fetch    # 一覧ページを各1回取得して更新
@@ -15,6 +15,9 @@
 / スクウェア・エニックス 発売予定カレンダー1(約1か月先まで。ISBN無し。label は雑誌・ブランド名) + 新刊一覧1
   (発売済みの本。詳細URLの末尾がISBN-13なので詳細ページは取らない。書名(巻数つき)と発売日が一致した本にISBNを付ける)。
   ※未発売の本は ISBN 無し(仮ID sqex:…)で載せる。発売後に新刊一覧へ載ったらISBNが付く。
+/ 芳文社 XMLフィード1(<Comics>だけ。約3か月分。ISBNは画像URLのファイル名から)
+  + 詳細ページ(EUC-JP。画像が無くISBNが取れない本のうち、今日〜30日先のものだけ、最大10件。巻数と発売日が一致した巻のISBNを採る)。
+  ※それでもISBNが取れない本は ISBN 無し(仮ID houbun:…)で載せる。
 
 失敗に強くする:
 - ページ単位（出版社×ページ）で成功・失敗を判定する。取得失敗・パース例外・0件は「失敗」。
@@ -36,9 +39,11 @@ import pubfetch  # noqa: E402
 MAX_HAKU_DETAILS = 40
 MAX_TAKE_DETAILS = 30
 MAX_SGH_DETAILS = 20
+MAX_HOUBUN_DETAILS = 10
 SQEX_PUB = "スクウェア・エニックス"
 SQEX_DETAIL = "https://magazine.jp.square-enix.com/top/comics/detail/{}/"   # 新刊一覧の詳細URL(末尾がISBN-13)
 MAX_TAKE_PAGES = 3
+HOUBUN_PUB = "芳文社"
 BOOKS = ROOT / "data" / "books.json"
 
 
@@ -46,7 +51,7 @@ def _process(b):
     key, vol, display, flags = pp.parse_title(pp.volume_hint(b["title_raw"], b["publisher"]))
     uid = b["isbn13"]
     if not uid:
-        for k, pre in (("haku_id", "haku:"), ("take_id", "take:"), ("sgh_id", "sgh:"), ("sqex_id", "sqex:"), ("kadokawa_id", "kadokawa:")):
+        for k, pre in (("haku_id", "haku:"), ("take_id", "take:"), ("sgh_id", "sgh:"), ("sqex_id", "sqex:"), ("houbun_id", "houbun:"), ("kadokawa_id", "kadokawa:")):
             if b.get(k):
                 uid = pre + b[k]
                 break
@@ -62,6 +67,7 @@ def _process(b):
         **({"take_id": b["take_id"]} if b.get("take_id") else {}),
         **({"sgh_id": b["sgh_id"]} if b.get("sgh_id") else {}),
         **({"sqex_id": b["sqex_id"]} if b.get("sqex_id") else {}),
+        **({"houbun_id": b["houbun_id"]} if b.get("houbun_id") else {}),
     }
 
 
@@ -75,7 +81,7 @@ def _haku_id(rec):
 def _alt_ids(rec):
     """ISBNが分かる前後で id が変わる本を同じ本とみなすための、出版社内の別キー。"""
     s = set()
-    for k in ("take_id", "sgh_id", "sqex_id", "kadokawa_id"):
+    for k in ("take_id", "sgh_id", "sqex_id", "houbun_id", "kadokawa_id"):
         if rec.get(k):
             s.add((k, rec[k]))
     return s
@@ -104,7 +110,7 @@ def run(today, prev_books, net=True, use_cache=False, log=print):
     """戻り値: (books, report)。report は {出版社: {"ok":bool,"new":n,"kept":n}} と warnings のリスト。"""
     today_iso = today.isoformat()
     warnings = []
-    units = {"小学館": [], "秋田書店": [], "白泉社": [], "KADOKAWA": [], "双葉社": [], "竹書房": [], "少年画報社": [], SQEX_PUB: []}  # 出版社 -> ページ結果のリスト(None=失敗)
+    units = {"小学館": [], "秋田書店": [], "白泉社": [], "KADOKAWA": [], "双葉社": [], "竹書房": [], "少年画報社": [], SQEX_PUB: [], HOUBUN_PUB: []}  # 出版社 -> ページ結果のリスト(None=失敗)
 
     def page(pub, url, parser, **kw):
         try:
@@ -169,6 +175,13 @@ def run(today, prev_books, net=True, use_cache=False, log=print):
     sqex = page(SQEX_PUB, pp.SQEX_CALENDAR_URL, pp.parse_sqex_calendar)
     units[SQEX_PUB].append(sqex)
     sqex = sqex or []
+
+    houbun = page(HOUBUN_PUB, pp.HOUBUN_FEED_URL, pp.parse_houbun_feed)
+    units[HOUBUN_PUB].append(houbun)
+    houbun = houbun or []
+    for code in sorted({b["label_code"] for b in houbun if b["label"] is None}):
+        n = sum(1 for b in houbun if b["label_code"] == code and b["label"] is None)
+        warnings.append(f"{HOUBUN_PUB}: 未知のレーベルコード「{code}」({n}件)。レーベルなしで載せます")
 
     # 白泉社: ISBNは詳細ページにしかない。前回までに分かったものは再利用し、今日〜30日先の未取得分だけ取りに行く
     prev_isbn = {}
@@ -277,6 +290,42 @@ def run(today, prev_books, net=True, use_cache=False, log=print):
                                  "source_url": SQEX_DETAIL.format(isbn)}
                 n_sqex += 1
 
+    # 芳文社: ISBNは画像URLのファイル名から取る。画像が無い本は、前回までに分かったISBNを再利用し、
+    # それでも無い今日〜30日先の本だけ詳細ページ(作品ごと。同じURLは1回)を取る。巻数と発売日が一致した巻のISBNだけ採る
+    # (巻数のない本は発売日だけで照合。同じ発売日に複数あって決められないときは付けない)。詳細に書かれたレーベルがあればそれを使う
+    hb_prev = {o["houbun_id"]: o["isbn13"] for o in prev_books if o.get("houbun_id") and o.get("isbn13")}
+    for b in houbun:
+        if not b["isbn13"] and b["houbun_id"] in hb_prev:
+            b["isbn13"] = hb_prev[b["houbun_id"]]
+    hb_near = sorted((b for b in houbun if not b["isbn13"] and today_iso <= b["release_date"] <= horizon),
+                     key=lambda b: b["release_date"])
+    n_houbun, hb_urls = 0, []
+    for b in hb_near:
+        if b["source_url"] not in hb_urls and b["source_url"] != pp.HOUBUN_COMICS_BASE:
+            hb_urls.append(b["source_url"])
+    for url in hb_urls[:MAX_HOUBUN_DETAILS]:
+        try:
+            h = pubfetch.fetch(url, net)
+        except Exception:
+            h = None
+        if not h:
+            continue
+        n_houbun += 1
+        try:
+            entries = pp.parse_houbun_detail(h)
+        except Exception as e:   # レイアウト変更。その本はISBN無しのまま載せる
+            warnings.append(f"{HOUBUN_PUB}: {url} の解析に失敗 ({type(e).__name__})")
+            continue
+        for b in houbun:
+            if b["isbn13"] or b["source_url"] != url:
+                continue
+            cands = [e for e in entries if e["release_date"] == b["release_date"]
+                     and (b["volume_no"] is None or e["volume"] == b["volume_no"])]
+            if len(cands) == 1:
+                b["isbn13"] = cands[0]["isbn13"]
+                if cands[0]["label"]:
+                    b["label"] = cands[0]["label"]
+
     out, report = [], {}
     for pub, results in units.items():
         ok = [r for r in results if r]
@@ -304,7 +353,7 @@ def run(today, prev_books, net=True, use_cache=False, log=print):
     out.sort(key=lambda x: (x["release_date"], x["publisher"], x["title"]))
     for w in warnings:
         log("WARNING: " + w)
-    return out, {"publishers": report, "warnings": warnings, "haku_details": n_detail, "take_details": n_take, "sgh_details": n_sgh, "sqex_isbns": n_sqex}
+    return out, {"publishers": report, "warnings": warnings, "haku_details": n_detail, "take_details": n_take, "sgh_details": n_sgh, "sqex_isbns": n_sqex, "houbun_details": n_houbun}
 
 
 def main():
@@ -315,7 +364,7 @@ def main():
     prev = json.loads(BOOKS.read_text(encoding="utf-8")) if BOOKS.exists() else []
     books, rep = run(common.today(), prev, net=args.fetch, use_cache=not args.fetch)
     common.dump_records(BOOKS, books)
-    print(f"books={len(books)}", rep["publishers"], f"haku_details={rep['haku_details']} take_details={rep['take_details']} sgh_details={rep['sgh_details']} sqex_isbns={rep['sqex_isbns']}")
+    print(f"books={len(books)}", rep["publishers"], f"haku_details={rep['haku_details']} take_details={rep['take_details']} sgh_details={rep['sgh_details']} sqex_isbns={rep['sqex_isbns']} houbun_details={rep['houbun_details']}")
 
 
 if __name__ == "__main__":
