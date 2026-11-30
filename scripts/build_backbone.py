@@ -295,7 +295,10 @@ def run(today, prev_books, net=True, use_cache=False, log=print):
                 if rec["id"] not in seen:
                     seen.add(rec["id"])
                     new.append(rec)
-        merged = merge_publisher(prev, new, today_iso)
+        # スクウェア・エニックスのカレンダーは月単位ではなく「今日から先」を出す形なので、発売日当日に消えることがある。
+        # 当日の本も前回分を残す（他社は月単位の一覧なので従来どおり）
+        keep_before = today.fromordinal(today.toordinal() + 1).isoformat() if pub == SQEX_PUB else today_iso
+        merged = merge_publisher(prev, new, keep_before)
         out += merged
         report[pub] = {"ok": True, "new": len(new), "kept": len(merged) - len(new)}
     out.sort(key=lambda x: (x["release_date"], x["publisher"], x["title"]))

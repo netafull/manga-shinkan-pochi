@@ -249,6 +249,13 @@ class SqexBuildTest(unittest.TestCase):
         self.assertIn(ISBN_A, {b["id"] for b in self.sq(out)})
         self.assertNotIn("sqex:x", {b["id"] for b in self.sq(out)})
 
+    def test_release_day_book_kept_when_dropped_from_calendar(self):
+        # 発売日当日にカレンダーから消えても、前回分は残す（月単位でない一覧のため）
+        prev = [old("sqex:d", "2026-12-07", sqex_id="d")]
+        pubfetch.fetch = FetchMock(self.pages(**{pp.SQEX_CALENDAR_URL: cpage(crow("2026.12.25", "Gファンタジー", "別の本　1", "著者：甲"))}))
+        out, _ = build_backbone.run(datetime.date(2026, 12, 7), prev, log=lambda s: None)
+        self.assertIn("sqex:d", {b["id"] for b in self.sq(out)})
+
     def test_calendar_failure_keeps_previous(self):
         prev = [old("sqex:a", "2026-12-08", sqex_id="a"), old("sqex:p", "2026-11-02", sqex_id="p")]
         pubfetch.fetch = FetchMock(self.pages(**{pp.SQEX_CALENDAR_URL: None}))
