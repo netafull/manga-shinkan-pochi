@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""出版社12社(小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社)の発売予定から data/books.json を更新する。
+"""出版社10社(小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社)の発売予定から data/books.json を更新する。
 
   python3 scripts/build_backbone.py            # キャッシュのみ使う（ネットワークなし）
   python3 scripts/build_backbone.py --fetch    # 一覧ページを各1回取得して更新
