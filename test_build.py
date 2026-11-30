@@ -67,10 +67,13 @@ class CacheParseTest(unittest.TestCase):
         return h
 
     def test_shogakukan(self):
+        # キャッシュは毎日の取得で入れ替わる（/next は「翌月」）。月の頭は件数が少ないので、
+        # 件数の下限や特定の月は決め打ちせず、1件以上・ISBN が正しい・全件が同じ月であることだけ見る。
+        # （2026-12-01、/next が1月分の31件になり「>50」「2026-12」で定期実行が止まった）
         r = pp.parse_shogakukan(self._page(pp.SHOGAKUKAN_URLS[1]))
-        self.assertGreater(len(r), 50)
+        self.assertGreater(len(r), 0)
         self.assertTrue(all(isbnlib.valid_isbn13(b["isbn13"]) for b in r))
-        self.assertTrue(all(b["release_date"].startswith("2026-12") for b in r))
+        self.assertEqual(len({b["release_date"][:7] for b in r}), 1)
 
     def test_akita(self):
         r = pp.parse_akita(self._page(pp.AKITA_URL), today=datetime.date(2026, 11, 20))
