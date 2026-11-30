@@ -121,7 +121,7 @@ class UpdateRunTest(AmazonBase):
         common.dump_records(self.data / "books.json", [b])
         self._run = build_backbone.run
         # 出版社の段はそのまま前回データを返す（ネットワークに出ない）
-        build_backbone.run = lambda today, prev, net=True, use_cache=False, log=print: (prev, {"publishers": {}, "warnings": []})
+        build_backbone.run = lambda today, prev, net=True, use_cache=False, log=print, ichi_formats=None: (prev, {"publishers": {}, "warnings": []})
         self.built = []
         self._yfetch = yomi.fetch_batch
         yomi.fetch_batch = lambda isbns: {i: None for i in isbns}  # テストで openBD に出ない
