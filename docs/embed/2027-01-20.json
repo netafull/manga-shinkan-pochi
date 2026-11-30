@@ -1,6 +1,24 @@
 {
  "date": "2027-01-20",
  "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784045003967",
+    "title": "たらちねパラドクス",
+    "volume": null,
+    "label": "青騎士コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045003974",
+    "title": "月のテネメント",
+    "volume": null,
+    "label": "青騎士コミックス",
+    "url": null,
+    "image": null
+   }
+  ],
   "秋田書店": [
    {
     "id": "9784253022200",
@@ -62,14 +80,6 @@
     "id": "9784253022149",
     "title": "冬嵐記 福島勝千代一代記 3巻",
     "volume": 3,
-    "label": "",
-    "url": null,
-    "image": null
-   },
-   {
-    "id": "9784253022231",
-    "title": "刺青道〜三兄妹の絆〜 1巻",
-    "volume": 1,
     "label": "",
     "url": null,
     "image": null

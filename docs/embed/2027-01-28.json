@@ -1,6 +1,114 @@
 {
  "date": "2027-01-28",
  "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784049723472",
+    "title": "それは、降り積もる雪のような。 1巻",
+    "volume": 1,
+    "label": "アライブ＋",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049723694",
+    "title": "バーテックスフォース 1巻",
+    "volume": 1,
+    "label": "アライブ＋",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049525892",
+    "title": "ラブライブ!虹ヶ咲学園スクールアイドル同好会 叛逆のニジガサキ 2巻",
+    "volume": 2,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049723656",
+    "title": "他校の氷姫を助けたら、お友達から始める事になりました 5巻",
+    "volume": 5,
+    "label": "アライブ＋",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049723465",
+    "title": "公務員、中田忍の悪徳 1巻",
+    "volume": 1,
+    "label": "アライブ＋",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049723649",
+    "title": "旅する情報屋 1巻",
+    "volume": 1,
+    "label": "アライブ＋",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049723632",
+    "title": "異世界旅はニワトリスと共に 2巻",
+    "volume": 2,
+    "label": "アライブ＋",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049723663",
+    "title": "追放された転生王子、呪われた森を《浄化》スキルで聖域化する ~のんびり辺境開拓していたらいつの間にか国ができてました 1巻",
+    "volume": 1,
+    "label": "アライブ＋",
+    "url": null,
+    "image": null
+   }
+  ],
+  "双葉社": [
+   {
+    "id": "9784575863215",
+    "title": "オサナナジミとカノジョと 5巻",
+    "volume": 5,
+    "label": "アクションコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575863222",
+    "title": "ザ・バックラッシャー 3巻",
+    "volume": 3,
+    "label": "アクションコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575441420",
+    "title": "二人一組になってください 3巻",
+    "volume": 3,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575863192",
+    "title": "家系拉麵FUNK LOVE 1巻",
+    "volume": 1,
+    "label": "アクションコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575863208",
+    "title": "氷核のメテオリア 5巻",
+    "volume": 5,
+    "label": "アクションコミックス",
+    "url": null,
+    "image": null
+   }
+  ],
   "小学館": [
    {
     "id": "9784091544261",
@@ -11,9 +119,25 @@
     "image": null
    },
    {
+    "id": "9784091543974",
+    "title": "ヒロたま！ヒロくん",
+    "volume": null,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
     "id": "9784091544285",
     "title": "ベベベベベイビー 6巻",
     "volume": 6,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784091544247",
+    "title": "魔法喧嘩ファイトクラブ 1巻",
+    "volume": 1,
     "label": "",
     "url": null,
     "image": null

@@ -1,6 +1,114 @@
 {
  "date": "2027-01-07",
  "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784049724264",
+    "title": "クールぶり男子と激重男子 2巻",
+    "volume": 2,
+    "label": "カドコミ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049723670",
+    "title": "スイッチを押すとき 1巻",
+    "volume": 1,
+    "label": "カドコミ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049722376",
+    "title": "上手いって言え!!!!!! 2巻",
+    "volume": 2,
+    "label": "カドコミ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049723786",
+    "title": "右園死児報告 3巻",
+    "volume": 3,
+    "label": "カドコミ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049723793",
+    "title": "右園死児報告 4巻",
+    "volume": 4,
+    "label": "カドコミ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049723717",
+    "title": "異世界転生勧誘詐欺 1巻",
+    "volume": 1,
+    "label": "カドコミ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049723779",
+    "title": "育ちすぎたタマ３～うちの飼い猫が世界最強になりました!?～",
+    "volume": null,
+    "label": "カドコミ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049723816",
+    "title": "金曜日のかいほうご飯 1巻",
+    "volume": 1,
+    "label": "カドコミ",
+    "url": null,
+    "image": null
+   }
+  ],
+  "少年画報社": [
+   {
+    "id": "sgh:20270107-95995b49",
+    "title": "31歳地味眼鏡OLさん 7巻",
+    "volume": 7,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270107-1444809e",
+    "title": "あめとむち 7巻",
+    "volume": 7,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270107-c56906e0",
+    "title": "まゆりさんのいる銭湯 3巻",
+    "volume": 3,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270107-45fa7051",
+    "title": "ウツユリ 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270107-4ee85202",
+    "title": "滲み込む隣人 2巻",
+    "volume": 2,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
   "秋田書店": [
    {
     "id": "9784253021937",
@@ -115,7 +223,51 @@
     "image": null
    }
   ],
+  "竹書房": [
+   {
+    "id": "take:10204018",
+    "title": "エリーナ・スカイはもう間違えない 最強魔女のやりなおし幸福譚 1巻",
+    "volume": 1,
+    "label": "バンブーコミックス 異世界ＢＣ",
+    "url": null,
+    "image": null
+   }
+  ],
+  "芳文社": [
+   {
+    "id": "houbun:20270107-1ccd0b67",
+    "title": "おとぼけ部長代理 6巻",
+    "volume": 6,
+    "label": "まんがタイムコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270107-09981a50",
+    "title": "かつては最強無敵の勇者様 〜姫には内緒のレベルダウン生活〜 4巻",
+    "volume": 4,
+    "label": "まんがタイムコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270107-8eefc472",
+    "title": "彼女たちのツモる話 2巻",
+    "volume": 2,
+    "label": "まんがタイムコミックス",
+    "url": null,
+    "image": null
+   }
+  ],
   "講談社": [
+   {
+    "id": "9784065465288",
+    "title": "Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。 14巻",
+    "volume": 14,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065465281?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
    {
     "id": "9784065464168",
     "title": "うちの清楚系委員長がかつて中二病アイドルだったことを俺だけが知っている。 4巻",
@@ -173,6 +325,38 @@
     "image": null
    },
    {
+    "id": "9784065457122",
+    "title": "ラブソング 2巻",
+    "volume": 2,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065457122?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065465257",
+    "title": "中華一番!極 23巻",
+    "volume": 23,
+    "label": "講談社コミックス",
+    "url": "https://www.amazon.co.jp/dp/4065465257?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065465103",
+    "title": "人狼とエルフ 2巻",
+    "volume": 2,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065465109?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065465097",
+    "title": "人生逆転ダンジョン 5巻",
+    "volume": 5,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065465095?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
     "id": "9784065464199",
     "title": "偽りのケンタ 3巻",
     "volume": 3,
@@ -197,6 +381,14 @@
     "image": null
    },
    {
+    "id": "9784065465295",
+    "title": "排水溝につまったスライムを日々かたづけるだけの底辺職、なぜか実力者たちの熱い視線を集めてしまう 2巻",
+    "volume": 2,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/406546529X?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
     "id": "9784065464175",
     "title": "殲滅特区 -怪獣関連犯罪録 3巻",
     "volume": 3,
@@ -210,6 +402,14 @@
     "volume": 6,
     "label": "マガジンエッジKC",
     "url": "https://www.amazon.co.jp/dp/4065464382?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065465233",
+    "title": "異世界ウォーキング 15巻",
+    "volume": 15,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065465230?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": null
    },
    {

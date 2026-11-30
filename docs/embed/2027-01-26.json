@@ -3,6 +3,22 @@
  "publishers": {
   "小学館": [
    {
+    "id": "9784098737239",
+    "title": "オレ様キングダム 愛蔵版 2巻",
+    "volume": 2,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784098737246",
+    "title": "オレ様キングダム 愛蔵版 3巻",
+    "volume": 3,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
     "id": "9784091795342",
     "title": "電撃デイジー 新装版 7巻",
     "volume": 7,

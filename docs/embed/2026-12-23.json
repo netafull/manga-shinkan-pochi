@@ -99,6 +99,24 @@
     "image": "https://m.media-amazon.com/images/I/21bwW6wIxvL._SL500_.jpg"
    }
   ],
+  "一迅社": [
+   {
+    "id": "9784825102484",
+    "title": "「本当の愛など知らない」と言ったのに、私を淫らに啼かせないでください！アンソロジー",
+    "volume": null,
+    "label": "ベビードールCOMICS",
+    "url": "https://www.amazon.co.jp/dp/4825102484?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784825102477",
+    "title": "最強魔術師の溺愛才女 ~元パートナーと復縁したら、二度と離してもらえなくなりました 3巻",
+    "volume": 3,
+    "label": "echo",
+    "url": "https://www.amazon.co.jp/dp/4825102476?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   }
+  ],
   "双葉社": [
    {
     "id": "9784575425758",
@@ -139,6 +157,40 @@
     "label": "モンスターコミックスｆ",
     "url": "https://www.amazon.co.jp/dp/4575425729?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
+   }
+  ],
+  "芳文社": [
+   {
+    "id": "9784832297760",
+    "title": "マジック・パニック! 1巻",
+    "volume": 1,
+    "label": "まんがタイムKRコミックス",
+    "url": "https://www.amazon.co.jp/dp/4832297767?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51gOASC5F1L._SL500_.jpg"
+   },
+   {
+    "id": "9784832297739",
+    "title": "劇場版 魔法少女まどか☆マギカ 〈ワルプルギスの廻天〉 2巻",
+    "volume": 2,
+    "label": "まんがタイムKRコミックスフォワードシリーズ",
+    "url": "https://www.amazon.co.jp/dp/4832297732?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51K5m46ipyL._SL500_.jpg"
+   },
+   {
+    "id": "9784832297746",
+    "title": "愛焦がれキャラメリゼ 2巻",
+    "volume": 2,
+    "label": "まんがタイムKRコミックス",
+    "url": "https://www.amazon.co.jp/dp/4832297740?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51Wv2mcl9FL._SL500_.jpg"
+   },
+   {
+    "id": "9784832297753",
+    "title": "運命のヤマダダダダダダダダダダ 2巻",
+    "volume": 2,
+    "label": "まんがタイムKRコミックス",
+    "url": "https://www.amazon.co.jp/dp/4832297759?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51PBp3Zl8bL._SL500_.jpg"
    }
   ],
   "集英社": [
@@ -220,7 +272,7 @@
     "volume": 6,
     "label": "マーガレットコミックス",
     "url": "https://www.amazon.co.jp/dp/4088433491?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/41vNMdN6imL._SL500_.jpg"
    },
    {
     "id": "9784088678535",

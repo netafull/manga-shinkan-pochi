@@ -1,6 +1,340 @@
 {
  "date": "2027-01-15",
  "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784045002618",
+    "title": "J⇔M ジェイエム 9巻",
+    "volume": 9,
+    "label": "ハルタコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046607225",
+    "title": "この結婚はどうせうまくいかない 7巻",
+    "volume": 7,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046608574",
+    "title": "てのひらの恋とか愛",
+    "volume": null,
+    "label": "フルールコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045002649",
+    "title": "アモ 1巻",
+    "volume": 1,
+    "label": "ハルタコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045002656",
+    "title": "エイリアンと虫ハカセ　小池リクト作品集",
+    "volume": null,
+    "label": "ハルタコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046605641",
+    "title": "ガン飛ばされたので睨み返したら、相手は公爵様でした。これはまずい。 2巻",
+    "volume": 2,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045002632",
+    "title": "ハクメイとミコチ 15巻",
+    "volume": 15,
+    "label": "ハルタコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046608383",
+    "title": "ワケあり男装令嬢、ライバルから求婚される 3巻",
+    "volume": 3,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046604705",
+    "title": "処刑された聖女ですが、皇女に転生してお兄様たちに溺愛されています 1巻",
+    "volume": 1,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610348",
+    "title": "前世が伝説の大魔女だった不遇聖女は皇帝陛下に溺愛されています 4巻",
+    "volume": 4,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046606884",
+    "title": "婚約破棄された研究オタク令嬢ですが、後輩から毎日求婚されています 2巻",
+    "volume": 2,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609816",
+    "title": "婚約破棄を申し出たら溺愛を手に入れました!? アンソロジーコミック 3巻",
+    "volume": 3,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610379",
+    "title": "帝都の鬼は桜を恋う 2巻",
+    "volume": 2,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045002625",
+    "title": "平凡でありふれた、幸せな恋愛。 1巻",
+    "volume": 1,
+    "label": "ハルタコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046606525",
+    "title": "最恐辺境伯に拾われました、小鳥(=悪女?)です 2巻",
+    "volume": 2,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609298",
+    "title": "毎日「帰れ」と言われてたのに、急に溺愛されてます!? 1巻",
+    "volume": 1,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609595",
+    "title": "氷帝と猫かぶり后の寵愛契約 竜鱗宮入れ替わり譚 1巻",
+    "volume": 1,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046608802",
+    "title": "泣いてみろ、乞うてもいい 8巻",
+    "volume": 8,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609250",
+    "title": "盲目の織姫は後宮で皇帝との恋を紡ぐ 6巻",
+    "volume": 6,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609267",
+    "title": "聖女と公爵様の晩酌 ~前世グルメで餌付けして、のんびり楽しい偽物夫婦ぐらし 2巻",
+    "volume": 2,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046605436",
+    "title": "虐げられ令嬢、辺境の色ボケ老人の後妻になるはずが、美貌の辺境伯さまに溺愛されるなんて聞いていません! 2巻",
+    "volume": 2,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046608055",
+    "title": "責任とってよ、田中くん",
+    "volume": null,
+    "label": "フルールコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610027",
+    "title": "軍神の花嫁 7巻",
+    "volume": 7,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609601",
+    "title": "転生付与術師オーレリアの難儀な婚約 1巻",
+    "volume": 1,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609281",
+    "title": "転生聖女ですが、理由あって死神王子と偽装婚約いたしました 1巻",
+    "volume": 1,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609526",
+    "title": "逆行した悪役令嬢は、なぜか魔力を失ったので深窓の令嬢になります 7巻",
+    "volume": 7,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609533",
+    "title": "逆行した悪役令嬢は、なぜか魔力を失ったので深窓の令嬢になります 聖女アンナの物語 3巻",
+    "volume": 3,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046608000",
+    "title": "魔法の鏡 やられっぱなしの気弱令嬢が我慢をやめたとき、反撃を開始します。 1巻",
+    "volume": 1,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610140",
+    "title": "魔法世界の受付嬢になりたいです 10巻",
+    "volume": 10,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045001277",
+    "title": "黒巫鏡談 4巻",
+    "volume": 4,
+    "label": "ハルタコミックス",
+    "url": null,
+    "image": null
+   }
+  ],
+  "双葉社": [
+   {
+    "id": "9784575425888",
+    "title": "王立アカデミーの最強で怠惰な魔法士 教師をすることになったクズ貴族、実は最強魔法士団の「英雄」でした 1巻",
+    "volume": 1,
+    "label": "モンスターコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575425918",
+    "title": "異世界パパ活おじさん 11巻",
+    "volume": 11,
+    "label": "モンスターコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575425895",
+    "title": "辺境に追放されて50年の大賢者は若返り、二度目の英雄伝説が始まる。 3巻",
+    "volume": 3,
+    "label": "モンスターコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575425901",
+    "title": "追放された鍛冶師はチートスキルで伝説を作りまくる ~婚約者に店を追い出されたけど、気ままにモノ作っていられる今の方が幸せです 7巻",
+    "volume": 7,
+    "label": "モンスターコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575425673",
+    "title": "非モテサラリーマン40歳の誕生日に突然大魔導士に覚醒する #花岡修太朗40歳独身彼女なしが世界トレンド1位 2巻",
+    "volume": 2,
+    "label": "モンスターコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575426076",
+    "title": "魔王軍四天王がかわいすぎて倒せない 2巻",
+    "volume": 2,
+    "label": "モンスターコミックス",
+    "url": null,
+    "image": null
+   }
+  ],
+  "少年画報社": [
+   {
+    "id": "sgh:20270115-49503f4f",
+    "title": "婚約破棄されましたが、わらしべ結婚で幸せを掴みました! 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270115-4744c43c",
+    "title": "死に戻り令嬢の仮初め結婚 ~二度目の人生は生真面目将軍と星獣もふもふ 7巻",
+    "volume": 7,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270115-301eecef",
+    "title": "異世界ホテルへようこそ ~魔族で勇者な最強姉たちから溺愛されて困ってます 6巻",
+    "volume": 6,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270115-c465ed3b",
+    "title": "異世界水族館のつくりかた 2巻",
+    "volume": 2,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270115-b8208625",
+    "title": "鬼々譚譚 月夜の百鬼録 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
   "秋田書店": [
    {
     "id": "9784253022071",
@@ -131,7 +465,97 @@
     "image": null
    }
   ],
+  "竹書房": [
+   {
+    "id": "take:10206657",
+    "title": "どうやら俺は今どきギャルな歳上幼馴染から激重感情を向けられているらしい 4巻",
+    "volume": 4,
+    "label": "竹コミ！",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "take:10206652",
+    "title": "スパロウズホテル 17巻",
+    "volume": 17,
+    "label": "竹コミ！",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "take:10206653",
+    "title": "動物のおしゃべり 31巻",
+    "volume": 31,
+    "label": "竹コミ！",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "take:10206654",
+    "title": "姉と弟がまぁまぁ仲良く暮らす日常。 4巻",
+    "volume": 4,
+    "label": "竹コミ！",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "take:10206649",
+    "title": "気になるあの子は激重感情なおとこのこでした",
+    "volume": null,
+    "label": "竹コミ！",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "take:10206655",
+    "title": "犬猿の仲だけど身体の相性は最高百合アンソロジー（仮）",
+    "volume": null,
+    "label": "竹コミ！",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "take:10206656",
+    "title": "義妹新婚 距離感おかしい義理の妹がグイグイくるんだが!? 4巻",
+    "volume": 4,
+    "label": "竹コミ！",
+    "url": null,
+    "image": null
+   }
+  ],
   "講談社": [
+   {
+    "id": "9784065465349",
+    "title": "ゆめねこねくと 11巻",
+    "volume": 11,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065465346?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065465424",
+    "title": "シャングリラ・フロンティア 29巻",
+    "volume": 29,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065465427?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065465448",
+    "title": "ドリーム☆ジャンボ☆ガール 8巻",
+    "volume": 8,
+    "label": "講談社コミックス",
+    "url": "https://www.amazon.co.jp/dp/4065465443?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065465370",
+    "title": "彼女、お借りします 49巻",
+    "volume": 49,
+    "label": "講談社コミックス",
+    "url": "https://www.amazon.co.jp/dp/4065465370?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
    {
     "id": "9784065468654",
     "title": "文庫版 賭博黙示録カイジ 6巻",
@@ -146,6 +570,14 @@
     "volume": 7,
     "label": "講談社文庫",
     "url": "https://www.amazon.co.jp/dp/4065468663?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065465394",
+    "title": "黒岩メダカに私の可愛いが通じない 27巻",
+    "volume": 27,
+    "label": "講談社コミックス",
+    "url": "https://www.amazon.co.jp/dp/4065465397?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": null
    }
   ]

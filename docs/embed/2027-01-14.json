@@ -1,0 +1,131 @@
+{
+ "date": "2027-01-14",
+ "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784049723922",
+    "title": "嘘つき陛下が私に執着する理由 7巻",
+    "volume": 7,
+    "label": "MANGAバル コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049723953",
+    "title": "怠惰の魔女スピーシィ 4巻",
+    "volume": 4,
+    "label": "MANGAバル コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049722413",
+    "title": "極魔法少女 2巻",
+    "volume": 2,
+    "label": "MANGAバル コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049723960",
+    "title": "血契のアナスタシア 4巻",
+    "volume": 4,
+    "label": "MANGAバル コミックス",
+    "url": null,
+    "image": null
+   }
+  ],
+  "双葉社": [
+   {
+    "id": "9784575340297",
+    "title": "この人、私の婚約者ですから!と噓に巻き込んだ御曹司がなぜか話を合わせてくるんですが!? 1巻",
+    "volume": 1,
+    "label": "ジュールコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575863161",
+    "title": "スタートオーバー 2巻",
+    "volume": 2,
+    "label": "アクションコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575340303",
+    "title": "俺様外科医の溺愛包囲網 3巻",
+    "volume": 3,
+    "label": "ジュールコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575863178",
+    "title": "小3アシベ QQゴマちゃん 5巻",
+    "volume": 5,
+    "label": "アクションコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575863185",
+    "title": "押しかけギャルの中村さん 10巻",
+    "volume": 10,
+    "label": "まんがタウン",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575863154",
+    "title": "替霊 ~カエ・ダマ 2巻",
+    "volume": 2,
+    "label": "アクションコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575863147",
+    "title": "深夜0時のご褒美ごはん 1巻",
+    "volume": 1,
+    "label": "アクションコミックス",
+    "url": null,
+    "image": null
+   }
+  ],
+  "芳文社": [
+   {
+    "id": "houbun:20270114-ccaa1719",
+    "title": "お嬢様、懺悔する。 4巻",
+    "volume": 4,
+    "label": "芳文社コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270114-bb7c9054",
+    "title": "俺以外、全員無職。 5巻",
+    "volume": 5,
+    "label": "芳文社コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270114-febf2e68",
+    "title": "死ぬより先に飯を食え 1巻",
+    "volume": 1,
+    "label": "芳文社コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270114-bfdc8a2e",
+    "title": "神様のバレー 42巻",
+    "volume": 42,
+    "label": "芳文社コミックス",
+    "url": null,
+    "image": null
+   }
+  ]
+ }
+}

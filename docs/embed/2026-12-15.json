@@ -24,7 +24,7 @@
     "volume": 2,
     "label": "ハルタコミックス",
     "url": "https://www.amazon.co.jp/dp/4045003185?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/31IOPHnMZuL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51mSEG25lVL._SL500_.jpg"
    },
    {
     "id": "9784045002540",
@@ -73,6 +73,16 @@
     "label": "ハルタコミックス",
     "url": "https://www.amazon.co.jp/dp/4045002596?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51V1oBPvqdL._SL500_.jpg"
+   }
+  ],
+  "スクウェア・エニックス": [
+   {
+    "id": "sqex:20261215-7fcdd1f2",
+    "title": "メイデーア転生物語 この世界で一番悪い魔女 12巻",
+    "volume": 12,
+    "label": "Gファンタジー",
+    "url": null,
+    "image": null
    }
   ],
   "双葉社": [

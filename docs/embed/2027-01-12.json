@@ -1,6 +1,32 @@
 {
  "date": "2027-01-12",
  "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784045003936",
+    "title": "ひとごとごと 2巻",
+    "volume": 2,
+    "label": "ビームコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045004001",
+    "title": "ススムとニコ 1巻",
+    "volume": 1,
+    "label": "ビームコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045003950",
+    "title": "怪談遠野物語",
+    "volume": null,
+    "label": "ビームコミックス",
+    "url": null,
+    "image": null
+   }
+  ],
   "小学館": [
    {
     "id": "9784098550975",
@@ -27,6 +53,14 @@
     "image": null
    },
    {
+    "id": "9784098550814",
+    "title": "サイコアイズ 9巻",
+    "volume": 9,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
     "id": "9784098550722",
     "title": "全部救ってやる 9巻",
     "volume": 9,
@@ -47,6 +81,58 @@
     "title": "魔王都市@comic 4巻",
     "volume": 4,
     "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
+  "少年画報社": [
+   {
+    "id": "sgh:20270112-e9165461",
+    "title": "それでも朝にはおなかがへっている 鎌倉稲荷荘のごはん 4巻",
+    "volume": 4,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270112-edfb6373",
+    "title": "エルフとバイクと帝国地理調査員と 6巻",
+    "volume": 6,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270112-c6b7c525",
+    "title": "エンゲージ・フォー・プリンセス 2巻",
+    "volume": 2,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270112-d433ae02",
+    "title": "鬼門街KARMA 13巻",
+    "volume": 13,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
+  "芳文社": [
+   {
+    "id": "houbun:20270112-fcd116b9",
+    "title": "しゅがー・みーつ・がーる! 6巻",
+    "volume": 6,
+    "label": "まんがタイムKRコミックスフォワードシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270112-dd83e761",
+    "title": "明るいミライ 3巻",
+    "volume": 3,
+    "label": "まんがタイムKRコミックスフォワードシリーズ",
     "url": null,
     "image": null
    }

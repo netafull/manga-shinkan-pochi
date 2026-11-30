@@ -251,6 +251,24 @@
     "image": "https://m.media-amazon.com/images/I/31Vc7RpepLL._SL500_.jpg"
    }
   ],
+  "一迅社": [
+   {
+    "id": "9784825102392",
+    "title": "たゆたう恋の散り際に 2巻",
+    "volume": 2,
+    "label": "百合姫コミックス",
+    "url": "https://www.amazon.co.jp/dp/4825102395?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784825102415",
+    "title": "超深宇宙より愛をこめて 3巻",
+    "volume": 3,
+    "label": "百合姫コミックス",
+    "url": "https://www.amazon.co.jp/dp/4825102417?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   }
+  ],
   "双葉社": [
    {
     "id": "9784575340266",
@@ -502,7 +520,7 @@
     "volume": 8,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088944445?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51Moc859pQL._SL500_.jpg"
    },
    {
     "id": "9784088944661",
@@ -518,7 +536,7 @@
     "volume": 4,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088943848?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/41tvfrPj-oL._SL500_.jpg"
    },
    {
     "id": "9784088944135",
@@ -526,7 +544,7 @@
     "volume": 5,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088944135?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/413MVNSw1bL._SL500_.jpg"
    },
    {
     "id": "9784088944333",
@@ -542,7 +560,7 @@
     "volume": 24,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088944585?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51nxEe85OaL._SL500_.jpg"
    },
    {
     "id": "9784088944517",
@@ -550,7 +568,7 @@
     "volume": 10,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088944518?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51HUKhHdUqL._SL500_.jpg"
    },
    {
     "id": "9784088944401",
@@ -566,7 +584,7 @@
     "volume": 2,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088945409?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/41mlcT82hzL._SL500_.jpg"
    },
    {
     "id": "9784088944500",
@@ -574,7 +592,7 @@
     "volume": 8,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/408894450X?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51t4vUPqHgL._SL500_.jpg"
    },
    {
     "id": "9784088944531",
@@ -614,7 +632,7 @@
     "volume": 3,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088943783?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51GVD+1Z3eL._SL500_.jpg"
    },
    {
     "id": "9784088944999",
@@ -654,7 +672,7 @@
     "volume": 3,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088944623?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51GbhEkA6cL._SL500_.jpg"
    },
    {
     "id": "9784088944609",
@@ -662,7 +680,7 @@
     "volume": 20,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088944607?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51VId1mUZdL._SL500_.jpg"
    },
    {
     "id": "9784088944883",
@@ -678,7 +696,7 @@
     "volume": 4,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088944143?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/41VmI608v-L._SL500_.jpg"
    },
    {
     "id": "9784088944340",
@@ -694,7 +712,7 @@
     "volume": 28,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088944569?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51CvGMMhGvL._SL500_.jpg"
    },
    {
     "id": "9784088941943",
@@ -718,7 +736,7 @@
     "volume": 4,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088944615?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51SQIVLjg+L._SL500_.jpg"
    },
    {
     "id": "9784088944432",
@@ -742,7 +760,7 @@
     "volume": 4,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088944461?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51uCTOSFtlL._SL500_.jpg"
    },
    {
     "id": "9784088943978",
@@ -750,7 +768,7 @@
     "volume": 5,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/408894397X?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/513hbs9THpL._SL500_.jpg"
    },
    {
     "id": "9784088944456",
@@ -758,7 +776,7 @@
     "volume": 18,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088944453?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/41Lg8bFDk4L._SL500_.jpg"
    },
    {
     "id": "9784088944593",
@@ -766,7 +784,7 @@
     "volume": 1,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088944593?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51aFznZKdrL._SL500_.jpg"
    },
    {
     "id": "9784088944630",
@@ -782,7 +800,7 @@
     "volume": 3,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088944674?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51JFz1NAetL._SL500_.jpg"
    }
   ]
  }

@@ -1,0 +1,33 @@
+{
+ "date": "2027-01-21",
+ "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784046609304",
+    "title": "世界の終わりの世界録 15巻",
+    "volume": 15,
+    "label": "MFコミックス アライブシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784043302321",
+    "title": "真夜中の落とし物センター",
+    "volume": null,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
+  "講談社": [
+   {
+    "id": "9784065464014",
+    "title": "ドスカルト 1巻",
+    "volume": 1,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065464013?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   }
+  ]
+ }
+}

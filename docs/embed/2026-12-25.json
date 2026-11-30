@@ -1,6 +1,154 @@
 {
  "date": "2026-12-25",
  "publishers": {
+  "スクウェア・エニックス": [
+   {
+    "id": "sqex:20261225-bf932a8c",
+    "title": "MURCIÉLAGO -ムルシエラゴ 30巻",
+    "volume": 30,
+    "label": "ヤングガンガン",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20261225-245528ff",
+    "title": "『ディズニー ツイステッドワンダーランド』アンソロジーコミック 3巻",
+    "volume": 3,
+    "label": "Gファンタジー",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20261225-7beb33a7",
+    "title": "アンタと幼なじみってだけでもイヤなのに!~絶交から始まるS級美少女との学園成り上がり生活 3巻",
+    "volume": 3,
+    "label": "ビッグガンガン",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20261225-224ba352",
+    "title": "プラスチック姉さん 31巻",
+    "volume": 31,
+    "label": "ヤングガンガン",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20261225-547c0eeb",
+    "title": "モスクワ2160 5巻",
+    "volume": 5,
+    "label": "ビッグガンガン",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20261225-e7bf14ff",
+    "title": "作者の気持ちを答えなさい 1巻",
+    "volume": 1,
+    "label": "ヤングガンガン",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20261225-7c6affb8",
+    "title": "古民家ギャルとリノベ暮らし 1巻",
+    "volume": 1,
+    "label": "ビッグガンガン",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20261225-05867a2b",
+    "title": "四百四鬼 12巻",
+    "volume": 12,
+    "label": "Gファンタジー",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20261225-ffc883f9",
+    "title": "妖怪学校の先生はじめました! 22巻",
+    "volume": 22,
+    "label": "Gファンタジー",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20261225-7ab419f0",
+    "title": "妖怪学校の先生はじめました! 22巻",
+    "volume": 22,
+    "label": "Gファンタジー",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20261225-e044ee35",
+    "title": "月ヶ瀬八千詠名言集 3巻",
+    "volume": 3,
+    "label": "ヤングガンガン",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20261225-5080f0ed",
+    "title": "終電過ぎたら何して遊ぶ? 1巻",
+    "volume": 1,
+    "label": "ヤングガンガン",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20261225-fa383519",
+    "title": "魔法少女勧誘失敗プイチョ! 2巻",
+    "volume": 2,
+    "label": "ビッグガンガン",
+    "url": null,
+    "image": null
+   }
+  ],
+  "一迅社": [
+   {
+    "id": "9784825102552",
+    "title": "お前、タヌキにならねーか? 11巻",
+    "volume": 11,
+    "label": "comic POOL",
+    "url": "https://www.amazon.co.jp/dp/4825102557?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784825102583",
+    "title": "ド天然令嬢の穏やかな日常 1巻",
+    "volume": 1,
+    "label": "comic LAKE",
+    "url": "https://www.amazon.co.jp/dp/4825102581?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51NEIrffSZL._SL500_.jpg"
+   },
+   {
+    "id": "9784825102606",
+    "title": "友達の姉ちゃんに恋した話 5巻",
+    "volume": 5,
+    "label": "comic POOL",
+    "url": "https://www.amazon.co.jp/dp/4825102603?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51Nx7jP7CYL._SL500_.jpg"
+   },
+   {
+    "id": "9784825102576",
+    "title": "殿下、あなたが捨てた女が本物の聖女です 6巻",
+    "volume": 6,
+    "label": "comic LAKE",
+    "url": "https://www.amazon.co.jp/dp/4825102573?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784825102569",
+    "title": "生贄の聖女は生まれ変わっても魔王様に愛を捧ぐ 2巻",
+    "volume": 2,
+    "label": "comic LAKE",
+    "url": "https://www.amazon.co.jp/dp/4825102565?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   }
+  ],
   "小学館": [
    {
     "id": "9784091544018",

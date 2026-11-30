@@ -27,6 +27,14 @@
     "image": null
    },
    {
+    "id": "9784065465127",
+    "title": "たまらないのは恋なのか 8巻",
+    "volume": 8,
+    "label": "講談社コミックス別冊フレンド",
+    "url": "https://www.amazon.co.jp/dp/4065465125?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
     "id": "9784065461518",
     "title": "とことんクズな渡良瀬なのに 5巻",
     "volume": 5,
@@ -83,6 +91,14 @@
     "image": null
    },
    {
+    "id": "9784065463925",
+    "title": "ニャンたるライフだ! 2巻",
+    "volume": 2,
+    "label": "KC KISS",
+    "url": "https://www.amazon.co.jp/dp/4065463920?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
     "id": "9784065463956",
     "title": "ハイスペ弁護士との同居生活は最低で最高です。 11巻",
     "volume": 11,
@@ -104,6 +120,14 @@
     "volume": 1,
     "label": "KCデラックス",
     "url": "https://www.amazon.co.jp/dp/4065464021?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065463864",
+    "title": "俺が伏見にときめいてるわけがない 2巻",
+    "volume": 2,
+    "label": "講談社コミックス別冊フレンド",
+    "url": "https://www.amazon.co.jp/dp/4065463866?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": null
    },
    {
@@ -139,11 +163,27 @@
     "image": null
    },
    {
+    "id": "9784065464151",
+    "title": "綿巻くんの恋に触れたい 2巻",
+    "volume": 2,
+    "label": "",
+    "url": "https://www.amazon.co.jp/dp/4065464153?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
     "id": "9784065464038",
     "title": "雲隠れロマンティック 1巻",
     "volume": 1,
     "label": "KC デザート",
     "url": "https://www.amazon.co.jp/dp/406546403X?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065463918",
+    "title": "零れるよるに 8巻",
+    "volume": 8,
+    "label": "KC KISS",
+    "url": "https://www.amazon.co.jp/dp/4065463912?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": null
    }
   ]

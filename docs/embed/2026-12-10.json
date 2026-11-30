@@ -212,7 +212,7 @@
     "volume": 2,
     "label": "ビッグコミックス",
     "url": "https://www.amazon.co.jp/dp/4098641860?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51mDygPWU0L._SL500_.jpg"
    },
    {
     "id": "9784098735860",
@@ -228,7 +228,7 @@
     "volume": 5,
     "label": "flowers コミックス",
     "url": "https://www.amazon.co.jp/dp/4091671241?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/418kZ4hePML._SL500_.jpg"
    },
    {
     "id": "9784098735938",

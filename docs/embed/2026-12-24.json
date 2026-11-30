@@ -144,7 +144,7 @@
     "volume": 2,
     "label": "角川コミックス・エース",
     "url": "https://www.amazon.co.jp/dp/4041180554?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41UUKvjMITL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51I1vtjdpYL._SL500_.jpg"
    },
    {
     "id": "9784049525922",
@@ -168,7 +168,7 @@
     "volume": 11,
     "label": "角川コミックス・エース",
     "url": "https://www.amazon.co.jp/dp/4041180600?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41UUKvjMITL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51vhSy-chWL._SL500_.jpg"
    },
    {
     "id": "9784049525939",
@@ -403,6 +403,48 @@
     "image": "https://m.media-amazon.com/images/I/41ZZN1DVfIL._SL500_.jpg"
    }
   ],
+  "一迅社": [
+   {
+    "id": "9784825102026",
+    "title": "3000年封印されし邪龍ちゃんと友達になりました 3巻",
+    "volume": 3,
+    "label": "HOWLコミックス",
+    "url": "https://www.amazon.co.jp/dp/4825102026?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784825102521",
+    "title": "二度目の人生は「ぐーたらライフ」で。~働きたくないので、今のうちに魔法で開拓しておきます 1巻",
+    "volume": 1,
+    "label": "REXコミックス",
+    "url": "https://www.amazon.co.jp/dp/4825102522?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784825102507",
+    "title": "落ちこぼれ衛士見習いの少年。(実は)最強最悪の暗殺者。 6巻",
+    "volume": 6,
+    "label": "REXコミックス",
+    "url": "https://www.amazon.co.jp/dp/4825102506?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784825102491",
+    "title": "魔力0で最強の大賢者 ~それは魔法ではない、物理だ! 13巻",
+    "volume": 13,
+    "label": "REXコミックス",
+    "url": "https://www.amazon.co.jp/dp/4825102492?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784825102514",
+    "title": "魔王の娘は勇者と政略結婚したい 2巻",
+    "volume": 2,
+    "label": "REXコミックス",
+    "url": "https://www.amazon.co.jp/dp/4825102514?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   }
+  ],
   "双葉社": [
    {
     "id": "9784575441369",
@@ -519,11 +561,35 @@
   ],
   "小学館": [
    {
+    "id": "9784099432560",
+    "title": "オレ様キングダム 愛蔵版 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784098736669",
+    "title": "シャイニング! 10巻",
+    "volume": 10,
+    "label": "",
+    "url": "https://www.amazon.co.jp/dp/4098736667?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
     "id": "9784098736683",
     "title": "ビューティーポップ Returns 2巻",
     "volume": 2,
     "label": "",
     "url": "https://www.amazon.co.jp/dp/4098736683?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784098736652",
+    "title": "メイドは恋する蜂谷くん 7巻",
+    "volume": 7,
+    "label": "",
+    "url": "https://www.amazon.co.jp/dp/4098736659?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
    {
@@ -671,6 +737,40 @@
     "label": "ヤングチャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253021662?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
+   }
+  ],
+  "芳文社": [
+   {
+    "id": "9784832206823",
+    "title": "ぼっち・ざ・ろっく!外伝 廣井きくりの深酒日記 8巻",
+    "volume": 8,
+    "label": "芳文社コミックス/FUZコミックス",
+    "url": "https://www.amazon.co.jp/dp/4832206826?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51APc7Qp0pL._SL500_.jpg"
+   },
+   {
+    "id": "houbun:20261224-8926a5f3",
+    "title": "絶対悪の怪物 5巻",
+    "volume": 5,
+    "label": "芳文社コミックス/FUZコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20261224-3ef398bb",
+    "title": "踊町コミックハウス 3巻",
+    "volume": 3,
+    "label": "芳文社コミックス/FUZコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784832206816",
+    "title": "軍人婿さんと大根嫁さん 11巻",
+    "volume": 11,
+    "label": "芳文社コミックス/FUZコミックス",
+    "url": "https://www.amazon.co.jp/dp/4832206818?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51524bGAjFL._SL500_.jpg"
    }
   ]
  }

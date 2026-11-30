@@ -1,6 +1,176 @@
 {
  "date": "2027-01-27",
  "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784046610607",
+    "title": "きょうはなにしよう? 2巻",
+    "volume": 2,
+    "label": "MFC キューンシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049525380",
+    "title": "ぷれいめ~と 1巻",
+    "volume": 1,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046607928",
+    "title": "アルファ嫌いのオメガ令息が寡黙な騎士に溺愛されるまで 2巻",
+    "volume": 2,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526660",
+    "title": "グラン&グルメ 5巻",
+    "volume": 5,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526424",
+    "title": "ダチとバカやってる時がいちばん楽しい",
+    "volume": null,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526677",
+    "title": "デカパイ騎士まかり通る! 1巻",
+    "volume": 1,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609786",
+    "title": "モブヘブン 2巻",
+    "volume": 2,
+    "label": "MFC キューンシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609120",
+    "title": "ラスボス系悪役令息が望むのは、原作通りの没落ルート 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526684",
+    "title": "一緒に剣の修行をした幼馴染が奴隷になっていたので、Sランク冒険者の僕は彼女を買って守ることにした 5巻",
+    "volume": 5,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526783",
+    "title": "主人公の幼馴染が、脇役の俺にグイグイくる 1巻",
+    "volume": 1,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609090",
+    "title": "准教授・高槻彰良の推察 8巻",
+    "volume": 8,
+    "label": "MFコミックス ジーンシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526691",
+    "title": "名探偵サブスクリプション 1巻",
+    "volume": 1,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526790",
+    "title": "宮廷鍛冶師の幸せな日常 8巻",
+    "volume": 8,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526769",
+    "title": "幻想水滸伝 The Anime ~本物の英雄 1巻",
+    "volume": 1,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526462",
+    "title": "彗星、ロック・ユー 2巻",
+    "volume": 2,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049525724",
+    "title": "或るバイトを募集しています",
+    "volume": null,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526455",
+    "title": "波よりも穏やかで、星よりも青く 2巻",
+    "volume": 2,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609076",
+    "title": "漫画 刀剣乱舞無双 2巻",
+    "volume": 2,
+    "label": "MFコミックス ジーンシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046608017",
+    "title": "神子で召喚されたけど、隣の人がハイスペックすぎてお呼びでなかった 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526448",
+    "title": "終末ツーリング 10巻",
+    "volume": 10,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526752",
+    "title": "美少女しかいない生徒会の議題がいつも俺な件 1巻",
+    "volume": 1,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   }
+  ],
   "秋田書店": [
    {
     "id": "9784253022378",
@@ -87,6 +257,56 @@
     "title": "零落銃士の無限再起 1巻",
     "volume": 1,
     "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
+  "芳文社": [
+   {
+    "id": "houbun:20270127-9066deac",
+    "title": "きみとボドゲが作りたい! 2巻",
+    "volume": 2,
+    "label": "まんがタイムKRコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270127-1387b6e7",
+    "title": "ずんだもんTV! 3巻",
+    "volume": 3,
+    "label": "まんがタイムKRコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270127-fead20b5",
+    "title": "ほうかごバスケット 3巻",
+    "volume": 3,
+    "label": "まんがタイムKRコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270127-809aadde",
+    "title": "アイドルビーバック! 4巻",
+    "volume": 4,
+    "label": "まんがタイムKRコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270127-31659e2c",
+    "title": "エイティエイトを2でわって 4巻",
+    "volume": 4,
+    "label": "まんがタイムKRコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270127-a068374d",
+    "title": "メディアミックス*ガールズ 2巻",
+    "volume": 2,
+    "label": "まんがタイムKRコミックス",
     "url": null,
     "image": null
    }

@@ -67,6 +67,40 @@
     "image": "https://m.media-amazon.com/images/I/51hTg4T7q1L._SL500_.jpg"
    }
   ],
+  "スクウェア・エニックス": [
+   {
+    "id": "sqex:20261222-cca61c00",
+    "title": "える先生と編集くん 1巻",
+    "volume": 1,
+    "label": "ガンガンJOKER",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20261222-a29df797",
+    "title": "ブラトデア 9巻",
+    "volume": 9,
+    "label": "ガンガンJOKER",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20261222-c4d4c39a",
+    "title": "今日なに着てこ 1巻",
+    "volume": 1,
+    "label": "ガンガンpixiv",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20261222-ab8ead5e",
+    "title": "席替えしたら陽キャに囲まれた話。 2巻",
+    "volume": 2,
+    "label": "ガンガンpixiv",
+    "url": null,
+    "image": null
+   }
+  ],
   "講談社": [
    {
     "id": "9784065461136",
@@ -233,7 +267,7 @@
     "title": "出禁のモグラ 14巻",
     "volume": 14,
     "label": "講談社キャラクターズA",
-    "url": "https://www.amazon.co.jp/dp/4065461731?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "url": "https://www.amazon.co.jp/dp/4065461731?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
    {

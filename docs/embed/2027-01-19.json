@@ -1,6 +1,16 @@
 {
  "date": "2027-01-19",
  "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784041177310",
+    "title": "機動戦士ガンダムSEED FREEDOM ASTRAY 3巻",
+    "volume": 3,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   }
+  ],
   "小学館": [
    {
     "id": "9784091582560",
@@ -22,6 +32,14 @@
     "id": "9784098550944",
     "title": "TSUYOSHI 誰も勝てない、アイツには 33巻",
     "volume": 33,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784091582584",
+    "title": "ゾン100~ゾンビになるまでにしたい100のこと 24巻",
+    "volume": 24,
     "label": "",
     "url": null,
     "image": null

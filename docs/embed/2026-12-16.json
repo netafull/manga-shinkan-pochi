@@ -1,6 +1,16 @@
 {
  "date": "2026-12-16",
  "publishers": {
+  "一迅社": [
+   {
+    "id": "9784825102385",
+    "title": "琉球バッカニア 4巻",
+    "volume": 4,
+    "label": "HOWLコミックス",
+    "url": "https://www.amazon.co.jp/dp/4825102387?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51Q0ZKXv1-L._SL500_.jpg"
+   }
+  ],
   "秋田書店": [
    {
     "id": "9784253021449",
@@ -50,7 +60,7 @@
     "volume": 9,
     "label": "竹コミ！",
     "url": "https://www.amazon.co.jp/dp/4801991475?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/41EG3KkaDvL._SL500_.jpg"
    },
    {
     "id": "9784801991453",
@@ -58,7 +68,7 @@
     "volume": 7,
     "label": "竹コミ！",
     "url": "https://www.amazon.co.jp/dp/4801991459?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51hH-+9sI2L._SL500_.jpg"
    },
    {
     "id": "9784801991460",
@@ -90,7 +100,7 @@
     "volume": 5,
     "label": "B6廉価コミックス",
     "url": "https://www.amazon.co.jp/dp/4801977901?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51WADY0VN0L._SL500_.jpg"
    }
   ],
   "講談社": [
