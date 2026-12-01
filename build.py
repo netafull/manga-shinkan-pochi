@@ -9,6 +9,7 @@ import datetime
 import hashlib
 import json
 import os
+import re
 import shutil
 import unicodedata
 from html import escape
@@ -32,6 +33,10 @@ DESCRIPTION = ("コミック新刊の発売日を発売日順にまとめたサ�
 MANGA_POCHI = "https://manga.netaful.jp/"
 # 日付・月別ページの説明文の後半（出典の説明）。出版社を増やしたら社数も直す
 SOURCE_NOTE = "小学館・集英社・講談社・KADOKAWAなど12社の紙のコミックスを、出版社の発売予定とAmazonの商品情報からまとめています。"
+# AdSense（手動の広告ユニットだけ。Auto adsは使わない）。ポチシリーズ共通の値。
+# どちらかが空なら、広告タグ・広告枠・広告の開示文を一切出さない。埋め込み（docs/embed/）には使わない
+ADSENSE_CLIENT = "ca-pub-2195959398357532"
+ADSENSE_SLOT = "1215675017"
 WEEKDAYS = "月火水木金土日"
 PUBLISHERS = {  # slug -> (表示名, 公式ページ)
     "shogakukan": ("小学館", "https://www.shogakukan.co.jp/calendar/paper/comics"),
@@ -194,6 +199,50 @@ def canonical_of(path):
     return f"{SITE_URL}/{path}"
 
 
+def ads_enabled():
+    return bool(ADSENSE_CLIENT and ADSENSE_SLOT)
+
+
+def adsense_loader():
+    if not ads_enabled():
+        return ""
+    return ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='
+            f'{escape(ADSENSE_CLIENT, quote=True)}" crossorigin="anonymous"></script>\n')
+
+
+def render_ad_slot():
+    """手動の広告ユニット。設定が空なら何も出さない。h1より上・ヘッダー内には置かない。
+    data-ad-formatはrectangle（他のポチと同じ。autoだと縦長の広告が来る）"""
+    if not ads_enabled():
+        return ""
+    return f"""<div class="ad-slot">
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="{escape(ADSENSE_CLIENT, quote=True)}"
+     data-ad-slot="{escape(ADSENSE_SLOT, quote=True)}"
+     data-ad-format="rectangle"
+     data-full-width-responsive="true"></ins>
+</div>"""
+
+
+# 表示されている枠だけpushし、隠れている枠はAdSenseの対象から外す（一度pushした<ins>は再利用できない）
+AD_JS = """<script>
+function syncAds() {
+  document.querySelectorAll("ins[data-ad-slot]").forEach(function (ins) {
+    if (ins.dataset.pushed) return;
+    if (ins.offsetParent === null) {
+      ins.classList.remove("adsbygoogle");
+      return;
+    }
+    ins.classList.add("adsbygoogle");
+    ins.dataset.pushed = "1";
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
+  });
+}
+syncAds();
+</script>"""
+
+
 def head(title, desc, canonical=None, ld="", top=False):
     """canonical=None は 404 用（canonical・OGPなし）。
     top=True（トップページ）だけ、ヘッダーのサイト名を h1 にする（他のポチと同じ）。"""
@@ -218,7 +267,7 @@ def head(title, desc, canonical=None, ld="", top=False):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{ga4_snippet()}<title>{escape(title)}</title>
+{ga4_snippet()}{adsense_loader()}<title>{escape(title)}</title>
 <meta name="description" content="{escape(desc, quote=True)}">
 {meta}<link rel="icon" type="image/png" sizes="96x96" href="/static/assets/favicon.png">
 <link rel="icon" type="image/x-icon" href="/static/assets/favicon.ico" sizes="48x48">
@@ -249,6 +298,10 @@ def series_nav():
             + '<a href="https://pochi.netaful.jp/">ポチフル</a>\n</nav>\n')
 
 
+DISCLOSURE_ADS = "当サイトはGoogle AdSenseを掲載し、Googleアナリティクスを使っています。いずれもCookieを使うことがあります。"
+DISCLOSURE_GA_ONLY = "Googleアナリティクス（Cookie）を利用しています。"
+
+
 def foot(extra=""):
     return f"""{extra}
 </main>
@@ -256,7 +309,7 @@ def foot(extra=""):
 <p class="affil">Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。</p>
 <p>発売日などは出版社の公式情報とAmazonの商品情報をもとに掲載しています。購入前に公式情報をご確認ください。</p>
 <p>当サイトは各出版社・Amazonとは関係のない非公式サイトです。</p>
-<p>Googleアナリティクス（Cookie）を利用しています。</p>
+<p>{DISCLOSURE_ADS if ads_enabled() else DISCLOSURE_GA_ONLY}</p>
 <p><a href="/">トップ</a></p>
 {series_nav()}</footer>
 </body>
@@ -318,6 +371,10 @@ def by_date(books):
 
 
 def write(path, html):
+    if ads_enabled():
+        # AdSenseはvignette(全画面)広告をサイト単位で無効にできないので、リンクごとに印を付ける
+        # （埋め込みページはこの関数を通らない）
+        html = re.sub(r'<a (?![^>]*data-google-vignette)', '<a data-google-vignette="false" ', html)
     p = DOCS / path
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(html, encoding="utf-8")
@@ -402,6 +459,7 @@ def build_work_index(works, page):
             body += (f'<li><a href="/work/{w["slug"]}/">{escape(w["title"])}</a> '
                      f'<span class="meta">{escape(w["author"] or "")}　{escape(w["publisher"])}　最新: {v}（{d[:4]}年{fmt_date(d)}）</span></li>')
         body += "</ul></section>"
+    body += render_ad_slot()
     page(f"マンガ・コミック作品一覧（五十音順）｜{NAME}",
          f"{NAME}が発売予定を把握しているマンガ・コミック{len(works)}作品の一覧です。作品名から最新刊の発売日を確認できます。",
          "work/index.html", body, jsonld(crumb_ld))
@@ -535,7 +593,8 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
         return h.replace("{MONTH}", month_nav).replace("{PUBNAV}", pubnav)
 
     def page(title, desc, path, body, ld=""):
-        write(path, fill(head(title, desc, canonical_of(path), ld, top=(path == "index.html"))) + body + foot())
+        extra = AD_JS if 'class="ad-slot"' in body else ""
+        write(path, fill(head(title, desc, canonical_of(path), ld, top=(path == "index.html"))) + body + foot(extra))
 
     dd = by_date(books)
     iso = t.isoformat()
@@ -552,7 +611,9 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
             '小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・講談社・集英社の紙のコミックスを掲載しています。</p></div>')
     body += '<h2 class="band" id="today">今日発売</h2>'
     body += (day_section(iso, today_books, True) if today_books else '<p class="empty">今日発売の新刊は登録がありません。</p>')
+    body += render_ad_slot()  # 今日発売の後（最初の画面は広告で埋めない）
     body += '<h2 class="band" id="week">今週</h2>' + ("".join(day_section(d, bs) for d, bs in this_week) or '<p class="empty">今週の残りは登録がありません。</p>')
+    body += render_ad_slot()  # 今週の後
     body += '<h2 class="band" id="nextweek">来週</h2>' + ("".join(day_section(d, bs) for d, bs in next_week) or '<p class="empty">来週は登録がありません。</p>')
     body += '<h2 class="band" id="months">月別</h2><ul class="chips">' + "".join(
         f'<li><a href="/month/{m}/">{m[:4]}年{int(m[5:])}月</a></li>' for m in months) + "</ul>"
@@ -567,7 +628,7 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
         page(f"{lab}発売のマンガ・コミック新刊｜{NAME}",
              f"{lab}（{wd}）発売のマンガ・コミック新刊{len(bs)}冊の一覧です。" + SOURCE_NOTE,
              f"date/{d}/index.html",
-             crumb_html + f"<h1>{lab}発売のマンガ・コミック新刊</h1><ul class=\"cards\">" + "".join(card(b) for b in bs) + "</ul>",
+             crumb_html + f"<h1>{lab}発売のマンガ・コミック新刊</h1><ul class=\"cards\">" + "".join(card(b) for b in bs) + "</ul>" + render_ad_slot(),
              jsonld(crumb_ld))
 
     for m in months:
@@ -580,7 +641,9 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
         crumb_html, crumb_ld = crumbs([("トップ", "/"), (ml, None)])
         body = (crumb_html + f'<h1>{ml}発売のコミック新刊（マンガ）一覧</h1>'
                 f'<p class="intro">{len(mb)}冊</p>{nav}')
-        body += "".join(day_section(d, bs) for d, bs in sorted(md.items()))
+        secs = [day_section(d, bs) for d, bs in sorted(md.items())]
+        first = max(1, len(secs) // 3)  # 日ごとの区画の約3分の1の後（少なければ最初の区画の後）。最後にもう1枠
+        body += "".join(secs[:first]) + (render_ad_slot() if len(secs) > first else "") + "".join(secs[first:]) + render_ad_slot()
         page(f"{ml}発売のコミック新刊（マンガ）一覧｜{NAME}",
              f"{ml}に発売されるコミック新刊（マンガ）{len(mb)}冊を発売日順にまとめた一覧です。" + SOURCE_NOTE, f"month/{m}/index.html", body, jsonld(crumb_ld))
 
@@ -595,7 +658,13 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
         crumb_html, crumb_ld = crumbs([("トップ", "/"), (name, None)])
         body = (crumb_html + f'<h1>{escape(name)}のコミック新刊 発売日一覧</h1>'
                 f'<p class="intro">{src}</p>')
-        body += "".join(day_section(d, bs) for d, bs in upcoming) or '<p class="empty">登録がありません。</p>'
+        secs = [day_section(d, bs) for d, bs in upcoming]
+        if secs:
+            first = 3  # 最初の3区画の後と最後に1枠ずつ（区画が3以下なら最後だけ）
+            body += ("".join(secs[:first]) + (render_ad_slot() if len(secs) > first else "")
+                     + "".join(secs[first:]) + render_ad_slot())
+        else:
+            body += '<p class="empty">登録がありません。</p>'
         page(f"{name}のコミック新刊 発売日一覧｜{NAME}",
              f"{name}のコミック新刊（紙のコミックス）を発売日順にまとめた一覧です。"
              + (f"{name}公式の発売予定ページをもとに、今日以降に発売される作品の書名・巻数・発売日を確認できます。" if url
@@ -624,7 +693,7 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
                 f'<h1>{escape(wt)}</h1><p class="meta">{escape(w["author"] or "")}　{escape(w["publisher"])}</p>'
                 f'<p class="intro">{"　".join(parts)}</p>{pochi_link}'
                 '<p class="note">掲載は当サイトが把握している発売予定の範囲です（それ以前の巻は含みません）。</p>'
-                '<ul class="cards">' + "".join(card(b, True) for b in bs) + "</ul>")
+                '<ul class="cards">' + "".join(card(b, True) for b in bs) + "</ul>" + render_ad_slot())
         lb = latest_book(w)
         desc = (f'{w["title"]}の最新刊{lb["volume"]}巻は{date_label(lb["release_date"], t)}発売。' if lb.get("volume")
                 else f'{w["title"]}の新刊は{date_label(lb["release_date"], t)}発売。')
