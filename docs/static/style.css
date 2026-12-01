@@ -80,5 +80,5 @@ h2.band { background: var(--accent-soft); border-left: 0; padding: 6px 10px; bor
 .ad-slot { width: 100%; max-width: 960px; margin: 16px auto; background: var(--card);
   border: 1px solid var(--line); border-radius: 10px; padding: 12px; text-align: center; }
 .ad-slot:has(ins[data-ad-status="unfilled"]) { display: none; }
-/* リスト内広告(<li class="ad-slot">)はグリッドの全幅を使う */
-.cards > .ad-slot { grid-column: 1 / -1; list-style: none; margin: 16px 0; }
+/* リスト内広告(<li class="ad-slot">)は、他のポチと同じくカード1枚ぶんのマス(列幅)を使う。列はまたがない */
+.cards > .ad-slot { max-width: none; list-style: none; margin: 10px 0; }
