@@ -188,7 +188,7 @@
     "volume": 3,
     "label": "ビッグコミックス",
     "url": "https://www.amazon.co.jp/dp/4098641577?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51I8lVU7ZlL._SL500_.jpg"
    },
    {
     "id": "9784098550555",
@@ -196,7 +196,7 @@
     "volume": 4,
     "label": "ゲッサン少年サンデーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550555?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51WJgf8QYPL._SL500_.jpg"
    },
    {
     "id": "9784098550418",
@@ -276,7 +276,7 @@
     "volume": 1,
     "label": "ビッグコミックス",
     "url": "https://www.amazon.co.jp/dp/4098641399?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51MttST8ROL._SL500_.jpg"
    },
    {
     "id": "9784098550425",
@@ -292,7 +292,7 @@
     "volume": 1,
     "label": "サンデーうぇぶり",
     "url": "https://www.amazon.co.jp/dp/4098550377?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51qRkEs0MEL._SL500_.jpg"
    },
    {
     "id": "9784098550548",
@@ -340,7 +340,7 @@
     "volume": 4,
     "label": "ビッグコミックス",
     "url": "https://www.amazon.co.jp/dp/4098641852?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51QGbkqxyiL._SL500_.jpg"
    },
    {
     "id": "9784098550517",
@@ -354,7 +354,7 @@
     "id": "9784098550395",
     "title": "閻魔ちゃんのリザルト 3巻",
     "volume": 3,
-    "label": "",
+    "label": "サンデーうぇぶり",
     "url": "https://www.amazon.co.jp/dp/4098550393?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51geJhKsJ-L._SL500_.jpg"
    }

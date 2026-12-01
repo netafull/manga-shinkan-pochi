@@ -1,6 +1,16 @@
 {
  "date": "2027-01-29",
  "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784046609571",
+    "title": "同居している剣聖の女師匠が可愛すぎて毎日幸せです 3巻",
+    "volume": 3,
+    "label": "MFC",
+    "url": null,
+    "image": null
+   }
+  ],
   "双葉社": [
    {
     "id": "9784575426069",
@@ -69,9 +79,25 @@
   ],
   "小学館": [
    {
+    "id": "9784098642182",
+    "title": "14歳の裁判官 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
     "id": "9784098641888",
     "title": "信仰2.0 1巻",
     "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784778034269",
+    "title": "僕の彼女",
+    "volume": null,
     "label": "",
     "url": null,
     "image": null

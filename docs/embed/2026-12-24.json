@@ -224,7 +224,7 @@
     "volume": 1,
     "label": "電撃コミックスNEXT",
     "url": "https://www.amazon.co.jp/dp/4049526301?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/31aQndD0wpL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51mqccg-t3L._SL500_.jpg"
    },
    {
     "id": "9784041175811",
@@ -404,14 +404,6 @@
    }
   ],
   "一迅社": [
-   {
-    "id": "9784825102026",
-    "title": "3000年封印されし邪龍ちゃんと友達になりました 3巻",
-    "volume": 3,
-    "label": "HOWLコミックス",
-    "url": "https://www.amazon.co.jp/dp/4825102026?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
-   },
    {
     "id": "9784825102521",
     "title": "二度目の人生は「ぐーたらライフ」で。~働きたくないので、今のうちに魔法で開拓しておきます 1巻",
@@ -688,7 +680,7 @@
     "volume": 1,
     "label": "ヤングチャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253021697?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51Em9MN5UgL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/517anRv-eJL._SL500_.jpg"
    },
    {
     "id": "9784253021654",
@@ -696,7 +688,7 @@
     "volume": 8,
     "label": "ヤングチャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253021654?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/91Ee6FpJBJL._SL500_.jpg"
    },
    {
     "id": "9784253021685",
@@ -704,7 +696,7 @@
     "volume": 3,
     "label": "ヤングチャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253021689?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51hH1FwtjXL._SL500_.jpg"
    },
    {
     "id": "9784253021715",
@@ -712,7 +704,7 @@
     "volume": 2,
     "label": "ヤングチャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253021719?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/516wFEw-auL._SL500_.jpg"
    },
    {
     "id": "9784253021678",
@@ -720,7 +712,7 @@
     "volume": 5,
     "label": "ヤングチャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253021670?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51IViaXuBHL._SL500_.jpg"
    },
    {
     "id": "9784253021708",
@@ -728,7 +720,7 @@
     "volume": 4,
     "label": "ヤングチャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253021700?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51yRqJMxE5L._SL500_.jpg"
    },
    {
     "id": "9784253021661",
@@ -736,7 +728,7 @@
     "volume": 7,
     "label": "ヤングチャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253021662?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51RK1YttN6L._SL500_.jpg"
    }
   ],
   "芳文社": [
@@ -749,20 +741,20 @@
     "image": "https://m.media-amazon.com/images/I/51APc7Qp0pL._SL500_.jpg"
    },
    {
-    "id": "houbun:20261224-8926a5f3",
+    "id": "9784832206830",
     "title": "絶対悪の怪物 5巻",
     "volume": 5,
     "label": "芳文社コミックス/FUZコミックス",
-    "url": null,
-    "image": null
+    "url": "https://www.amazon.co.jp/dp/4832206834?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51UbS-b0i8L._SL500_.jpg"
    },
    {
-    "id": "houbun:20261224-3ef398bb",
+    "id": "9784832206847",
     "title": "踊町コミックハウス 3巻",
     "volume": 3,
     "label": "芳文社コミックス/FUZコミックス",
-    "url": null,
-    "image": null
+    "url": "https://www.amazon.co.jp/dp/4832206842?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51if83tjV+L._SL500_.jpg"
    },
    {
     "id": "9784832206816",

@@ -96,7 +96,7 @@
     "volume": 1,
     "label": "FLOS COMIC",
     "url": "https://www.amazon.co.jp/dp/4046608404?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/31Vc7RpepLL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51uMXlWw64L._SL500_.jpg"
    },
    {
     "id": "9784046608208",
@@ -240,7 +240,7 @@
     "volume": 1,
     "label": "FLOS COMIC",
     "url": "https://www.amazon.co.jp/dp/4046609168?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/31Vc7RpepLL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51XXv6Vx56L._SL500_.jpg"
    },
    {
     "id": "9784046608376",
@@ -369,12 +369,20 @@
     "image": "https://m.media-amazon.com/images/I/51Fva+z2IYL._SL500_.jpg"
    },
    {
+    "id": "9784098550456",
+    "title": "ザ・ウェイ・ユー・アー 1巻",
+    "volume": 1,
+    "label": "",
+    "url": "https://www.amazon.co.jp/dp/4098550458?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
     "id": "9784098550173",
     "title": "シブヤニアファミリー 8巻",
     "volume": 8,
     "label": "",
     "url": "https://www.amazon.co.jp/dp/4098550172?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/41mrqI9OIUL._SL500_.jpg"
    },
    {
     "id": "9784098550500",
@@ -382,6 +390,14 @@
     "volume": 2,
     "label": "",
     "url": "https://www.amazon.co.jp/dp/4098550504?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784098550272",
+    "title": "レッドブルー 20巻",
+    "volume": 20,
+    "label": "",
+    "url": "https://www.amazon.co.jp/dp/409855027X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
    {
@@ -407,6 +423,14 @@
     "label": "",
     "url": "https://www.amazon.co.jp/dp/4098550342?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51bTAxelO2L._SL500_.jpg"
+   },
+   {
+    "id": "9784098550241",
+    "title": "吾が君散るらむ 5巻",
+    "volume": 5,
+    "label": "",
+    "url": "https://www.amazon.co.jp/dp/4098550245?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
    },
    {
     "id": "9784098550470",

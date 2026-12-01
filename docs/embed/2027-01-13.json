@@ -3,6 +3,14 @@
  "publishers": {
   "講談社": [
    {
+    "id": "9784065463857",
+    "title": "BlackSheep ─超常機密分析部─ 3巻",
+    "volume": 3,
+    "label": "KC KISS",
+    "url": "https://www.amazon.co.jp/dp/4065463858?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
     "id": "9784065463680",
     "title": "JJM 女子柔道部物語 社会人編 6巻",
     "volume": 6,
@@ -144,6 +152,14 @@
     "volume": 3,
     "label": "講談社コミックス別冊フレンド",
     "url": "https://www.amazon.co.jp/dp/406546384X?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065463802",
+    "title": "橘花夫妻のかくしごとな新婚生活 2巻",
+    "volume": 2,
+    "label": "KC KISS",
+    "url": "https://www.amazon.co.jp/dp/4065463807?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": null
    },
    {

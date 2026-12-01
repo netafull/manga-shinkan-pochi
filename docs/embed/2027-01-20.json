@@ -183,6 +183,14 @@
     "image": "https://m.media-amazon.com/images/I/61jwE6RxxAL._SL500_.jpg"
    },
    {
+    "id": "9784065456767",
+    "title": "ウサギとカメのゆる山歩 2巻",
+    "volume": 2,
+    "label": "ヤンマガKCスペシャル",
+    "url": "https://www.amazon.co.jp/dp/4065456762?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
     "id": "9784065465493",
     "title": "ジエイナドライヴ 2巻",
     "volume": 2,
@@ -197,6 +205,14 @@
     "label": "ヤンマガKCスペシャル",
     "url": "https://www.amazon.co.jp/dp/4065467195?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51kNUPs4lCL._SL500_.jpg"
+   },
+   {
+    "id": "9784065465523",
+    "title": "保知矢さんはあまりある 4巻",
+    "volume": 4,
+    "label": "ヤンマガKCスペシャル",
+    "url": "https://www.amazon.co.jp/dp/4065465524?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
    },
    {
     "id": "9784065465554",
@@ -236,6 +252,14 @@
     "volume": 3,
     "label": "ヤンマガKCスペシャル",
     "url": "https://www.amazon.co.jp/dp/4065456835?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065465479",
+    "title": "運命など存在しないので 6巻",
+    "volume": 6,
+    "label": "ヤンマガKCスペシャル",
+    "url": "https://www.amazon.co.jp/dp/4065465478?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": null
    }
   ]
