@@ -76,3 +76,7 @@ h2.band { background: var(--accent-soft); border-left: 0; padding: 6px 10px; bor
 }
 .site-footer nav.sites a:hover { border-color: var(--accent); background: var(--accent-soft); }
 .site-footer nav.sites a .lbl { color: var(--muted); }
+/* 手動のAdSense広告枠(Auto adsは使わない)。未充填の枠は畳む。overflow:hiddenは付けない */
+.ad-slot { width: 100%; max-width: 960px; margin: 16px auto; background: var(--card);
+  border: 1px solid var(--line); border-radius: 10px; padding: 12px; text-align: center; }
+.ad-slot:has(ins[data-ad-status="unfilled"]) { display: none; }

@@ -157,13 +157,13 @@ class BuildSmokeTest(unittest.TestCase):
         for i in ['id="today"', 'id="week"', 'id="nextweek"']:
             self.assertIn(i, h)
         self.assertEqual(h.count("<h1"), 1)
-        self.assertIn('<h1 class="site-title"><a href="/">', h)  # トップの h1 はサイト名（他のポチと同じ）
+        self.assertIn('<h1 class="site-title"><a data-google-vignette="false" href="/">', h)  # トップの h1 はサイト名（他のポチと同じ）
         self.assertIn("<h2>マンガ・コミック新刊の発売日一覧</h2>", h)
         self.assertIn("<title>マンガ新刊ポチ｜コミック新刊の発売日一覧（今日・今週・来週）</title>", h)
 
     def test_work_index_counts(self):
         h = (self.docs / "work/index.html").read_text(encoding="utf-8")
-        self.assertEqual(h.count('<li><a href="/work/'), len(self.works))
+        self.assertEqual(h.count('<li><a data-google-vignette="false" href="/work/'), len(self.works))
         self.assertIn("作品一覧（%d作品）" % len(self.works), h)
         self.assertIn("漢字ではじまる作品", h)
         w = next(iter(self.works.values()))
@@ -283,8 +283,8 @@ class BuildSmokeTest(unittest.TestCase):
     def test_date_page_breadcrumb_has_month(self):
         d = self.books[0]["release_date"]
         h, o = self._breadcrumb_ld(f"date/{d}/index.html")
-        self.assertIn(f'<a href="/month/{d[:7]}/">', h)
-        self.assertIn('<p class="crumbs"><a href="/">トップ</a> › <a href="/month/', h)
+        self.assertIn(f'<a data-google-vignette="false" href="/month/{d[:7]}/">', h)
+        self.assertIn('<p class="crumbs"><a data-google-vignette="false" href="/">トップ</a> › <a data-google-vignette="false" href="/month/', h)
         els = o["itemListElement"]
         self.assertEqual([e["position"] for e in els], [1, 2, 3])
         self.assertEqual(els[1]["item"], f"{build.SITE_URL}/month/{d[:7]}/")
@@ -308,6 +308,94 @@ class BuildSmokeTest(unittest.TestCase):
             if v:
                 for p in self.docs.rglob("*.html"):
                     self.assertNotIn(v, p.read_text(encoding="utf-8"))
+
+
+class AdsTest(unittest.TestCase):
+    """AdSense（手動ユニットのみ）。通常ページにだけ出し、埋め込みには出さない。"""
+
+    @classmethod
+    def setUpClass(cls):
+        os.environ["SHINKAN_TODAY"] = "2026-11-20"
+        os.environ.pop("GA4_ID", None)
+        cls._tmp = tempfile.TemporaryDirectory()
+        cls.docs = Path(cls._tmp.name) / "docs"
+        old = build.DOCS
+        cls.books, cls.works = build.build(docs=cls.docs, write_lastmod=False)
+        build.DOCS = old
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmp.cleanup()
+
+    def read(self, rel):
+        return (self.docs / rel).read_text(encoding="utf-8")
+
+    def test_loader_and_slot_markup(self):
+        h = self.read("index.html")
+        self.assertIn('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
+                      '?client=ca-pub-2195959398357532" crossorigin="anonymous"></script>', h)
+        self.assertIn('data-ad-slot="1215675017"', h)
+        self.assertIn('data-ad-format="rectangle"', h)
+        self.assertIn("syncAds()", h)
+        self.assertNotIn("data-ad-client", h.split("<main>")[0])  # ヘッダー側に広告枠は無い
+
+    def test_slots_per_page_type(self):
+        n = lambda rel: self.read(rel).count('class="ad-slot"')
+        self.assertEqual(n("index.html"), 2)
+        d = self.books[0]["release_date"]
+        self.assertEqual(n(f"date/{d}/index.html"), 1)
+        w = next(iter(self.works.values()))
+        self.assertEqual(n(f"work/{w['slug']}/index.html"), 1)
+        self.assertEqual(n("work/index.html"), 1)
+        for rel in ("month/2026-12/index.html", "publisher/shogakukan/index.html"):
+            h = self.read(rel)
+            secs = h.count("<section>")
+            self.assertEqual(h.count('class="ad-slot"'), 2 if secs > 1 else 1, rel)
+        self.assertEqual(n("404.html"), 0)
+
+    def test_no_ad_above_first_heading(self):
+        for rel in ("index.html", "month/2026-12/index.html", "publisher/shogakukan/index.html", "work/index.html"):
+            h = self.read(rel)
+            self.assertLess(h.index("<h1") if "<h1" in h else h.index("<h2"), h.index('class="ad-slot"'), rel)
+
+    def test_embed_pages_have_no_ads(self):
+        files = [p for p in (self.docs / "embed").rglob("*") if p.is_file() and p.suffix in (".html", ".json")]
+        self.assertTrue(files)
+        for p in files:
+            t = p.read_text(encoding="utf-8")
+            for s in ("adsbygoogle", "ad-slot", "data-google-vignette"):
+                self.assertNotIn(s, t, str(p))
+
+    def test_footer_disclosure(self):
+        h = self.read("index.html")
+        self.assertIn("当サイトはGoogle AdSenseを掲載し、Googleアナリティクスを使っています。いずれもCookieを使うことがあります。", h)
+        self.assertNotIn("Googleアナリティクス（Cookie）を利用しています。", h)
+        self.assertIn("適格販売により収入を得ています", h)
+        self.assertIn("非公式サイト", h)
+
+    def test_vignette_off_on_every_link(self):
+        import re
+        for rel in ("index.html", "work/index.html", "404.html"):
+            h = self.read(rel)
+            anchors = re.findall(r"<a\b[^>]*>", h)
+            self.assertTrue(anchors)
+            for a in anchors:
+                self.assertIn('data-google-vignette="false"', a, rel)
+        self.assertIn('<a data-google-vignette="false" href="/work/">', self.read("index.html"))
+
+    def test_nothing_when_client_empty(self):
+        old = build.ADSENSE_CLIENT, build.DOCS
+        build.ADSENSE_CLIENT = ""
+        try:
+            with tempfile.TemporaryDirectory() as t:
+                build.build(docs=Path(t) / "d", write_lastmod=False)
+                for rel in ("index.html", "work/index.html", "month/2026-12/index.html"):
+                    h = (Path(t) / "d" / rel).read_text(encoding="utf-8")
+                    for s in ("adsbygoogle", "ad-slot", "data-google-vignette", "AdSense"):
+                        self.assertNotIn(s, h, rel)
+                self.assertIn("Googleアナリティクス（Cookie）を利用しています。", (Path(t) / "d/index.html").read_text(encoding="utf-8"))
+        finally:
+            build.ADSENSE_CLIENT, build.DOCS = old
 
 
 if __name__ == "__main__":
