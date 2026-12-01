@@ -337,26 +337,89 @@ class AdsTest(unittest.TestCase):
         self.assertIn('data-ad-slot="1215675017"', h)
         self.assertIn('data-ad-format="rectangle"', h)
         self.assertIn("syncAds()", h)
-        self.assertNotIn("data-ad-client", h.split("<main>")[0])  # ヘッダー側に広告枠は無い
+        self.assertNotIn("data-ad-client", h.split("</header>")[0])  # <header>内に広告枠は無い
 
-    def test_slots_per_page_type(self):
-        n = lambda rel: self.read(rel).count('class="ad-slot"')
-        self.assertEqual(n("index.html"), 2)
+    SLOT = 'class="ad-slot"'
+
+    def header_slots(self, h):
+        """</header> と <main> の間の広告枠の数。"""
+        return h.split("</header>", 1)[1].split("<main>", 1)[0].count(self.SLOT)
+
+    def list_slots(self, h):
+        return h.count('<li class="ad-slot">')
+
+    def pages(self):
         d = self.books[0]["release_date"]
-        self.assertEqual(n(f"date/{d}/index.html"), 1)
-        w = next(iter(self.works.values()))
-        self.assertEqual(n(f"work/{w['slug']}/index.html"), 1)
-        self.assertEqual(n("work/index.html"), 1)
-        for rel in ("month/2026-12/index.html", "publisher/shogakukan/index.html"):
-            h = self.read(rel)
-            secs = h.count("<section>")
-            self.assertEqual(h.count('class="ad-slot"'), 2 if secs > 1 else 1, rel)
-        self.assertEqual(n("404.html"), 0)
+        return {"top": "index.html", "date": f"date/{d}/index.html", "month": "month/2026-12/index.html",
+                "publisher": "publisher/shogakukan/index.html", "workindex": "work/index.html"}
 
-    def test_no_ad_above_first_heading(self):
-        for rel in ("index.html", "month/2026-12/index.html", "publisher/shogakukan/index.html", "work/index.html"):
+    def test_header_ad_per_page_type(self):
+        for kind, rel in self.pages().items():
             h = self.read(rel)
-            self.assertLess(h.index("<h1") if "<h1" in h else h.index("<h2"), h.index('class="ad-slot"'), rel)
+            self.assertEqual(self.header_slots(h), 1, rel)
+            self.assertIn("syncAds()", h, rel)
+            self.assertLessEqual(self.list_slots(h), 3, rel)
+        w = next(iter(self.works.values()))
+        wp = self.read(f"work/{w['slug']}/index.html")
+        self.assertEqual(self.header_slots(wp), 0)
+        self.assertEqual(wp.count(self.SLOT), 1)  # 作品ページは一覧の後に1枠だけ
+        self.assertGreater(wp.index(self.SLOT), wp.index('<ul class="cards">'))
+        self.assertNotIn(self.SLOT, self.read("404.html"))
+        wi = self.read("work/index.html")
+        self.assertEqual(wi.count(self.SLOT), 1)  # 五十音はヘッダー広告のみ
+
+    def test_old_between_section_slots_gone(self):
+        import re
+        h = self.read("index.html")
+        # 区画(section)の直後に広告が来る配置は無い
+        self.assertNotRegex(h, r"</section>\s*<div class=\"ad-slot\">")
+        m = self.read("month/2026-12/index.html")
+        self.assertNotRegex(m, r"</section>\s*<div class=\"ad-slot\">")
+
+    def test_li_slots_only_inside_ul_cards(self):
+        import re
+        for rel in self.pages().values():
+            h = self.read(rel)
+            body = h.split("<main>", 1)[1]
+            n_li = body.count('<li class="ad-slot">')
+            # ul.cards の内側にある li.ad-slot の数
+            inside = 0
+            for ul in re.findall(r'<ul class="cards">.*?</ul>', body, flags=re.S):
+                inside += ul.count('<li class="ad-slot">')
+            self.assertEqual(n_li, inside, rel)
+
+    def test_in_list_ads_follow_plan(self):
+        import re
+        for rel in self.pages().values():
+            h = self.read(rel)
+            uls = re.findall(r'<ul class="cards">.*?</ul>', h.split("<main>", 1)[1], flags=re.S)
+            counts = [u.count('<li class="card">') for u in uls]
+            plan = build.compute_ad_plan(counts)
+            for u, c, p in zip(uls, counts, plan):
+                items = re.findall(r'<li class="(card|ad-slot)">', u)
+                got = [i for i, k in enumerate(items) if k == "ad-slot"]
+                # 広告は「i枚のカードの後」= 要素列の位置 i + (それまでの広告数)
+                self.assertEqual([g - n for n, g in enumerate(got)], p, rel)
+
+    def test_compute_ad_plan(self):
+        self.assertEqual(build.compute_ad_plan([5, 30, 13]), [[], [12], [12]])
+
+    def test_compute_ad_plan_more_cases(self):
+        f = build.compute_ad_plan
+        self.assertEqual(f([5, 12, 3]), [[], [], []])                # 12は「超える」でない
+        self.assertEqual(f([30]), [[12, 24]])                          # i < 30 まで（36は届かない）
+        self.assertEqual(f([50]), [[12, 24, 36]])
+        self.assertEqual(f([13]), [[12]])
+        self.assertEqual(f([20, 20]), [[12], [12]])
+        self.assertEqual(f([20, 20, 20]), [[12], [12], [12]])
+        # 対象が4つ → 等間隔に3つ（eligible[floor(k*4/3)] = 0,1,2 → 0,1,2）
+        self.assertEqual(f([20, 20, 20, 20]), [[12], [12], [12], []])
+        # 対象が6つ → 0,2,4
+        self.assertEqual(f([13] * 6), [[12], [], [12], [], [12], []])
+        # 合計は3を超えない
+        for counts in ([100, 100], [100, 100, 100, 100, 100], [13, 5, 100, 40, 13, 13, 99], [], [0]):
+            self.assertLessEqual(sum(len(p) for p in f(counts)), 3, counts)
+        self.assertEqual(f([]), [])
 
     def test_embed_pages_have_no_ads(self):
         files = [p for p in (self.docs / "embed").rglob("*") if p.is_file() and p.suffix in (".html", ".json")]

@@ -210,20 +210,58 @@ def adsense_loader():
             f'{escape(ADSENSE_CLIENT, quote=True)}" crossorigin="anonymous"></script>\n')
 
 
-def render_ad_slot():
-    """手動の広告ユニット。設定が空なら何も出さない。h1より上・ヘッダー内には置かない。
+def render_ad_slot(as_li=False):
+    """手動の広告ユニット。設定が空なら何も出さない。置き場所はヘッダー直下(header_ad)と ul.cards の中(as_li)と作品ページの一覧の後。
     data-ad-formatはrectangle（他のポチと同じ。autoだと縦長の広告が来る）"""
     if not ads_enabled():
         return ""
-    return f"""<div class="ad-slot">
+    tag = "li" if as_li else "div"  # ul.cards の中に置くときは li
+    return f"""<{tag} class="ad-slot">
 <ins class="adsbygoogle"
      style="display:block"
      data-ad-client="{escape(ADSENSE_CLIENT, quote=True)}"
      data-ad-slot="{escape(ADSENSE_SLOT, quote=True)}"
      data-ad-format="rectangle"
      data-full-width-responsive="true"></ins>
-</div>"""
+</{tag}>"""
 
+
+AD_EVERY = 12     # リスト内広告: 12枚ごと
+AD_MAX = 3        # 1ページの上限（ファミレスポチなど他のポチと同じ）
+
+
+def compute_ad_plan(counts, every=AD_EVERY, max_ads=AD_MAX):
+    """リストごとのカード数 counts から、広告を入れる位置（その位置のカードの直前＝i枚の後）を返す。
+    ファミレスポチの computeAdPlan と同じ規則: every より多いリストだけが対象、対象が max を超えるなら
+    等間隔に max 個を選ぶ。1リストあたり max//選んだ数（最低1）個、every, 2*every, ... の位置に置き、
+    ページ合計が max に達したら止める。"""
+    eligible = [i for i, n in enumerate(counts) if n > every]
+    chosen = eligible
+    if len(eligible) > max_ads:
+        chosen = [eligible[k * len(eligible) // max_ads] for k in range(max_ads)]
+    per_grid = max(1, max_ads // (len(chosen) or 1))
+    left = max_ads
+    plan = [[] for _ in counts]
+    for gi in chosen:
+        placed = 0
+        i = every
+        while i < counts[gi] and left > 0 and placed < per_grid:
+            plan[gi].append(i)
+            left -= 1
+            placed += 1
+            i += every
+    return plan
+
+
+def cards_ul(books, ad_positions=(), show_date=False):
+    """<ul class="cards">。ad_positions のカード番号（0始まり）の直前に広告の<li>を入れる。"""
+    pos = set(ad_positions)
+    items = []
+    for i, b in enumerate(books):
+        if i in pos:
+            items.append(render_ad_slot(as_li=True))
+        items.append(card(b, show_date))
+    return '<ul class="cards">' + "".join(items) + "</ul>"
 
 # 表示されている枠だけpushし、隠れている枠はAdSenseの対象から外す（一度pushした<ins>は再利用できない）
 AD_JS = """<script>
@@ -243,9 +281,10 @@ syncAds();
 </script>"""
 
 
-def head(title, desc, canonical=None, ld="", top=False):
+def head(title, desc, canonical=None, ld="", top=False, header_ad=False):
     """canonical=None は 404 用（canonical・OGPなし）。
-    top=True（トップページ）だけ、ヘッダーのサイト名を h1 にする（他のポチと同じ）。"""
+    top=True（トップページ）だけ、ヘッダーのサイト名を h1 にする（他のポチと同じ）。
+    header_ad=True なら </header> と <main> の間に広告枠を1つ置く（他のポチと同じ）。"""
     tag = "h1" if top else "p"
     meta = ""
     if canonical:
@@ -286,7 +325,7 @@ def head(title, desc, canonical=None, ld="", top=False):
 <form class="search" role="search" action="/work/" method="get"><label class="sr" for="q">作品を検索</label><input id="q" name="q" type="search" placeholder="作品名・作者で検索" autocomplete="off"><button type="submit">検索</button><ul id="sr" class="sr-list" hidden></ul></form>
 </nav>
 </header>
-<main>
+{render_ad_slot() if header_ad else ""}<main>
 """
 
 
@@ -356,11 +395,10 @@ def card(b, show_date=False):
 </li>"""
 
 
-def day_section(iso, books, link=True):
+def day_section(iso, books, link=True, ad_positions=()):
     h = fmt_date(iso)
     h = f'<a href="/date/{iso}/">{h}</a>' if link else h
-    return (f'<section><h2 id="d{iso}">{h}<small>{len(books)}冊</small></h2><ul class="cards">'
-            + "".join(card(b) for b in books) + "</ul></section>")
+    return (f'<section><h2 id="d{iso}">{h}<small>{len(books)}冊</small></h2>{cards_ul(books, ad_positions)}</section>')
 
 
 def by_date(books):
@@ -459,10 +497,9 @@ def build_work_index(works, page):
             body += (f'<li><a href="/work/{w["slug"]}/">{escape(w["title"])}</a> '
                      f'<span class="meta">{escape(w["author"] or "")}　{escape(w["publisher"])}　最新: {v}（{d[:4]}年{fmt_date(d)}）</span></li>')
         body += "</ul></section>"
-    body += render_ad_slot()
     page(f"マンガ・コミック作品一覧（五十音順）｜{NAME}",
          f"{NAME}が発売予定を把握しているマンガ・コミック{len(works)}作品の一覧です。作品名から最新刊の発売日を確認できます。",
-         "work/index.html", body, jsonld(crumb_ld))
+         "work/index.html", body, jsonld(crumb_ld), header_ad=True)
 
 
 def write_search_index(works):
@@ -592,9 +629,10 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
     def fill(h):
         return h.replace("{MONTH}", month_nav).replace("{PUBNAV}", pubnav)
 
-    def page(title, desc, path, body, ld=""):
-        extra = AD_JS if 'class="ad-slot"' in body else ""
-        write(path, fill(head(title, desc, canonical_of(path), ld, top=(path == "index.html"))) + body + foot(extra))
+    def page(title, desc, path, body, ld="", header_ad=False):
+        h = fill(head(title, desc, canonical_of(path), ld, top=(path == "index.html"), header_ad=header_ad))
+        extra = AD_JS if 'class="ad-slot"' in (h + body) else ""
+        write(path, h + body + foot(extra))
 
     dd = by_date(books)
     iso = t.isoformat()
@@ -609,17 +647,18 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
 
     body = (f'<div class="hero"><h2>マンガ・コミック新刊の発売日一覧</h2><p class="intro">{fmt_date(iso)} 時点。'
             '小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・講談社・集英社の紙のコミックスを掲載しています。</p></div>')
+    # リスト内広告: ページ全体（今日・今週・来週の各日のリスト）で最大 AD_MAX 枠
+    lists = ([(iso, today_books)] if today_books else []) + this_week + next_week
+    plan = dict(zip([d for d, _ in lists], compute_ad_plan([len(bs) for _, bs in lists])))
     body += '<h2 class="band" id="today">今日発売</h2>'
-    body += (day_section(iso, today_books, True) if today_books else '<p class="empty">今日発売の新刊は登録がありません。</p>')
-    body += render_ad_slot()  # 今日発売の後（最初の画面は広告で埋めない）
-    body += '<h2 class="band" id="week">今週</h2>' + ("".join(day_section(d, bs) for d, bs in this_week) or '<p class="empty">今週の残りは登録がありません。</p>')
-    body += render_ad_slot()  # 今週の後
-    body += '<h2 class="band" id="nextweek">来週</h2>' + ("".join(day_section(d, bs) for d, bs in next_week) or '<p class="empty">来週は登録がありません。</p>')
+    body += (day_section(iso, today_books, True, plan.get(iso, ())) if today_books else '<p class="empty">今日発売の新刊は登録がありません。</p>')
+    body += '<h2 class="band" id="week">今週</h2>' + ("".join(day_section(d, bs, True, plan[d]) for d, bs in this_week) or '<p class="empty">今週の残りは登録がありません。</p>')
+    body += '<h2 class="band" id="nextweek">来週</h2>' + ("".join(day_section(d, bs, True, plan[d]) for d, bs in next_week) or '<p class="empty">来週は登録がありません。</p>')
     body += '<h2 class="band" id="months">月別</h2><ul class="chips">' + "".join(
         f'<li><a href="/month/{m}/">{m[:4]}年{int(m[5:])}月</a></li>' for m in months) + "</ul>"
     page(f"{NAME}｜コミック新刊の発売日一覧（今日・今週・来週）", DESCRIPTION, "index.html", body,
          jsonld({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE_URL + "/",
-                 "inLanguage": "ja", "description": DESCRIPTION}))
+                 "inLanguage": "ja", "description": DESCRIPTION}), header_ad=True)
 
     for d, bs in dd.items():
         lab = date_label(d, t)
@@ -628,8 +667,8 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
         page(f"{lab}発売のマンガ・コミック新刊｜{NAME}",
              f"{lab}（{wd}）発売のマンガ・コミック新刊{len(bs)}冊の一覧です。" + SOURCE_NOTE,
              f"date/{d}/index.html",
-             crumb_html + f"<h1>{lab}発売のマンガ・コミック新刊</h1><ul class=\"cards\">" + "".join(card(b) for b in bs) + "</ul>" + render_ad_slot(),
-             jsonld(crumb_ld))
+             crumb_html + f"<h1>{lab}発売のマンガ・コミック新刊</h1>" + cards_ul(bs, compute_ad_plan([len(bs)])[0]),
+             jsonld(crumb_ld), header_ad=True)
 
     for m in months:
         mb = [b for b in books if b["release_date"].startswith(m)]
@@ -641,11 +680,11 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
         crumb_html, crumb_ld = crumbs([("トップ", "/"), (ml, None)])
         body = (crumb_html + f'<h1>{ml}発売のコミック新刊（マンガ）一覧</h1>'
                 f'<p class="intro">{len(mb)}冊</p>{nav}')
-        secs = [day_section(d, bs) for d, bs in sorted(md.items())]
-        first = max(1, len(secs) // 3)  # 日ごとの区画の約3分の1の後（少なければ最初の区画の後）。最後にもう1枠
-        body += "".join(secs[:first]) + (render_ad_slot() if len(secs) > first else "") + "".join(secs[first:]) + render_ad_slot()
+        days = sorted(md.items())
+        plan = compute_ad_plan([len(bs) for _, bs in days])
+        body += "".join(day_section(d, bs, True, plan[i]) for i, (d, bs) in enumerate(days))
         page(f"{ml}発売のコミック新刊（マンガ）一覧｜{NAME}",
-             f"{ml}に発売されるコミック新刊（マンガ）{len(mb)}冊を発売日順にまとめた一覧です。" + SOURCE_NOTE, f"month/{m}/index.html", body, jsonld(crumb_ld))
+             f"{ml}に発売されるコミック新刊（マンガ）{len(mb)}冊を発売日順にまとめた一覧です。" + SOURCE_NOTE, f"month/{m}/index.html", body, jsonld(crumb_ld), header_ad=True)
 
     for slug, (name, url) in PUBLISHERS.items():
         pb = [b for b in books if b["publisher"] == name]
@@ -658,18 +697,16 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
         crumb_html, crumb_ld = crumbs([("トップ", "/"), (name, None)])
         body = (crumb_html + f'<h1>{escape(name)}のコミック新刊 発売日一覧</h1>'
                 f'<p class="intro">{src}</p>')
-        secs = [day_section(d, bs) for d, bs in upcoming]
-        if secs:
-            first = 3  # 最初の3区画の後と最後に1枠ずつ（区画が3以下なら最後だけ）
-            body += ("".join(secs[:first]) + (render_ad_slot() if len(secs) > first else "")
-                     + "".join(secs[first:]) + render_ad_slot())
+        if upcoming:
+            plan = compute_ad_plan([len(bs) for _, bs in upcoming])
+            body += "".join(day_section(d, bs, True, plan[i]) for i, (d, bs) in enumerate(upcoming))
         else:
             body += '<p class="empty">登録がありません。</p>'
         page(f"{name}のコミック新刊 発売日一覧｜{NAME}",
              f"{name}のコミック新刊（紙のコミックス）を発売日順にまとめた一覧です。"
              + (f"{name}公式の発売予定ページをもとに、今日以降に発売される作品の書名・巻数・発売日を確認できます。" if url
                 else f"Amazonの商品情報から拾っているため網羅はしていませんが、今日以降に発売される作品の書名・巻数・発売日を確認できます。"),
-             f"publisher/{slug}/index.html", body, jsonld(crumb_ld))
+             f"publisher/{slug}/index.html", body, jsonld(crumb_ld), header_ad=True)
 
     for w in works.values():
         bs = sorted(w["books"], key=lambda b: (b["release_date"], b["volume"] or 0))
@@ -693,7 +730,7 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
                 f'<h1>{escape(wt)}</h1><p class="meta">{escape(w["author"] or "")}　{escape(w["publisher"])}</p>'
                 f'<p class="intro">{"　".join(parts)}</p>{pochi_link}'
                 '<p class="note">掲載は当サイトが把握している発売予定の範囲です（それ以前の巻は含みません）。</p>'
-                '<ul class="cards">' + "".join(card(b, True) for b in bs) + "</ul>" + render_ad_slot())
+                + cards_ul(bs, show_date=True) + render_ad_slot())
         lb = latest_book(w)
         desc = (f'{w["title"]}の最新刊{lb["volume"]}巻は{date_label(lb["release_date"], t)}発売。' if lb.get("volume")
                 else f'{w["title"]}の新刊は{date_label(lb["release_date"], t)}発売。')
