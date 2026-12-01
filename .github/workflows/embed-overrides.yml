@@ -3,6 +3,7 @@
 #       config/embed_overrides.json を更新 → build.py（Amazon は呼ばない）→ commit/push → Issue にコメントして close。
 # Issue 本文はシェルに展開しない（scripts/apply_embed_overrides.py が GITHUB_EVENT_PATH から読む）。
 # update.yml と同じ concurrency グループにして、同時に push しない。
+# build.py は data/page_lastmod.json（サイトマップの lastmod）も書くので一緒にコミットする（残すと pull --rebase が止まる）。
 name: embed-overrides
 
 on:
@@ -43,12 +44,12 @@ jobs:
       - name: Commit and push
         id: push
         run: |
-          if [ -n "$(git status --porcelain config docs)" ]; then
+          if [ -n "$(git status --porcelain config docs data/page_lastmod.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add config docs
+            git add config docs data/page_lastmod.json
             git commit -m "Embed overrides from #${{ github.event.issue.number }}"
-            git pull --rebase
+            git pull --rebase --autostash
             git push
           else
             echo "変更なし"
