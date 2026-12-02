@@ -134,7 +134,7 @@
     "volume": 2,
     "label": "花とゆめコミックス",
     "url": "https://www.amazon.co.jp/dp/4592226062?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51bBK-Av+bL._SL500_.jpg"
    },
    {
     "id": "9784592226093",
@@ -142,7 +142,7 @@
     "volume": 1,
     "label": "花とゆめコミックス",
     "url": "https://www.amazon.co.jp/dp/4592226097?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51DkyVvNpVL._SL500_.jpg"
    },
    {
     "id": "9784592231806",
@@ -166,7 +166,7 @@
     "volume": 3,
     "label": "花とゆめコミックススペシャル",
     "url": "https://www.amazon.co.jp/dp/4592231856?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51vrpWps0RL._SL500_.jpg"
    },
    {
     "id": "9784592226048",
@@ -182,7 +182,7 @@
     "volume": 1,
     "label": "花とゆめコミックス",
     "url": "https://www.amazon.co.jp/dp/4592226054?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/519TaKpLpVL._SL500_.jpg"
    },
    {
     "id": "9784592226086",
@@ -190,7 +190,7 @@
     "volume": 2,
     "label": "花とゆめコミックス",
     "url": "https://www.amazon.co.jp/dp/4592226089?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51t-9f4GwCL._SL500_.jpg"
    }
   ],
   "秋田書店": [
@@ -232,7 +232,7 @@
     "volume": 19,
     "label": "ヤングチャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253021573?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51picOO29gL._SL500_.jpg"
    },
    {
     "id": "9784253021630",
@@ -240,7 +240,7 @@
     "volume": 4,
     "label": "ヤングチャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253021638?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51ZjgYclveL._SL500_.jpg"
    },
    {
     "id": "9784253021593",
@@ -248,7 +248,7 @@
     "volume": 10,
     "label": "ヤングチャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/425302159X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51CUBn7VXwL._SL500_.jpg"
    },
    {
     "id": "9784253021586",
@@ -256,7 +256,7 @@
     "volume": 5,
     "label": "ヤングチャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253021581?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51W5jtCiwJL._SL500_.jpg"
    },
    {
     "id": "9784253021548",
@@ -264,7 +264,7 @@
     "volume": 11,
     "label": "ヤングチャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253021549?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51ns3Y1odgL._SL500_.jpg"
    },
    {
     "id": "9784253021555",
@@ -272,7 +272,7 @@
     "volume": 22,
     "label": "ヤングチャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253021557?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/519nu9aS9dL._SL500_.jpg"
    },
    {
     "id": "9784253021609",
@@ -280,7 +280,7 @@
     "volume": 13,
     "label": "ヤングチャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253021603?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51-2yRbgafL._SL500_.jpg"
    },
    {
     "id": "9784253021470",
@@ -352,7 +352,7 @@
     "volume": 3,
     "label": "ヤングチャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253021646?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51wslENGD6L._SL500_.jpg"
    },
    {
     "id": "9784253021463",
@@ -376,7 +376,7 @@
     "volume": 20,
     "label": "ヤングチャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253021530?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/41p4Y7cmNWL._SL500_.jpg"
    },
    {
     "id": "9784253020800",
@@ -392,7 +392,7 @@
     "volume": 17,
     "label": "ヤングチャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253021565?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51Dt7UMOtzL._SL500_.jpg"
    },
    {
     "id": "9784253019323",
