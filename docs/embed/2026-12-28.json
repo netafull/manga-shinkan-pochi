@@ -16,7 +16,7 @@
     "volume": 9,
     "label": "アライブ＋",
     "url": "https://www.amazon.co.jp/dp/4049723298?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51j04stw04L._SL500_.jpg"
    },
    {
     "id": "9784049723281",
@@ -24,7 +24,7 @@
     "volume": 1,
     "label": "アライブ＋",
     "url": "https://www.amazon.co.jp/dp/404972328X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51Ypk1K0p0L._SL500_.jpg"
    },
    {
     "id": "9784049723243",
@@ -32,7 +32,7 @@
     "volume": 1,
     "label": "アライブ＋",
     "url": "https://www.amazon.co.jp/dp/4049723247?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51qdtqOvXWL._SL500_.jpg"
    },
    {
     "id": "9784045003820",
@@ -64,7 +64,7 @@
     "volume": 1,
     "label": "アライブ＋",
     "url": "https://www.amazon.co.jp/dp/4049723700?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51vozBqPX6L._SL500_.jpg"
    },
    {
     "id": "9784045003806",
@@ -104,7 +104,7 @@
     "volume": 4,
     "label": "アライブ＋",
     "url": "https://www.amazon.co.jp/dp/4049723689?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/515iDVQ6AYL._SL500_.jpg"
    },
    {
     "id": "9784045003851",
@@ -210,7 +210,7 @@
     "volume": 12,
     "label": "ZERO-SUMコミックス",
     "url": "https://www.amazon.co.jp/dp/4825102670?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51nsvondfbL._SL500_.jpg"
    }
   ],
   "小学館": [

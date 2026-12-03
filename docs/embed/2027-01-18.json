@@ -3,6 +3,14 @@
  "publishers": {
   "小学館": [
    {
+    "id": "9784098550876",
+    "title": "トニカクカワイイ 38巻",
+    "volume": 38,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
     "id": "9784094533217",
     "title": "リディア様は冷徹魔王をもう辞めたい！",
     "volume": null,

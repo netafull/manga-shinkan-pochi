@@ -248,7 +248,7 @@
     "volume": 9,
     "label": "FLOS COMIC",
     "url": "https://www.amazon.co.jp/dp/4046608374?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/31Vc7RpepLL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51Jmf3QJ7wL._SL500_.jpg"
    }
   ],
   "一迅社": [
@@ -300,15 +300,15 @@
     "id": "9784091582539",
     "title": "COSMOS 10巻",
     "volume": 10,
-    "label": "",
+    "label": "サンデーGXコミックス",
     "url": "https://www.amazon.co.jp/dp/4091582532?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51r8NF9ktCL._SL500_.jpg"
    },
    {
     "id": "9784098550333",
     "title": "KING GOLF 45巻",
     "volume": 45,
-    "label": "",
+    "label": "少年サンデーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550334?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/61O7IYEdfNL._SL500_.jpg"
    },
@@ -316,7 +316,7 @@
     "id": "9784098550302",
     "title": "MAJOR 2nd(メジャーセカンド) 34巻",
     "volume": 34,
-    "label": "",
+    "label": "少年サンデーコミックス",
     "url": "https://www.amazon.co.jp/dp/409855030X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/618Fb+35HqL._SL500_.jpg"
    },
@@ -324,7 +324,7 @@
     "id": "9784098550258",
     "title": "MAO 32巻",
     "volume": 32,
-    "label": "",
+    "label": "少年サンデーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550253?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/417V264Um7L._SL500_.jpg"
    },
@@ -332,7 +332,7 @@
     "id": "9784098544271",
     "title": "あくたの死に際 5巻",
     "volume": 5,
-    "label": "",
+    "label": "裏少年サンデーコミックス",
     "url": "https://www.amazon.co.jp/dp/409854427X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -340,7 +340,7 @@
     "id": "9784098550494",
     "title": "まじめふまじめマジ恋路 1巻",
     "volume": 1,
-    "label": "",
+    "label": "マンガワンコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550490?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -356,7 +356,7 @@
     "id": "9784098550319",
     "title": "カグライ ~神楽と雷人 8巻",
     "volume": 8,
-    "label": "",
+    "label": "少年サンデーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550318?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/41vvytm8Y8L._SL500_.jpg"
    },
@@ -364,7 +364,7 @@
     "id": "9784098550357",
     "title": "コスモグラフ 1巻",
     "volume": 1,
-    "label": "",
+    "label": "少年サンデーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550350?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51Fva+z2IYL._SL500_.jpg"
    },
@@ -372,7 +372,7 @@
     "id": "9784098550456",
     "title": "ザ・ウェイ・ユー・アー 1巻",
     "volume": 1,
-    "label": "",
+    "label": "マンガワンコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550458?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -380,7 +380,7 @@
     "id": "9784098550173",
     "title": "シブヤニアファミリー 8巻",
     "volume": 8,
-    "label": "",
+    "label": "少年サンデーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550172?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/41mrqI9OIUL._SL500_.jpg"
    },
@@ -388,7 +388,7 @@
     "id": "9784098550500",
     "title": "ヤメタイ! 2巻",
     "volume": 2,
-    "label": "",
+    "label": "マンガワンコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550504?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -396,7 +396,7 @@
     "id": "9784098550272",
     "title": "レッドブルー 20巻",
     "volume": 20,
-    "label": "",
+    "label": "少年サンデーコミックス",
     "url": "https://www.amazon.co.jp/dp/409855027X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -404,7 +404,7 @@
     "id": "9784091582553",
     "title": "任侠転生-異世界のヤクザ姫 22巻",
     "volume": 22,
-    "label": "",
+    "label": "サンデーGXコミックス",
     "url": "https://www.amazon.co.jp/dp/4091582559?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -412,7 +412,7 @@
     "id": "9784098544981",
     "title": "劇場版アニメコミック名探偵コナン ハイウェイの堕天使 2巻",
     "volume": 2,
-    "label": "",
+    "label": "少年サンデーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098544989?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -420,7 +420,7 @@
     "id": "9784098550340",
     "title": "史上最強の弟子ケンイチ 愛蔵版 6巻",
     "volume": 6,
-    "label": "",
+    "label": "少年サンデーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550342?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51bTAxelO2L._SL500_.jpg"
    },
@@ -428,15 +428,15 @@
     "id": "9784098550241",
     "title": "吾が君散るらむ 5巻",
     "volume": 5,
-    "label": "",
+    "label": "少年サンデーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550245?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51womKy3HnL._SL500_.jpg"
    },
    {
     "id": "9784098550470",
     "title": "奏くんの守護霊やります! 1巻",
     "volume": 1,
-    "label": "",
+    "label": "マンガワンコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550474?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -444,7 +444,7 @@
     "id": "9784098550487",
     "title": "女の子を天国に連れて行くには 1巻",
     "volume": 1,
-    "label": "",
+    "label": "その他",
     "url": "https://www.amazon.co.jp/dp/4098550482?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -452,7 +452,7 @@
     "id": "9784098550289",
     "title": "尾守つみきと奇日常。 12巻",
     "volume": 12,
-    "label": "",
+    "label": "少年サンデーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550288?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51pIL5Q8NjL._SL500_.jpg"
    },
@@ -460,7 +460,7 @@
     "id": "9784098550265",
     "title": "帝乃三姉妹は案外、チョロい。 21巻",
     "volume": 21,
-    "label": "",
+    "label": "少年サンデーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550261?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/41BccEWpO9L._SL500_.jpg"
    },
@@ -468,7 +468,7 @@
     "id": "9784098548842",
     "title": "放課後、ボカ研で! 2巻",
     "volume": 2,
-    "label": "",
+    "label": "少年サンデーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098548844?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51ivFPSDKWL._SL500_.jpg"
    },
@@ -476,7 +476,7 @@
     "id": "9784098550531",
     "title": "星屑の王子様 12巻",
     "volume": 12,
-    "label": "",
+    "label": "マンガワンコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550539?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -484,7 +484,7 @@
     "id": "9784098550326",
     "title": "界変の魔法使い 5巻",
     "volume": 5,
-    "label": "",
+    "label": "少年サンデーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550326?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51OphuiofKL._SL500_.jpg"
    },
@@ -492,7 +492,7 @@
     "id": "9784098550296",
     "title": "百瀬アキラの初恋破綻中。 9巻",
     "volume": 9,
-    "label": "",
+    "label": "少年サンデーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550296?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/512iEkz7gOL._SL500_.jpg"
    },
@@ -500,7 +500,7 @@
     "id": "9784098550012",
     "title": "私が愛した余命探偵 3巻",
     "volume": 3,
-    "label": "",
+    "label": "マンガワンコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550016?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -508,17 +508,17 @@
     "id": "9784098550579",
     "title": "終の退魔師 エンダーガイスター 28巻",
     "volume": 28,
-    "label": "",
+    "label": "裏少年サンデーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550571?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51pL8Wh8azL._SL500_.jpg"
    },
    {
     "id": "9784098550586",
     "title": "鶴子はまだ四十五だから! 4巻",
     "volume": 4,
-    "label": "",
+    "label": "裏少年サンデーコミックス",
     "url": "https://www.amazon.co.jp/dp/409855058X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/41W8FnmE+FL._SL500_.jpg"
    }
   ],
   "集英社": [
@@ -552,7 +552,7 @@
     "volume": 8,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088944666?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51gfMwn5fOL._SL500_.jpg"
    },
    {
     "id": "9784088943848",
