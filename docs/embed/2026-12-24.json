@@ -8,7 +8,7 @@
     "volume": 2,
     "label": "MFコミックス ジーンシリーズ",
     "url": "https://www.amazon.co.jp/dp/4046607955?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/519HszTDsPL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51UAH5+WHZL._SL500_.jpg"
    },
    {
     "id": "9784049525915",
@@ -240,7 +240,7 @@
     "volume": 1,
     "label": "角川コミックス・エース",
     "url": "https://www.amazon.co.jp/dp/4041180570?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41UUKvjMITL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/513V23+eLgL._SL500_.jpg"
    },
    {
     "id": "9784041180587",
@@ -248,7 +248,7 @@
     "volume": 2,
     "label": "角川コミックス・エース",
     "url": "https://www.amazon.co.jp/dp/4041180589?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41UUKvjMITL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/41T-T6yNCuL._SL500_.jpg"
    },
    {
     "id": "9784041180006",
@@ -320,7 +320,7 @@
     "volume": 7,
     "label": "電撃コミックスNEXT",
     "url": "https://www.amazon.co.jp/dp/4049166461?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/31aQndD0wpL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51jsGmzyDCL._SL500_.jpg"
    },
    {
     "id": "9784041181201",
@@ -561,6 +561,14 @@
     "image": null
    },
    {
+    "id": "9784098736300",
+    "title": "シェアハピ 3巻",
+    "volume": 3,
+    "label": "",
+    "url": "https://www.amazon.co.jp/dp/4098736306?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
     "id": "9784098736669",
     "title": "シャイニング! 10巻",
     "volume": 10,
@@ -622,6 +630,14 @@
     "volume": 4,
     "label": "",
     "url": "https://www.amazon.co.jp/dp/4098735695?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784098736492",
+    "title": "愛蔵版 天は赤い河のほとり 7巻",
+    "volume": 7,
+    "label": "",
+    "url": "https://www.amazon.co.jp/dp/4098736497?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
    {

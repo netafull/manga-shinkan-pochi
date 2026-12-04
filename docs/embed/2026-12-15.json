@@ -100,7 +100,7 @@
     "volume": 1,
     "label": "モンスターコミックス",
     "url": "https://www.amazon.co.jp/dp/4575425664?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51vxFLundgL._SL500_.jpg"
    },
    {
     "id": "9784575425703",
@@ -108,7 +108,7 @@
     "volume": 2,
     "label": "モンスターコミックス",
     "url": "https://www.amazon.co.jp/dp/4575425702?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51OSEsnpkfL._SL500_.jpg"
    },
    {
     "id": "9784575425697",
@@ -116,7 +116,7 @@
     "volume": 6,
     "label": "モンスターコミックス",
     "url": "https://www.amazon.co.jp/dp/4575425699?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/5103eQFOciL._SL500_.jpg"
    }
   ],
   "講談社": [

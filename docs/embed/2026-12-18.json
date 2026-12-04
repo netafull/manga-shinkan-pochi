@@ -18,7 +18,7 @@
     "volume": 12,
     "label": "カラフルハピネス",
     "url": "https://www.amazon.co.jp/dp/4825102425?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/514xrsS07kL._SL500_.jpg"
    },
    {
     "id": "9784825102439",
@@ -26,7 +26,7 @@
     "volume": 12,
     "label": "カラフルハピネス",
     "url": "https://www.amazon.co.jp/dp/4825102433?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51BlXfj5QrL._SL500_.jpg"
    },
    {
     "id": "9784825102453",
@@ -34,7 +34,7 @@
     "volume": 2,
     "label": "カラフルハピネス",
     "url": "https://www.amazon.co.jp/dp/482510245X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/513o7RPrRvL._SL500_.jpg"
    },
    {
     "id": "9784825102101",
@@ -42,7 +42,7 @@
     "volume": 6,
     "label": "カラフルハピネス",
     "url": "https://www.amazon.co.jp/dp/4825102107?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51mhR+yJq-L._SL500_.jpg"
    },
    {
     "id": "9784825102446",
@@ -50,7 +50,7 @@
     "volume": 2,
     "label": "カラフルハピネス",
     "url": "https://www.amazon.co.jp/dp/4825102441?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51Ub71Z-kyL._SL500_.jpg"
    }
   ],
   "小学館": [
@@ -150,7 +150,7 @@
     "volume": null,
     "label": "花とゆめコミックススペシャル",
     "url": "https://www.amazon.co.jp/dp/4592231805?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/510d9YFmuyL._SL500_.jpg"
    },
    {
     "id": "9784592231790",
@@ -158,7 +158,7 @@
     "volume": 3,
     "label": "花とゆめコミックススペシャル",
     "url": "https://www.amazon.co.jp/dp/4592231791?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51-cKlhn5mL._SL500_.jpg"
    },
    {
     "id": "9784592231851",

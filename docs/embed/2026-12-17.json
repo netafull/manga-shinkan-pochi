@@ -8,7 +8,7 @@
     "volume": 1,
     "label": "FLOS COMIC",
     "url": "https://www.amazon.co.jp/dp/4046608188?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/31Vc7RpepLL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51lktjKIOaL._SL500_.jpg"
    },
    {
     "id": "9784046608291",
@@ -24,7 +24,7 @@
     "volume": 1,
     "label": "FLOS COMIC",
     "url": "https://www.amazon.co.jp/dp/4046608315?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51w9sXVMt8L._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51mwC1wHdJL._SL500_.jpg"
    },
    {
     "id": "9784046608420",
@@ -80,7 +80,7 @@
     "volume": 3,
     "label": "FLOS COMIC",
     "url": "https://www.amazon.co.jp/dp/4046608129?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/31Vc7RpepLL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51SO-eRxHCL._SL500_.jpg"
    },
    {
     "id": "9784046607324",
@@ -192,7 +192,7 @@
     "volume": 6,
     "label": "FLOS COMIC",
     "url": "https://www.amazon.co.jp/dp/4046606746?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/31Vc7RpepLL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51oAvWv8f3L._SL500_.jpg"
    },
    {
     "id": "9784046607980",
@@ -200,7 +200,7 @@
     "volume": 2,
     "label": "FLOS COMIC",
     "url": "https://www.amazon.co.jp/dp/404660798X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51bH2YqkMdL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51ZmIKkAsuL._SL500_.jpg"
    },
    {
     "id": "9784046608116",
@@ -208,7 +208,7 @@
     "volume": 5,
     "label": "FLOS COMIC",
     "url": "https://www.amazon.co.jp/dp/4046608110?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/31Vc7RpepLL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51x9E0BpqBL._SL500_.jpg"
    },
    {
     "id": "9784046608413",
@@ -258,7 +258,7 @@
     "volume": 2,
     "label": "百合姫コミックス",
     "url": "https://www.amazon.co.jp/dp/4825102395?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/513DvmH7liL._SL500_.jpg"
    },
    {
     "id": "9784825102415",
@@ -266,7 +266,7 @@
     "volume": 3,
     "label": "百合姫コミックス",
     "url": "https://www.amazon.co.jp/dp/4825102417?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51Z1z5-wofL._SL500_.jpg"
    }
   ],
   "双葉社": [
@@ -276,7 +276,7 @@
     "volume": 4,
     "label": "ジュールコミックス",
     "url": "https://www.amazon.co.jp/dp/457534026X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51suaW8Hg2L._SL500_.jpg"
    },
    {
     "id": "9784575340273",
@@ -284,7 +284,7 @@
     "volume": 31,
     "label": "ジュールコミックス",
     "url": "https://www.amazon.co.jp/dp/4575340278?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51Mcx-APchL._SL500_.jpg"
    },
    {
     "id": "9784575340280",
@@ -292,7 +292,7 @@
     "volume": null,
     "label": "ジュールコミックス",
     "url": "https://www.amazon.co.jp/dp/4575340286?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/41SFXO09b7L._SL500_.jpg"
    }
   ],
   "小学館": [
@@ -703,7 +703,7 @@
     "title": "俺だけ不遇スキルの異世界召喚叛逆記 20巻",
     "volume": 20,
     "label": "ヤングジャンプコミックス",
-    "url": "https://www.amazon.co.jp/dp/4088944607?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "url": "https://www.amazon.co.jp/dp/4088944607?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51VId1mUZdL._SL500_.jpg"
    },
    {

@@ -3,6 +3,14 @@
  "publishers": {
   "小学館": [
    {
+    "id": "9784098550883",
+    "title": "しっぽと逆鱗 3巻",
+    "volume": 3,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
     "id": "9784098550876",
     "title": "トニカクカワイイ 38巻",
     "volume": 38,
