@@ -15,6 +15,7 @@
 import hashlib
 import json
 import os
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -74,19 +75,41 @@ def has_credentials():
 
 
 # ---------- 1日の使用回数 ----------
+class UsageCorrupt(Exception):
+    """api_usage.json があるのに読めない（壊れている）。"""
+
+
 def _load_usage():
+    """ファイルが無ければ {}（初回）。あるのに壊れていれば UsageCorrupt（0扱いにしない）。"""
     try:
-        return json.loads(USAGE.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+        text = USAGE.read_text(encoding="utf-8")
+    except FileNotFoundError:
         return {}
+    except OSError as e:
+        raise UsageCorrupt(str(e))
+    try:
+        u = json.loads(text)
+    except ValueError as e:
+        raise UsageCorrupt(str(e))
+    if not isinstance(u, dict):
+        raise UsageCorrupt("JSON の形が不正")
+    return u
 
 
 def calls_today():
-    return int(_load_usage().get(common.today().isoformat(), 0))
+    """今日の呼び出し回数。使用回数ファイルが壊れているときは保守的に上限到達（DAILY_CAP）として扱う。"""
+    try:
+        return int(_load_usage().get(common.today().isoformat(), 0))
+    except (UsageCorrupt, ValueError, TypeError) as e:
+        print(f"[amazon] 警告: {USAGE.name} が壊れているため上限到達として扱い、呼び出しを止めます（{e}）", file=sys.stderr)
+        return DAILY_CAP
 
 
 def _count_call():
-    u = _load_usage()
+    try:
+        u = _load_usage()
+    except UsageCorrupt:
+        u = {}   # 通常は calls_today が上限扱いにして、ここへ来る前に止まる
     k = common.today().isoformat()
     u[k] = int(u.get(k, 0)) + 1
     for old in sorted(u)[:-KEEP_DAYS]:

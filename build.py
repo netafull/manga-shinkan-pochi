@@ -86,6 +86,33 @@ def work_slug(series_key, publisher):
     return hashlib.sha1(f"{publisher}|{series_key}".encode()).hexdigest()[:10]
 
 
+def valid_dates(books, ref=None):
+    """発売日が実在する ISO 日付(YYYY-MM-DD)で、今日の前後1年以内のレコードだけ残す。
+    不正（2027-02-31・2026-12 のような年月のみ・範囲外）は捨てて警告を出す。1件で全体を止めない。"""
+    ref = ref or today()
+    lo, hi = ref - datetime.timedelta(days=366), ref + datetime.timedelta(days=366)
+    ok, bad = [], []
+    for b in books:
+        rd = b.get("release_date")
+        if not rd:
+            continue  # 発売日なしは従来どおり黙って除く
+        try:
+            if not isinstance(rd, str) or len(rd) != 10:
+                raise ValueError("形式")
+            d = datetime.date.fromisoformat(rd)
+            if not lo <= d <= hi:
+                raise ValueError("範囲外")
+        except ValueError:
+            bad.append(b)
+            continue
+        ok.append(b)
+    for b in bad[:20]:
+        print(f"[build] 警告: 発売日が不正のため除外: {b.get('release_date')!r} {b.get('publisher')} {b.get('title')}")
+    if len(bad) > 20:
+        print(f"[build] 警告: 発売日が不正のため除外: ほか{len(bad) - 20}件")
+    return ok
+
+
 def load_all(data=None):
     d = data or DATA
     books = json.loads((d / "books.json").read_text(encoding="utf-8"))
@@ -105,7 +132,7 @@ def load_all(data=None):
     for b in books:
         it = store["items"].get(b.get("isbn10") or "")
         b["amazon"] = it
-    books = [b for b in books if b["release_date"]]
+    books = valid_dates(books)
     books, dropped = noncomic.split(books)  # コミック以外（画集・ガイド・DVD・小説など）は読み込み時に除く。data は書き換えない
     if dropped:
         by_pub = {}

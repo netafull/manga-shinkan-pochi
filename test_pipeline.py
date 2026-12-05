@@ -90,6 +90,25 @@ class CapTest(AmazonBase):
         self.assertEqual(amazon.stopped_reason(), "HTTP 429")
         self.assertEqual(amazon.calls_today(), 1)
 
+    def test_corrupt_usage_file_stops_calls(self):
+        """壊れた api_usage.json を0扱いにしない。上限到達として呼び出しを止める。"""
+        self.mock_http()
+        amazon.USAGE.write_text("{ not json")
+        self.assertEqual(amazon.calls_today(), amazon.DAILY_CAP)
+        with self.assertRaises(amazon.Stop):
+            amazon.get_items(["4098736225"])
+        self.assertEqual(self.sent, [])
+        self.assertEqual(amazon.USAGE.read_text(), "{ not json")  # 上書きもしない
+
+    def test_non_dict_usage_file_stops_calls(self):
+        self.mock_http()
+        amazon.USAGE.write_text("[1, 2]")
+        self.assertEqual(amazon.calls_today(), amazon.DAILY_CAP)
+
+    def test_missing_usage_file_is_zero(self):
+        self.assertFalse(amazon.USAGE.exists())
+        self.assertEqual(amazon.calls_today(), 0)
+
     def test_usage_is_per_day_and_trimmed(self):
         self.mock_http()
         amazon.USAGE.write_text(json.dumps({f"2026-10-{d:02d}": 5 for d in range(1, 31)}))

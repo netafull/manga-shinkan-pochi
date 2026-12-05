@@ -58,7 +58,7 @@ python3 scripts/update.py
    新規ISBNの getItems → 講談社の新着スキャン → 集英社の新着スキャン → 期間内の本の価格更新（取得日が古い順）。
    上限・429・通信エラーが出たら、その実行では以後呼ばずに既存データでビルドする。講談社・集英社のスキャンが0件でも前回分は消さない。
 3. `build.py` で `docs/` を作る。最後に `[update] ... amazon_calls=N ...` の1行を出力する。
-4. ワークフローがテストを走らせ、`docs/` と `data/` に変更があればコミット・pushする。
+4. ワークフローの順序: コードのテスト（`python -m unittest discover`、更新の前。この時点ではキャッシュが無く CacheParseTest はスキップ）→ 更新 → 更新後のテスト（同じ全件。実ページのキャッシュ込み）→ `docs/` と `data/` に変更があればコミット・push。後段のテストや push で失敗しても、`data/api_usage.json`（Amazon の使用回数）だけは必ずコミット・pushする。壊れた api_usage.json は0扱いにせず「上限到達」として呼び出しを止める。発売日が不正（実在しない日付・年月のみ・今日の前後1年の範囲外）のレコードは build.load_all で捨てて警告を出す。
 
 ### 必要な設定（値はここに書かない）
 - リポジトリのシークレット: `CREATORSAPI_CREDENTIAL_ID` / `CREATORSAPI_CREDENTIAL_SECRET` / `CREATORSAPI_PARTNER_TAG`
