@@ -2,6 +2,9 @@
 # Cloud Scheduler（ジョブ名 shinkan-pochi-update、毎日 5:50 JST）が workflow_dispatch で起動する。
 # 5:50 は、Amazon の枠を共有する 家電ポチ（毎時 :07）・電書ポチ（4時間ごと :37）の実行と重ならない時刻として選んだ。
 # schedule: を使わないのは意図的。GitHub の cron は負荷が高いと実行がスキップされるため。
+# 順序: コードのテスト → 更新（Amazonを呼ぶ） → 更新後のテスト → docs/data をコミット。
+#   更新後のテストや push で落ちても、Amazon の使用回数 data/api_usage.json だけは必ずコミットする
+#   （残さないと同じ日の再実行が0から数え直し、共有枠を超えうる。2026-12-01 に実際に起きた）。
 # 処理: 出版社3社の取得 → 講談社(Amazon新着スキャン) → getItems(新規ISBN・価格更新) → docs/ のビルド。
 # Amazon の1日の呼び出し上限は amazon.py の DAILY_CAP（共有枠のため、オーナーの確認なしに上げない）。
 name: update
@@ -19,12 +22,20 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    # 実績: 通常 4〜8分（直近の実行は最長約8分）。余裕を見て30分。Amazon の1日上限と待ち時間で暴走しても止まる。
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      # SHA固定（コメントはタグ名）
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
+
+      # 更新の前にコードのテストを全件走らせる。ここで落ちれば Amazon を1回も呼ばない。
+      # この時点では cache/（生ページ）が無いので、キャッシュ依存の CacheParseTest は自動でスキップされる。
+      - name: Test (code, before update)
+        run: python -m unittest discover
 
       - name: Update data and build
         run: python scripts/update.py
@@ -34,17 +45,43 @@ jobs:
           CREATORSAPI_PARTNER_TAG: ${{ secrets.CREATORSAPI_PARTNER_TAG }}
           GA4_ID: ${{ vars.GA4_ID }}
 
-      - name: Test
-        run: python -m unittest test_build test_pipeline
+      # 更新で入った実ページのキャッシュを使うテスト（CacheParseTest）を含めて、もう一度全件。
+      # 失敗したら docs/ と他のデータはコミットしない（api_usage.json だけ下のステップで残す）。
+      - name: Test (with fresh cache, after update)
+        run: python -m unittest discover
 
       - name: Commit and push
+        id: commit
         run: |
           if [ -n "$(git status --porcelain docs data)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs data
             git commit -m "Update data ($(TZ=Asia/Tokyo date +%Y-%m-%d))"
+            git pull --rebase
             git push
           else
             echo "変更なし"
           fi
+
+      # 上のどこかで失敗・スキップされたときも、Amazon の使用回数だけは必ずコミットする。
+      # 作業ツリー（途中までの docs/data）は捨て、origin の最新に api_usage.json だけ載せ直す。
+      - name: Commit API usage only (on failure)
+        if: always() && steps.commit.outcome != 'success'
+        run: |
+          if [ ! -f data/api_usage.json ]; then echo "api_usage.json なし"; exit 0; fi
+          cp data/api_usage.json "$RUNNER_TEMP/api_usage.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$GITHUB_REF_NAME"
+          git reset --hard "origin/$GITHUB_REF_NAME"
+          git clean -fd docs data
+          if cmp -s "$RUNNER_TEMP/api_usage.json" data/api_usage.json; then
+            echo "使用回数の変更なし"
+            exit 0
+          fi
+          cp "$RUNNER_TEMP/api_usage.json" data/api_usage.json
+          git add data/api_usage.json
+          git commit -m "Record API usage only ($(TZ=Asia/Tokyo date +%Y-%m-%d))"
+          git pull --rebase
+          git push
