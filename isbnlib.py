@@ -32,5 +32,13 @@ def isbn10_to_isbn13(isbn10: str) -> str:
     return core + isbn13_check(core)
 
 
+def valid_isbn10(s: str) -> bool:
+    """ISBN-10（9桁＋チェック。チェックが10のときは X）のチェックディジットを検証する。"""
+    if not re.fullmatch(r"\d{9}[\dX]", s or ""):
+        return False
+    total = sum((10 - i) * int(c) for i, c in enumerate(s[:9])) + (10 if s[9] == "X" else int(s[9]))
+    return total % 11 == 0
+
+
 def valid_isbn13(s: str) -> bool:
     return bool(re.fullmatch(r"\d{13}", s)) and isbn13_check(s[:12]) == s[12]
