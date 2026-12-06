@@ -643,6 +643,60 @@ def ichi_is_comic(fmt, roles):
     return (is_b6 and not novel_roles), (is_b6 and novel_roles)
 
 
+# ---------- マッグガーデン ----------
+# 月別の発売カレンダー(今月・来月)。UTF-8・サーバー描画のHTML。詳細ページは取らない（カレンダーにISBN-13がある）。
+# 「全て・コミックス・書籍・雑誌」のタブがあり、コミックスのタブ(tabBox2)だけを読む。書籍(小説)・雑誌は読まない。
+# 電子専売の本はISBNが無いので載せない。レーベルはページに無い(label=None)。表紙・価格・判型は読まない。
+MAG_BASE = "https://www.mag-garden.co.jp"
+MAG_PUB = "マッグガーデン"
+
+
+def mag_months(today):
+    """マッグガーデンのカレンダーで見る年月 (YYYY-MM): 今月と来月。"""
+    return sgh_months(today)
+
+
+def mag_month_url(ym):
+    return f"{MAG_BASE}/calendar/?years={int(ym[:4])}&month={int(ym[5:7]):02d}"
+
+
+def parse_maggarden_calendar(page_html: str, ym=None):
+    """マッグガーデンの月別カレンダーのコミックス欄 → レコード。ISBN-13が読めない本(電子専売)は除く。
+    ym を渡したら、その月の発売日の本だけ取る。構造が違うとき(コミックス欄が無い)は ValueError。
+    コミックス欄に本が無いとき(「該当作品はございません」)は空リスト。"""
+    m0 = re.search(r'<div id="tabBox2"[^>]*>', page_html)
+    if not m0:
+        raise ValueError("コミックス欄が見つからない")
+    m1 = re.search(r'<div id="tabBox\d+"', page_html[m0.end():])
+    seg = page_html[m0.end(): m0.end() + m1.start()] if m1 else page_html[m0.end():]
+    out, date = [], None
+    for m in re.finditer(r'<h2 class="calendartitle">\s*(\d{4})\.(\d{1,2})\.(\d{1,2})|<article\b(.*?)</article>', seg, re.S):
+        if m.group(1):
+            date = f"{int(m.group(1)):04d}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+            continue
+        blk = m.group(4)
+        tm = re.search(r'<h3 class="name">(.*?)</h3>', blk, re.S)
+        im = re.search(r"ISBNコード13[：:]\s*([\d-]{13,17})", blk)
+        if not tm or not im or not date:
+            continue
+        isbn = im.group(1).replace("-", "")
+        title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", tm.group(1)))).strip()
+        if not title or not isbnlib.valid_isbn13(isbn) or (ym and not date.startswith(ym)):
+            continue
+        wm = re.search(r'<p class="writer">(.*?)</p>', blk, re.S)
+        names = []
+        for n in re.split(r"[／/]", html.unescape(re.sub(r"<[^>]+>", "", wm.group(1))) if wm else ""):
+            n = re.sub(r"\s+", " ", n).strip()
+            if n and n not in names:
+                names.append(n)
+        hm = re.search(r'<a class="textlink" href="([^"]+)"', blk)
+        out.append({
+            "isbn13": isbn, "title_raw": title, "author": " / ".join(names), "publisher": MAG_PUB, "label": None,
+            "release_date": date, "source_url": html.unescape(hm.group(1)) if hm else mag_month_url(date[:7]),
+        })
+    return out
+
+
 # ---------- 巻数表記の整形（volume_hint） ----------
 _LABEL_WORDS = r"KC|コミックス|コミック|COMICS|Comics|文庫|デラックス|リミックス|キャラクターズ|講談社|集英社"
 LABEL_RE = re.compile(r"\s*[(（]([^()（）]*(?:" + _LABEL_WORDS + r")[^()（）]*)[)）]\s*$")
