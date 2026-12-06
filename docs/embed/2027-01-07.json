@@ -67,6 +67,16 @@
     "image": null
    }
   ],
+  "コアミックス": [
+   {
+    "id": "9784867209653",
+    "title": "元戦闘用奴隷ですが、助けてくれた竜人は番だそうです。 5巻",
+    "volume": 5,
+    "label": "ゼノンコミックス BD",
+    "url": "https://www.amazon.co.jp/dp/4867209651?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51En059izHL._SL500_.jpg"
+   }
+  ],
   "少年画報社": [
    {
     "id": "sgh:20270107-95995b49",
@@ -105,6 +115,56 @@
     "title": "滲み込む隣人 2巻",
     "volume": 2,
     "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
+  "新潮社": [
+   {
+    "id": "9784107730206",
+    "title": "「子供を殺してください」という親たち 20巻",
+    "volume": 20,
+    "label": "バンチコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784107730190",
+    "title": "それでも、親を愛する子供たち 6巻",
+    "volume": 6,
+    "label": "バンチコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784107730176",
+    "title": "シンデレラの反乱 3巻",
+    "volume": 3,
+    "label": "バンチコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784107730183",
+    "title": "死体担ぎのネム 4巻",
+    "volume": 4,
+    "label": "バンチコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784107730152",
+    "title": "理解のない夫くん 1巻",
+    "volume": 1,
+    "label": "バンチコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784107730169",
+    "title": "釣り竿ひとつで異世界放浪 2巻",
+    "volume": 2,
+    "label": "バンチコミックス",
     "url": null,
     "image": null
    }

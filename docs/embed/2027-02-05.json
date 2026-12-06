@@ -1,0 +1,25 @@
+{
+ "date": "2027-02-05",
+ "publishers": {
+  "コアミックス": [
+   {
+    "id": "9784867209646",
+    "title": "棄てられ王子の最強イカダ国家 ~お前はゴミだと追放されたので、無駄スキル【リサイクル】を使ってゴミ扱いされたモノたちで海上都市を築きます 4巻",
+    "volume": 4,
+    "label": "ゼノンコミックス",
+    "url": "https://www.amazon.co.jp/dp/4867209643?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   }
+  ],
+  "講談社": [
+   {
+    "id": "9784065466032",
+    "title": "赤灯えれじい2024 (ヤンマガKCスペシャル)",
+    "volume": null,
+    "label": "ヤンマガKCスペシャル",
+    "url": "https://www.amazon.co.jp/dp/4065466032?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/61L40u4LXbL._SL500_.jpg"
+   }
+  ]
+ }
+}

@@ -35,6 +35,64 @@
     "image": "https://m.media-amazon.com/images/I/5141BosQ1DL._SL500_.jpg"
    }
   ],
+  "マッグガーデン": [
+   {
+    "id": "9784800018526",
+    "title": "かませ犬の王冠 4巻",
+    "volume": 4,
+    "label": "マッグガーデンコミック Beat'sシリーズ",
+    "url": "https://www.amazon.co.jp/dp/4800018528?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51O6DFDhvDL._SL500_.jpg"
+   },
+   {
+    "id": "9784800018472",
+    "title": "ウマの言葉は理解りませんだから静かにしてください! 3巻",
+    "volume": 3,
+    "label": "マッグガーデンコミック Beat'sシリーズ",
+    "url": "https://www.amazon.co.jp/dp/4800018471?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/5124QC-X48L._SL500_.jpg"
+   },
+   {
+    "id": "9784800018489",
+    "title": "無能と呼ばれた『精霊たらし』 ~実は異能で、精霊界では伝説的ヒーローでした~@COMIC 9巻",
+    "volume": 9,
+    "label": "マッグガーデンコミック Beat'sシリーズ",
+    "url": "https://www.amazon.co.jp/dp/480001848X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51LuShBoVbL._SL500_.jpg"
+   },
+   {
+    "id": "9784800018502",
+    "title": "異世界転生の冒険者 15巻",
+    "volume": 15,
+    "label": "マッグガーデンコミック Beat'sシリーズ",
+    "url": "https://www.amazon.co.jp/dp/4800018501?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51Ba7i3SDOL._SL500_.jpg"
+   },
+   {
+    "id": "9784800018533",
+    "title": "聖女が来るから「君を愛することはない」と言われたのでお飾り王妃に徹していたら、聖女が5歳だったので全力で愛します!! 4巻",
+    "volume": 4,
+    "label": "マッグガーデンコミック Beat'sシリーズ",
+    "url": "https://www.amazon.co.jp/dp/4800018536?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51WritVrPJL._SL500_.jpg"
+   },
+   {
+    "id": "9784800018496",
+    "title": "魔術師の杖 THE COMIC 2巻",
+    "volume": 2,
+    "label": "マッグガーデンコミック Beat'sシリーズ",
+    "url": "https://www.amazon.co.jp/dp/4800018498?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51NmS9zHBiL._SL500_.jpg"
+   },
+   {
+    "id": "9784800018519",
+    "title": "黒のジーク THE COMIC 1巻",
+    "volume": 1,
+    "label": "マッグガーデンコミック Beat'sシリーズ",
+    "url": "https://www.amazon.co.jp/dp/480001851X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51pCB6VYIUL._SL500_.jpg"
+   }
+  ],
   "少年画報社": [
    {
     "id": "sgh:20261214-b5b46e75",

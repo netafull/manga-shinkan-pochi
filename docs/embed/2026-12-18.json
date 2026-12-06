@@ -11,6 +11,48 @@
     "image": "https://m.media-amazon.com/images/I/5189FHjdfWL._SL500_.jpg"
    }
   ],
+  "コアミックス": [
+   {
+    "id": "9784867209530",
+    "title": "あおのたつき 21巻",
+    "volume": 21,
+    "label": "ゼノンコミックス BD",
+    "url": "https://www.amazon.co.jp/dp/4867209538?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51KWLFFgMzL._SL500_.jpg"
+   },
+   {
+    "id": "9784867209516",
+    "title": "オタクに優しいギャルはいない!? 14巻",
+    "volume": 14,
+    "label": "ゼノンコミックス",
+    "url": "https://www.amazon.co.jp/dp/B0H61GJ86D?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/41LEvlReA9L._SL500_.jpg"
+   },
+   {
+    "id": "9784867209578",
+    "title": "幼なじみを見る目が変わってしまった 1巻",
+    "volume": 1,
+    "label": "ゼノンコミックス BD",
+    "url": "https://www.amazon.co.jp/dp/4867209570?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/41HuI6bwl2L._SL500_.jpg"
+   },
+   {
+    "id": "9784867209585",
+    "title": "戦いしかしらない女騎士を甘やかし続けた 1巻",
+    "volume": 1,
+    "label": "ゼノンコミックス BD",
+    "url": "https://www.amazon.co.jp/dp/4867209589?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51GdKhkVNTL._SL500_.jpg"
+   },
+   {
+    "id": "9784867209455",
+    "title": "美麗転生 ~冴えないおじさん、美男子に転生す 1巻",
+    "volume": 1,
+    "label": "ゼノンコミックス",
+    "url": "https://www.amazon.co.jp/dp/4867209457?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51uJGEV25mL._SL500_.jpg"
+   }
+  ],
   "一迅社": [
    {
     "id": "9784825102422",
@@ -118,7 +160,7 @@
     "volume": 2,
     "label": "花とゆめコミックス",
     "url": "https://www.amazon.co.jp/dp/4592226070?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51ycx2-nB6L._SL500_.jpg"
    },
    {
     "id": "9784592226109",
@@ -174,7 +216,7 @@
     "volume": null,
     "label": "花とゆめコミックス",
     "url": "https://www.amazon.co.jp/dp/4592226046?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51k5jaJP4VL._SL500_.jpg"
    },
    {
     "id": "9784592226055",
