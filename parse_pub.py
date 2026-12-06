@@ -775,6 +775,99 @@ def parse_shinchosha_series(page_html: str, today=None):
     return out
 
 
+# ---------- アース・スター エンターテイメント（コミック アース・スター） ----------
+# 公式の「コミックス」一覧 https://comic-earthstar.com/comics を1日1回、この1ページだけ取る（詳細ページ・エピソードページは取らない）。
+# Next.js のページで、<script id="__NEXT_DATA__" type="application/json"> のJSONの中に "__typename": "Paperback" の項目が並ぶ
+# （今月発売・先月発売の計20点ほど）。JSONをたどって Paperback の dict を集めるので、入れ物の構造が変わっても動く。
+# 使うのは title・authorName・publicationDate・purchaseUrl だけ。coverImageUrl などの画像・紹介文・価格は読まない・保存しない。
+# purchaseUrl は https://www.amazon.co.jp/dp/<10桁>。10桁がISBN-10ならチェックディジットを検証してISBN-13にする。
+# /dp/B0… のようにISBNでないもの・検証に失敗したものは載せない（ISBN無しでは Amazon 側と結べない）。
+# 発売日は UTC（2026-12-10T15:00:00Z）なので、日本時間に +9時間して日付にする（→ 2026-12-11）。
+ES_BASE = "https://comic-earthstar.com"
+ES_PUB = "アース・スター エンターテイメント"
+ES_URL = f"{ES_BASE}/comics"
+_ES_CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳㉑㉒㉓㉔㉕㉖㉗㉘㉙㉚㉛㉜㉝㉞㉟㊱㊲㊳㊴㊵㊶㊷㊸㊹㊺㊻㊼㊽㊾㊿"
+_JST = datetime.timezone(datetime.timedelta(hours=9))
+
+
+def _es_paperbacks(o):
+    """JSONを再帰的にたどり、__typename が Paperback の dict を順に返す（Paperback の中は見ない）。"""
+    if isinstance(o, dict):
+        if o.get("__typename") == "Paperback":
+            yield o
+            return
+        for v in o.values():
+            yield from _es_paperbacks(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _es_paperbacks(v)
+
+
+def es_release_date(s):
+    """'2026-12-10T15:00:00Z'（UTC）→ 日本時間の日付 '2026-12-11'。読めなければ None。"""
+    try:
+        d = datetime.datetime.fromisoformat(str(s).strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=datetime.timezone.utc)
+    return d.astimezone(_JST).date().isoformat()
+
+
+def es_isbn13(purchase_url):
+    """purchaseUrl（https://www.amazon.co.jp/dp/<ISBN-10>）→ ISBN-13。ISBN-10でない（B0…）・チェックが合わないときは None。"""
+    m = re.fullmatch(r"https?://www\.amazon\.co\.jp/dp/([0-9]{9}[0-9X])/?(?:[?#].*)?", (purchase_url or "").strip())
+    if not m or not isbnlib.valid_isbn10(m.group(1)):
+        return None
+    return isbnlib.isbn10_to_isbn13(m.group(1))
+
+
+def _es_authors(text):
+    """「原作：甲・乙 漫画：丙 キャラクター原案：丁」「しろ」→ 名前の並び（役割は外す。「・」「/」で区切る）。"""
+    names = []
+    for part in re.split(r"[^\s：:]+[：:]", html.unescape(text or "")):
+        for n in re.split(r"[・/／]", part):
+            n = re.sub(r"\s+", " ", n).strip()
+            if n and n not in names:
+                names.append(n)
+    return names
+
+
+def parse_earthstar_comics(page_html: str, stats=None):
+    """アース・スターのコミックス一覧 → レコード。ISBN-13にできない本（B0…・検証失敗）は除く（stats["skipped"] に件数を入れる）。
+    __NEXT_DATA__ が無い・JSONが読めない・Paperback が1点も無いときは構造変更とみて ValueError。
+    Paperback はあるがISBNが取れる本が0のときは空リスト。どちらも呼び出し側が「失敗」として前回データを保持する。"""
+    m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', page_html or "", re.S)
+    if not m:
+        raise ValueError("__NEXT_DATA__ が見つからない")
+    try:
+        data = json.loads(m.group(1))
+    except ValueError:
+        raise ValueError("__NEXT_DATA__ のJSONが読めない")
+    items = list(_es_paperbacks(data))
+    if not items:
+        raise ValueError("Paperback が見つからない")
+    out, seen, skipped = [], set(), 0
+    for it in items:
+        title = re.sub(r"\s+", " ", html.unescape(str(it.get("title") or ""))).strip()
+        isbn = es_isbn13(it.get("purchaseUrl"))
+        date = es_release_date(it.get("publicationDate"))
+        if not title or not isbn or not date:
+            skipped += 1
+            continue
+        if isbn in seen:
+            continue
+        seen.add(isbn)
+        out.append({
+            "isbn13": isbn, "title_raw": title, "author": " / ".join(_es_authors(it.get("authorName"))), "publisher": ES_PUB,
+            "label": None, "release_date": date, "source_url": ES_URL,
+        })
+    if stats is not None:
+        stats["skipped"] = skipped
+        stats["total"] = len(items)
+    return out
+
+
 # ---------- 巻数表記の整形（volume_hint） ----------
 _LABEL_WORDS = r"KC|コミックス|コミック|COMICS|Comics|文庫|デラックス|リミックス|キャラクターズ|講談社|集英社"
 LABEL_RE = re.compile(r"\s*[(（]([^()（）]*(?:" + _LABEL_WORDS + r")[^()（）]*)[)）]\s*$")
@@ -817,6 +910,10 @@ def volume_hint(raw: str, publisher: str) -> str:
     「N ～副題～」「（N） 副題」などを「… N」の形にそろえる。
     KADOKAWA・一迅社だけ「物語2」（空白なしで付く数字）も巻数とみなす。少年画報社の「全１巻」は「１巻」にする。
     すでに末尾から巻数が取れる題名は、中途の数字を見ずにそのまま返す。"""
+    if publisher == ES_PUB:   # 「…運命を覆す～①」「戦国小町苦労譚㉑　北近江の愁嘆」→「… 1」「戦国小町苦労譚 21」（丸数字の後ろの巻副題は捨てる）
+        m = re.fullmatch(r"(.*?)([" + _ES_CIRCLED + r"])(?:[\s　].*)?", raw, re.S)
+        if m:
+            raw = f"{m.group(1).rstrip()} {unicodedata.normalize('NFKC', m.group(2))}"
     t, _label = split_label(raw)
     t = re.sub(r"(?<=\s)\S*全集\d{2,4}$", "", t).strip()   # 「本宮ひろ志漫画大全集030」の番号は巻数ではない
     if publisher == "少年画報社":

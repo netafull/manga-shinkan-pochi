@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""出版社12社(小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・マッグガーデン・新潮社)の発売予定から data/books.json を更新する。
+"""出版社13社(小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・マッグガーデン・新潮社・アース・スター エンターテイメント)の発売予定から data/books.json を更新する。
 
   python3 scripts/build_backbone.py            # キャッシュのみ使う（ネットワークなし）
   python3 scripts/build_backbone.py --fetch    # 一覧ページを各1回取得して更新
@@ -25,6 +25,8 @@
   ※電子専売の本はISBN無しなので載せない。
 / 新潮社(バンチコミックス) シリーズ一覧 /series/bunch/ を1回(発売日の新しい順・50件)。ISBN-13は書籍ページIDから作る(978-4-10-ID)ので詳細ページは取らない。
   今月初日以降の本だけ載せる(過去月は前回データが残る)。雑誌・記念号・編集部の「編」は除く。/search/ 系は robots 禁止なので使わない。
+/ アース・スター エンターテイメント https://comic-earthstar.com/comics を1回だけ(今月・先月の約20点。Next.js の __NEXT_DATA__ の Paperback)。
+  ISBN-13は purchaseUrl(amazon.co.jp/dp/ISBN-10)から検証して作る。B0…などISBNでないものはスキップ(件数をログに出す)。label なし。詳細ページは取らない。
 
 失敗に強くする:
 - ページ単位（出版社×ページ）で成功・失敗を判定する。取得失敗・パース例外・0件は「失敗」。
@@ -55,6 +57,7 @@ HOUBUN_PUB = "芳文社"
 ICHI_PUB = pp.ICHI_PUB
 MAG_PUB = pp.MAG_PUB
 SHINCHO_PUB = pp.SHINCHO_PUB
+ES_PUB = pp.ES_PUB
 BOOKS = ROOT / "data" / "books.json"
 ICHI_FORMATS = ROOT / "data" / "ichijinsha_formats.json"   # 更新スクリプトが書く状態。手で編集しない
 
@@ -173,7 +176,7 @@ def run(today, prev_books, net=True, use_cache=False, log=print, ichi_formats=No
     戻り値: (books, report)。report は {出版社: {"ok":bool,"new":n,"kept":n}} と warnings のリスト。"""
     today_iso = today.isoformat()
     warnings = []
-    units = {"小学館": [], "秋田書店": [], "白泉社": [], "KADOKAWA": [], "双葉社": [], "竹書房": [], "少年画報社": [], SQEX_PUB: [], HOUBUN_PUB: [], ICHI_PUB: [], MAG_PUB: [], SHINCHO_PUB: []}  # 出版社 -> ページ結果のリスト(None=失敗)
+    units = {"小学館": [], "秋田書店": [], "白泉社": [], "KADOKAWA": [], "双葉社": [], "竹書房": [], "少年画報社": [], SQEX_PUB: [], HOUBUN_PUB: [], ICHI_PUB: [], MAG_PUB: [], SHINCHO_PUB: [], ES_PUB: []}  # 出版社 -> ページ結果のリスト(None=失敗)
 
     def page(pub, url, parser, **kw):
         try:
@@ -251,6 +254,10 @@ def run(today, prev_books, net=True, use_cache=False, log=print, ichi_formats=No
     for ym in pp.mag_months(today):
         units[MAG_PUB].append(page(MAG_PUB, pp.mag_month_url(ym), pp.parse_maggarden_calendar, ym=ym))
     units[SHINCHO_PUB].append(page(SHINCHO_PUB, pp.SHINCHO_LIST_URL, pp.parse_shinchosha_series, today=today))
+    es_stats = {}
+    units[ES_PUB].append(page(ES_PUB, pp.ES_URL, pp.parse_earthstar_comics, stats=es_stats))   # 今月・先月の2か月分が載る1ページだけ
+    if es_stats.get("skipped"):
+        log(f"{ES_PUB}: ISBN-10が無い（B0…）か検証に失敗した本 {es_stats['skipped']} 件（全 {es_stats['total']} 点中）をスキップ")
     for code in sorted({b["label_code"] for b in houbun if b["label"] is None}):
         n = sum(1 for b in houbun if b["label_code"] == code and b["label"] is None)
         warnings.append(f"{HOUBUN_PUB}: 未知のレーベルコード「{code}」({n}件)。レーベルなしで載せます")
