@@ -58,7 +58,9 @@ def run(data_dir=None, today=None, net=True, build_fn=None, log=print):
         warn(f"出版社の更新で例外 ({type(e).__name__})。前回のデータを保持")
         books, rep = prev, {"publishers": {}}
     if prev and len(books) < len(prev) * 0.5:
-        warn(f"出版社データが大きく減っています ({len(prev)} → {len(books)})")
+        # 月ごとの激減ガード(build_backbone.merge_publisher)をすり抜けた全体の激減は、書き込まず前回を保持する（過去分は残す設計なので、正常なら半減しない）
+        warn(f"出版社データが大きく減っています ({len(prev)} → {len(books)})。前回のデータを保持します")
+        books = prev
     common.dump_records(data / "books.json", books)
     build_backbone.dump_ichi_formats(data / "ichijinsha_formats.json", ichi_formats)
 

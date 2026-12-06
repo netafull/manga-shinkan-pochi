@@ -168,6 +168,16 @@ class UpdateRunTest(AmazonBase):
         self.assertIn("amazon_calls=1", out)
         self.assertIn("stopped=HTTP 429", out)
 
+    def test_total_drop_keeps_previous_books(self):
+        """出版社データ全体が前回の50%未満になったら、書き込まず前回を保持する。"""
+        prevs = [book(i, isbn13="97840987362%02d" % (20 + i), isbn10="4098736225") for i in range(1, 7)]
+        common.dump_records(self.data / "books.json", prevs)
+        build_backbone.run = lambda today, prev, net=True, use_cache=False, log=print, ichi_formats=None: (prev[:2], {"publishers": {}, "warnings": []})
+        self.mock_http(429, {})
+        r, out = self.go()
+        self.assertIn("前回のデータを保持します", out)
+        self.assertEqual(len(json.loads((self.data / "books.json").read_text())), 6)
+
     def test_no_credentials_skips_amazon(self):
         for k in FAKE_ENV:
             os.environ.pop(k, None)
@@ -251,6 +261,54 @@ class PublisherFailureTest(unittest.TestCase):
         self.assertIn("h-dec", ids)
         self.assertTrue(rep["publishers"]["小学館"]["ok"])
         self.assertFalse(rep["publishers"]["秋田書店"]["ok"])
+
+    def test_drop_guard_keeps_month_on_sharp_drop(self):
+        """0件ではないが激減した月は、新データで置き換えず前回を保持する。他の月は置き換わる。"""
+        prev = [book(i, "小学館", "2026-12-10", id=f"dec{i}") for i in range(10)] + [book(50, "小学館", "2027-01-10", id="jan0")]
+        new = [dict(book(20, "小学館", "2026-12-12", id="newdec"), title="新"), dict(book(21, "小学館", "2027-01-15", id="newjan"))]
+        warns = []
+        out = build_backbone.merge_publisher(prev, new, "2026-11-20", label="小学館", warn=warns.append)
+        ids = {b["id"] for b in out}
+        self.assertTrue({f"dec{i}" for i in range(10)} <= ids)   # 12月: 10件→1件は激減、前回を保持
+        self.assertIn("newdec", ids)                              # 新しく取れた本は追加
+        self.assertNotIn("jan0", ids)                             # 1月: 前回1件(最小件数未満)は通常どおり置き換え
+        self.assertEqual(len(warns), 1)
+        self.assertIn("2026-12", warns[0])
+        self.assertIn("小学館", warns[0])
+
+    def test_drop_guard_boundaries(self):
+        def merged(n_old, n_new):
+            prev = [book(i, "小学館", "2026-12-10", id=f"o{i}") for i in range(n_old)]
+            new = [book(100 + i, "小学館", "2026-12-10", id=f"n{i}") for i in range(n_new)]
+            w = []
+            out = build_backbone.merge_publisher(prev, new, "2026-11-20", warn=w.append)
+            return {b["id"] for b in out}, w
+        ids, w = merged(6, 3)      # ちょうど50%: 激減ではない
+        self.assertEqual((len(w), any(i.startswith("o") for i in ids)), (0, False))
+        ids, w = merged(6, 2)      # 50%未満: 保持
+        self.assertEqual((len(w), all(f"o{i}" in ids for i in range(6))), (1, True))
+        ids, w = merged(5, 0 + 1)  # 最小件数(6)未満: 保持しない
+        self.assertEqual((len(w), any(i.startswith("o") for i in ids)), (0, False))
+
+    def test_drop_guard_ignores_natural_aging(self):
+        """今日までに発売済みの本が消えるのは激減ではない（過去分は新旧とも数えず、常に保持）。"""
+        prev = [book(i, "小学館", "2026-12-01", id=f"p{i}") for i in range(10)] + \
+               [book(20 + i, "小学館", "2026-12-25", id=f"f{i}") for i in range(8)]
+        new = [book(20 + i, "小学館", "2026-12-25", id=f"f{i}") for i in range(8)]   # 12/1〜は今日(12/10)より前、一覧からは消えた
+        warns = []
+        out = build_backbone.merge_publisher(prev, new, "2026-12-10", warn=warns.append)
+        self.assertEqual(warns, [])
+        self.assertEqual({b["id"] for b in out}, {b["id"] for b in prev})   # 過去分は残る
+
+    def test_drop_guard_in_run_warns_and_logs(self):
+        prev = [book(i, "小学館", "2026-12-10", id=f"dec{i}") for i in range(8)]
+        pubfetch.fetch = lambda url, net=True, use_cache=True: "OK" if url == pp.SHOGAKUKAN_URLS[1] else None
+        pp.parse_shogakukan = lambda h: [{"isbn13": "9784098736225", "title_raw": "新作 1", "author": "新", "publisher": "小学館",
+                                          "label": "", "release_date": "2026-12-20", "source_url": pp.SHOGAKUKAN_BASE}]
+        logs = []
+        out, rep = build_backbone.run(TODAY, prev, log=logs.append)
+        self.assertTrue({f"dec{i}" for i in range(8)} <= {b["id"] for b in out})
+        self.assertTrue(any(l.startswith("WARNING: 小学館: 2026-12 の今日以降の本が前回 8 件から 1 件") for l in logs))
 
     def test_kodansha_host_refused(self):
         with self.assertRaises(RuntimeError):
