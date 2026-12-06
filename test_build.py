@@ -125,6 +125,32 @@ class BuildSmokeTest(unittest.TestCase):
         for s in ["今日発売", "今週", "来週"]:
             self.assertIn(s, h)
 
+    def test_coamix_in_build(self):
+        """books_coamix.json の本が出版社ページ・日付ページに出て、Amazon出典表記になり、coamix.co.jp へのリンクは出ない。"""
+        import json
+        import shutil
+        d = Path(self._tmp.name) / "data_coamix"
+        shutil.copytree(build.DATA, d)
+        rec = {"id": "9784800900005", "isbn13": "9784800900005", "isbn10": "4800900001", "title": "ゼノン試験作品 1",
+               "volume": 1, "series_key": "ゼノン試験作品", "series_title": "ゼノン試験作品", "author": "著者", "publisher": "コアミックス",
+               "label": "ゼノンコミックス", "release_date": "2026-11-27", "source_url": None, "editions": [],
+               "source_note": "Amazon の商品情報より"}
+        (d / "books_coamix.json").write_text(json.dumps([rec], ensure_ascii=False), encoding="utf-8")
+        docs = Path(self._tmp.name) / "docs_coamix"
+        old = build.DOCS
+        try:
+            build.build(data=d, docs=docs, write_lastmod=False)
+        finally:
+            build.DOCS = old
+        h = (docs / "publisher/coamix/index.html").read_text(encoding="utf-8")
+        self.assertIn("<title>コアミックスのコミック新刊 発売日一覧｜マンガ新刊ポチ</title>", h)
+        self.assertIn("ゼノン試験作品", h)
+        self.assertIn("Amazon の商品情報より", h)
+        self.assertNotIn("coamix.co.jp", h)
+        self.assertIn("ゼノン試験作品", (docs / "date/2026-11-27/index.html").read_text(encoding="utf-8"))
+        self.assertIn("コアミックス", (docs / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("15社", (docs / "month/2026-11/index.html").read_text(encoding="utf-8"))
+
     def test_kodansha_source_wording(self):
         h = (self.docs / "publisher/kodansha/index.html").read_text(encoding="utf-8")
         self.assertIn("Amazon の商品情報より", h)

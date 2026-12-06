@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""講談社・集英社のコミックスをAmazonの新着順検索で拾う（出版社サイトには一切アクセスしない）。
+"""講談社・集英社・コアミックスのコミックスをAmazonの新着順検索で拾う（出版社サイトには一切アクセスしない）。
 NewestArrivals は未来日付を含む降順で、1クエリ最大10ページ(100件)しか届かないため、
 レーベル名キーワードで分割して今日-7日まで掘る。結果は slim（ホワイトリスト項目）にして返す。"""
 import sys
@@ -15,6 +15,9 @@ IMPRINTS = ["講談社", "講談社コミックス", "KC デザート", "ヤン�
             "ライバルKC", "ヒーローズコミックス", "ARIA", "KCデラックス", "講談社 文庫版"]
 SHUEISHA_IMPRINTS = ["集英社", "ジャンプコミックス", "ヤングジャンプコミックス", "マーガレットコミックス",
                      "りぼんマスコットコミックス", "クイーンズコミックス", "グランドジャンプ", "愛蔵版 集英社"]
+# コアミックス（ゼノンコミックス）。「コアミックス」自体をキーワードにすると manufacturer が「株式会社」の
+# 中古セット品ばかりが返って役に立たないため使わない。レーベル名だけで掘る（結果の manufacturer は「コアミックス」）
+COAMIX_IMPRINTS = ["ゼノンコミックス"]
 
 
 def scan_publisher(store, today, max_calls, found, imprints, manufacturer, log=print):
@@ -56,3 +59,9 @@ def scan(store, today, max_calls, found, log=print):
 def scan_shueisha(store, today, max_calls, found, log=print):
     """集英社のスキャン（講談社と同じ方式。出版社サイトには一切アクセスしない）。"""
     return scan_publisher(store, today, max_calls, found, SHUEISHA_IMPRINTS, "集英社", log=log)
+
+
+def scan_coamix(store, today, max_calls, found, log=print):
+    """コアミックスのスキャン（講談社・集英社と同じ方式。出版社サイトには一切アクセスしない）。
+    電子専売は紙のコミックのノード(466280)に出ないので自然に除外される。"""
+    return scan_publisher(store, today, max_calls, found, COAMIX_IMPRINTS, "コアミックス", log=log)

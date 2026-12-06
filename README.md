@@ -11,7 +11,7 @@
 - `parse_pub.py` 小学館(Inertia JSON)・秋田書店(Next.js RSC)・白泉社(HTML表)のパーサとタイトル解析（巻数・series_key・版表記）。
 - `amazon.py` Creators API クライアント。1日の上限 `DAILY_CAP`（260）、429で停止、`slim()` で保存項目をホワイトリスト化。
 - `scripts/build_backbone.py` 出版社14社（小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・マッグガーデン・新潮社） → `data/books.json`（失敗したページの月は前回データを保持）。
-- `scripts/scan_kodansha.py` Amazon新着順検索で講談社・集英社のコミックスを拾う（出版社サイトにはアクセスしない）。
+- `scripts/scan_kodansha.py` Amazon新着順検索で講談社・集英社・コアミックス（ゼノンコミックス）のコミックスを拾う（出版社サイトにはアクセスしない）。
 - `scripts/enrich.py` getItems(ISBN-10)で画像・価格・URLを補う／価格を更新する。`data/amazon_items.json` に集約。
 - `scripts/update.py` 毎日の更新のエントリ（上の3つ＋ビルド）。
 - `scripts/make_pochi_titles.py` 漫画ポチの題名→catalogId 表 `data/manga_pochi_titles.json`（旧・題名のみの照合。build.py は使わない）。
@@ -26,6 +26,7 @@
 | `books.json` | 出版社12社の書誌事実（発売日・書名・巻数・著者・出版社・レーベル・ISBN・出典URL） |
 | `books_kodansha.json` | 講談社（Amazon新着スキャンの結果。蓄積する） |
 | `books_shueisha.json` | 集英社（同上） |
+| `books_coamix.json` | コアミックス（同上） |
 | `amazon_items.json` | Amazon の応答から抜いた項目だけ（画像URL・価格・リンク・取得日 `updated`）。生応答は持たない |
 | `api_usage.json` | 日付ごとのAmazon呼び出し回数（上限の判定に使う。直近30日） |
 | `page_lastmod.json` | ページごとのHTMLハッシュと最終変更日（sitemap の lastmod 用） |
@@ -55,9 +56,9 @@ python3 scripts/update.py
 `scripts/update.py` の流れ:
 1. 出版社3社の一覧ページを各1回取得 → `books.json` を更新。1ページが失敗・0件・パース例外のときは、そのページが受け持つ月の前回データを残して警告を出す。
    さらに「0件ではないが激減」にも歯止めがある。出版社ごと・月ごとに「今日以降（スクウェア・エニックスは明日以降）の本」の件数を前回と比べ、前回が6件以上で新しい件数が前回の50%未満なら、その月は置き換えず前回を保持して警告を出す（新しく取れた本は追加。過去日付の本は常に残るので、発売日を過ぎての自然な減少では作動しない。定数は `build_backbone.DROP_GUARD_MIN_PREV` / `DROP_GUARD_RATIO`。実データの日次更新14回分で、前回5件以上の月の最小比は0.94）。出版社データ全体の件数が前回の50%未満になったときも、警告だけでなく書き込まず前回を保持する（`update.py`）。
-2. Amazon（`DAILY_CAP` と 429 に従う。段ごとの枠: 新規ISBN 80 / 講談社スキャン 70 / 集英社スキャン 60 / 価格更新 40（合計250 ≦ DAILY_CAP 260））:
-   新規ISBNの getItems → 講談社の新着スキャン → 集英社の新着スキャン → 期間内の本の価格更新（取得日が古い順）。
-   上限・429・通信エラーが出たら、その実行では以後呼ばずに既存データでビルドする。講談社・集英社のスキャンが0件でも前回分は消さない。
+2. Amazon（`DAILY_CAP` と 429 に従う。段ごとの枠: 新規ISBN 80 / 講談社スキャン 70 / 集英社スキャン 60 / コアミックススキャン 10 / 価格更新 40（合計260 ＝ DAILY_CAP 260。余裕なし））:
+   新規ISBNの getItems → 講談社の新着スキャン → 集英社の新着スキャン → コアミックスの新着スキャン → 期間内の本の価格更新（取得日が古い順）。
+   上限・429・通信エラーが出たら、その実行では以後呼ばずに既存データでビルドする。講談社・集英社・コアミックスのスキャンが0件でも前回分は消さない。
 3. `build.py` で `docs/` を作る。最後に `[update] ... amazon_calls=N ...` の1行を出力する。
 4. ワークフローの順序: コードのテスト（`python -m unittest discover`、更新の前。この時点ではキャッシュが無く CacheParseTest はスキップ）→ 更新 → 更新後のテスト（同じ全件。実ページのキャッシュ込み）→ `docs/` と `data/` に変更があればコミット・push。後段のテストや push で失敗しても、`data/api_usage.json`（Amazon の使用回数）だけは必ずコミット・pushする。壊れた api_usage.json は0扱いにせず「上限到達」として呼び出しを止める。発売日が不正（実在しない日付・年月のみ・今日の前後1年の範囲外）のレコードは build.load_all で捨てて警告を出す。
 
@@ -76,7 +77,7 @@ python3 scripts/update.py
 `latest` は発売日が今日以前で最新の巻、`next` は今日より後で最も早い巻（どちらも無ければ null。巻数のない本は `volume` が null）。「今日」は `build.today()`（日本時間）。GitHub Pages では CORS ヘッダを付けられないため、利用側（漫画ポチ）はブラウザからではなくサーバー側で取得すること。
 
 ## ルール（要点。詳細は AGENTS.md）
-- kodansha.co.jp・shueisha.co.jp には一切アクセスしない（講談社は規約で自動収集禁止）。講談社・集英社の作品は「Amazon の商品情報より」と表示。
+- kodansha.co.jp・shueisha.co.jp・coamix.co.jp には一切アクセスしない（講談社は規約で自動収集禁止）。講談社・集英社・コアミックスの作品は「Amazon の商品情報より」と表示。
 - 出版社ページは1日1回・各URL1回、小学館は10秒、その他は3秒以上の間隔、UA `MangaShinkanPochi/1.0 (+https://shinkan.netaful.jp/)`。
 - 出版社から保存するのは書誌事実のみ。表紙・あらすじ・試し読みは使わない。画像・価格・リンクはAmazonのみ。
 - Amazon の枠は家電ポチ・電書ポチと共有。`DAILY_CAP` はオーナーの確認なしに上げない。`minSavingPercent` は送らない。
@@ -85,7 +86,7 @@ python3 scripts/update.py
 - 作品一覧の五十音は、手動辞書 config/yomi_manual.json → openBD から取った読み（data/yomi.json）→ 題名の先頭文字、の順で分類する。読みが取れていない漢字ではじまる作品は「漢字ではじまる作品」にまとめ、題名の文字コード順に並べている。「英数字」は別枠。形態素解析などの重い依存は入れていない。
 - Kindle版の有無は getItems の応答に含まれず取得できていない。
 - 発売前の本はAmazon画像がプレースホルダー（幅<100pxは「No Image」扱い）。ISBN-10がAmazonに未登録の本は画像・リンクなし。価格更新で画像が付くことがある。
-- NewestArrivals検索は1クエリ100件までで、未来日付から降順。講談社・集英社はレーベル名キーワードで分割して掘っているため取りこぼしがあり得る。年明け以降は特に薄い。
+- NewestArrivals検索は1クエリ100件までで、未来日付から降順。講談社・集英社・コアミックスはレーベル名キーワードで分割して掘っている（コアミックスは「ゼノンコミックス」だけ。「コアミックス」は中古セット品ばかり返るので使わない）ため取りこぼしがあり得る。年明け以降は特に薄い。
 - 白泉社のISBNは詳細ページが必要で、今日〜30日先の未取得分だけ取得（1日最大40ページ）。それ以外は仮ID(`haku:ID`)でAmazonリンクなし。分かったISBNは `books.json` に残して再取得しない。
 - スクウェア・エニックスは発売予定カレンダー（ISBN無し）と新刊一覧（発売済み。詳細URL末尾がISBN）の2ページだけ取る。ISBNは発売後に一覧へ載ってから付くので、発売前は仮ID(`sqex:…`)でAmazonリンク・画像・価格なし。label はコミックスのレーベルではなく雑誌・ブランド名（マンガUP!・ガンガンONLINE 等。カレンダーにレーベルが無い）。SQEXノベル・ゲーム関連は除外、画集・ファンブック等は noncomic.py が読み込み時に除く。
 - 芳文社は XMLフィード（houbunsha.co.jp/xml/。<Comics>だけ、約3か月分）を1回取る。ISBNは画像URLのファイル名（ISBN-13）から。画像が無い本（発売が先の本）は、今日〜30日先の分だけ作品の詳細ページ（EUC-JP。最大10件・同じURLは1回）から巻数と発売日が一致した巻のISBNを採り、取れなければ仮ID(`houbun:…`)でAmazonリンクなし。レーベルはフィードの数値コードを表（parse_pub.py の HOUBUN_LABELS。コード6は近似）で変換し、未知コードは label なし＋警告。「花音コミックス」(BL)は config/embed_rules.json の ng_labels で埋め込みから外す（サイト本体には出る）。
