@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""出版社10社(小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社)の発売予定から data/books.json を更新する。
+"""出版社11社(小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・マッグガーデン)の発売予定から data/books.json を更新する。
 
   python3 scripts/build_backbone.py            # キャッシュのみ使う（ネットワークなし）
   python3 scripts/build_backbone.py --fetch    # 一覧ページを各1回取得して更新
@@ -21,6 +21,8 @@
 / 一迅社 月別カレンダー今月・来月の2(ISBN・判型・レーベルは無い。label なし)
   + 詳細ページ(判型が未確認の本だけ、発売日が近い順に最大30件。判型とISBNを読む)。B6版だけ採用(小説=四六版・文庫版、画集は載せない)。
   ※判型が分かるまで(詳細未取得・失敗)は載せない(次回の実行でまた試す)。除外した本の判型は data/ichijinsha_formats.json に残して再取得しない。
+/ マッグガーデン 月別カレンダー今月・来月の2(コミックス欄だけ。ISBN-13がカレンダーにあるので詳細ページは取らない。label なし)。
+  ※電子専売の本はISBN無しなので載せない。
 
 失敗に強くする:
 - ページ単位（出版社×ページ）で成功・失敗を判定する。取得失敗・パース例外・0件は「失敗」。
@@ -49,6 +51,7 @@ SQEX_DETAIL = "https://magazine.jp.square-enix.com/top/comics/detail/{}/"   # �
 MAX_TAKE_PAGES = 3
 HOUBUN_PUB = "芳文社"
 ICHI_PUB = pp.ICHI_PUB
+MAG_PUB = pp.MAG_PUB
 BOOKS = ROOT / "data" / "books.json"
 ICHI_FORMATS = ROOT / "data" / "ichijinsha_formats.json"   # 更新スクリプトが書く状態。手で編集しない
 
@@ -167,7 +170,7 @@ def run(today, prev_books, net=True, use_cache=False, log=print, ichi_formats=No
     戻り値: (books, report)。report は {出版社: {"ok":bool,"new":n,"kept":n}} と warnings のリスト。"""
     today_iso = today.isoformat()
     warnings = []
-    units = {"小学館": [], "秋田書店": [], "白泉社": [], "KADOKAWA": [], "双葉社": [], "竹書房": [], "少年画報社": [], SQEX_PUB: [], HOUBUN_PUB: [], ICHI_PUB: []}  # 出版社 -> ページ結果のリスト(None=失敗)
+    units = {"小学館": [], "秋田書店": [], "白泉社": [], "KADOKAWA": [], "双葉社": [], "竹書房": [], "少年画報社": [], SQEX_PUB: [], HOUBUN_PUB: [], ICHI_PUB: [], MAG_PUB: []}  # 出版社 -> ページ結果のリスト(None=失敗)
 
     def page(pub, url, parser, **kw):
         try:
@@ -242,6 +245,8 @@ def run(today, prev_books, net=True, use_cache=False, log=print, ichi_formats=No
         r = page(ICHI_PUB, pp.ichi_month_url(ym), pp.parse_ichijinsha_calendar, ym=ym)
         units[ICHI_PUB].append(r)
         ichi_pages.append(r)
+    for ym in pp.mag_months(today):
+        units[MAG_PUB].append(page(MAG_PUB, pp.mag_month_url(ym), pp.parse_maggarden_calendar, ym=ym))
     for code in sorted({b["label_code"] for b in houbun if b["label"] is None}):
         n = sum(1 for b in houbun if b["label_code"] == code and b["label"] is None)
         warnings.append(f"{HOUBUN_PUB}: 未知のレーベルコード「{code}」({n}件)。レーベルなしで載せます")
