@@ -10,7 +10,7 @@
 - `pubfetch.py` 出版社ページの取得（1URL1回・間隔厳守・正直なUA・講談社ホストは拒否）。
 - `parse_pub.py` 小学館(Inertia JSON)・秋田書店(Next.js RSC)・白泉社(HTML表)のパーサとタイトル解析（巻数・series_key・版表記）。
 - `amazon.py` Creators API クライアント。1日の上限 `DAILY_CAP`（260）、429で停止、`slim()` で保存項目をホワイトリスト化。
-- `scripts/build_backbone.py` 出版社13社（小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・マッグガーデン） → `data/books.json`（失敗したページの月は前回データを保持）。
+- `scripts/build_backbone.py` 出版社14社（小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・マッグガーデン・新潮社） → `data/books.json`（失敗したページの月は前回データを保持）。
 - `scripts/scan_kodansha.py` Amazon新着順検索で講談社・集英社のコミックスを拾う（出版社サイトにはアクセスしない）。
 - `scripts/enrich.py` getItems(ISBN-10)で画像・価格・URLを補う／価格を更新する。`data/amazon_items.json` に集約。
 - `scripts/update.py` 毎日の更新のエントリ（上の3つ＋ビルド）。
@@ -23,7 +23,7 @@
 ## データ（`data/`、コミットする）
 | ファイル | 内容 |
 |---|---|
-| `books.json` | 出版社11社の書誌事実（発売日・書名・巻数・著者・出版社・レーベル・ISBN・出典URL） |
+| `books.json` | 出版社12社の書誌事実（発売日・書名・巻数・著者・出版社・レーベル・ISBN・出典URL） |
 | `books_kodansha.json` | 講談社（Amazon新着スキャンの結果。蓄積する） |
 | `books_shueisha.json` | 集英社（同上） |
 | `amazon_items.json` | Amazon の応答から抜いた項目だけ（画像URL・価格・リンク・取得日 `updated`）。生応答は持たない |
@@ -91,6 +91,7 @@ python3 scripts/update.py
 - 芳文社は XMLフィード（houbunsha.co.jp/xml/。<Comics>だけ、約3か月分）を1回取る。ISBNは画像URLのファイル名（ISBN-13）から。画像が無い本（発売が先の本）は、今日〜30日先の分だけ作品の詳細ページ（EUC-JP。最大10件・同じURLは1回）から巻数と発売日が一致した巻のISBNを採り、取れなければ仮ID(`houbun:…`)でAmazonリンクなし。レーベルはフィードの数値コードを表（parse_pub.py の HOUBUN_LABELS。コード6は近似）で変換し、未知コードは label なし＋警告。「花音コミックス」(BL)は config/embed_rules.json の ng_labels で埋め込みから外す（サイト本体には出る）。
 - 一迅社（data.ichijinsha.co.jp）は月別カレンダー（今月・来月の2回）を取る。カレンダーにISBN・判型・レーベルが無いので、判型が未確認の本だけ詳細ページ（発売日が近い順に最大30件/日）から判型とISBNを読み、B6版だけ載せる（四六版・文庫版=小説、B5横版=画集は載せない。著者欄が「作」+「絵」ならB6版でも小説とみなして外す）。判型が分かるまでの本は載せず、翌日以降また試す。採用しなかった本の判型は `data/ichijinsha_formats.json`（更新スクリプトが書く状態。手で編集しない）に残して取り直さない。label は無し。巻数は書名末尾に空白なしで付くことがあり（「…2」「…１４」）、volume_hint が一迅社だけそれを巻数にする。埋め込みは config/embed_rules.json の `require_label_publishers` により、レーベルが分からない（Amazonの商品名からも取れない）間は出さない。BLの「gateau」は ng_labels。
 - マッグガーデン（www.mag-garden.co.jp）は月別カレンダー（`/calendar/?years=YYYY&month=MM`、今月・来月の2回）のコミックス欄だけを取る（サーバー描画のHTML。書籍=小説・雑誌の欄は読まない）。ISBN-13・書名・著者・発売日がカレンダーにあるので詳細ページは取らない。「電子専売」の本はISBN無しなので載せない。レーベルはページに無く label なし。表紙・価格・紹介文は使わない。robots.txt は /wp-admin/ のみ禁止。利用規約ページは無いが、フッターに「コンテンツの無断複写・転載を禁ず」とあるため書誌事実だけを保存する。埋め込みは config/embed_rules.json の ng_keywords に成人向けの題名の語（ヤリモク・貞操逆転）を足した。
+- 新潮社（www.shinchosha.co.jp）はバンチコミックスのシリーズ一覧 `/series/bunch/index.html?query=&group=comic&sort=date_desc&count=50`（発売日の新しい順・50件）を1回だけ取る（サーバー描画のHTML）。**/search/・/detail_search/ は robots.txt で禁止なので使わない。** 一覧にISBNは無いが、書籍ページのID6桁がISBN-13の中身（`/book/773014/` → 978-4-10-773014-5。`978410`＋ID＋チェックディジット）なので詳細ページは取らない。今月初日以降の本だけ載せ（過去の月は前回データが残る）、一覧の最古の月が今月以降なら欠けている恐れがあるので捨てる。雑誌・記念号（題名が「…号」で終わる）・編集部の「編」だけの本は除く。label は「バンチコミックス」。「(上)(下)」は volume_hint が巻数1・2にする。表紙・価格・紹介文は使わない。利用規約（/help/howtouse.html）は個人利用を超える複製・転載・配布を無断で禁じるが、自動取得の名指し禁止は無く、オーナー判断（2026-12-06）で書誌事実＋出典リンクだけを保存している。規約が変わったら見直す。
 - 秋田書店は電子版を除外。月から年を推定（今月以降は今年、それより前の月は来年）。
 - 愛蔵版・新装版・完全版などは別作品として扱う（series_key統一は未対応）。
 - 漫画ポチ照合は題名一致＋著者の重なり／出版社の整合（`verify_pochi_links.py`）。著者の証拠が漫画ポチ側に無い作品は出版社の整合だけで通すため、同じ出版社内の同名別作品は防げない。リンクは `https://manga.netaful.jp/manga/{catalogId}`。

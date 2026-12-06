@@ -697,6 +697,84 @@ def parse_maggarden_calendar(page_html: str, ym=None):
     return out
 
 
+# ---------- 新潮社（BUNCH COMICS / バンチコミックス） ----------
+# シリーズ一覧 /series/bunch/ を1回取る（発売日の新しい順・50件。count=50・group=comic・sort=date_desc）。UTF-8・サーバー描画のHTML。
+# robots.txt は /search/・/detail_search/ などを禁止しているので使わない（/series/ は禁止されていない）。
+# 一覧にISBNは無いが、書籍ページのIDがISBN-13の中身そのもの（/book/773014/ → 978-4-10-773014-5）。出版社コード「10」＋ID6桁。
+# 詳細ページは取らない。表紙・価格・紹介文は読まない（一覧にあっても使わない）。
+SHINCHO_BASE = "https://www.shinchosha.co.jp"
+SHINCHO_PUB = "新潮社"
+SHINCHO_LABEL = "バンチコミックス"
+SHINCHO_LIST_URL = f"{SHINCHO_BASE}/series/bunch/index.html?query=&group=comic&sort=date_desc&count=50"
+
+
+def shincho_isbn13(book_id: str):
+    """書籍ページのID(6桁) → ISBN-13（978-4-10-ID-チェック）。6桁でなければ None。"""
+    if not re.fullmatch(r"\d{6}", book_id or ""):
+        return None
+    body = "978410" + book_id
+    return body + isbnlib.isbn13_check(body)
+
+
+def _shincho_authors(text: str):
+    """「甲／原作、乙／漫画」「甲／著」→ (名前の並び, 役割の並び)。"""
+    names, roles = [], []
+    for part in re.split(r"[、,]", html.unescape(text)):
+        bits = [x.strip() for x in re.split(r"[／/]", part)]
+        if not bits or not bits[0]:
+            continue
+        if bits[0] not in names:
+            names.append(bits[0])
+        roles.append(bits[1] if len(bits) > 1 else "")
+    return names, roles
+
+
+def shincho_is_comic(title: str, names, roles) -> bool:
+    """雑誌・記念号・アンソロジーは載せない。題名が「…号」で終わる／著者に「編集部」を含む／役割が「編」だけ、のどれかなら除く。"""
+    if re.search(r"号\s*$", title) or any("編集部" in n for n in names):
+        return False
+    return not (roles and all(r == "編" for r in roles))
+
+
+def parse_shinchosha_series(page_html: str, today=None):
+    """新潮社のシリーズ一覧 → レコード。ISBN-13は書籍ページIDから作る。
+    today を渡したら、今月初日以降の発売日の本だけ取る（過去の月は前回データが残る）。
+    一覧の最古の月は途中で切れている恐れがあるので、その月が今月以降なら（＝50件で今月の頭まで届かない）捨てる。
+    構造が違うとき（本が1冊も読めない）は ValueError。雑誌・記念号などだけで0冊になるときは空リスト。"""
+    items = re.findall(r'<div class="mod-itemA"><a href="[^"]*/book/(\d+)/?">(.*?)<!-- /\.mod-itemA -->', page_html, re.S)
+    if not items:
+        raise ValueError("書籍の一覧が見つからない")
+    rows = []
+    for bid, blk in items:
+        tm = re.search(r'<h3 class="mod-itemA__title">(.*?)</h3>', blk, re.S)
+        dm = re.search(r'<p class="mod-date">\s*(\d{4})/(\d{1,2})/(\d{1,2})\s*</p>', blk)
+        if not tm or not dm:
+            continue
+        date = f"{int(dm.group(1)):04d}-{int(dm.group(2)):02d}-{int(dm.group(3)):02d}"
+        title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", tm.group(1)))).strip()
+        am = re.search(r'<p class="mod-itemA__name">(.*?)</p>', blk, re.S)
+        names, roles = _shincho_authors(re.sub(r"<[^>]+>", "", am.group(1)) if am else "")
+        rows.append((bid, date, title, names, roles))
+    if not rows:
+        raise ValueError("書籍の発売日が読めない")
+    start = None
+    if today is not None:
+        start = f"{today.year:04d}-{today.month:02d}-01"
+        oldest = min(r[1] for r in rows)
+        if oldest >= start:   # 一覧が今月の頭まで届いていない: いちばん古い月は欠けている恐れがある
+            rows = [r for r in rows if r[1][:7] != oldest[:7]]
+    out = []
+    for bid, date, title, names, roles in rows:
+        isbn = shincho_isbn13(bid)
+        if not isbn or not title or (start and date < start) or not shincho_is_comic(title, names, roles):
+            continue
+        out.append({
+            "isbn13": isbn, "title_raw": title, "author": " / ".join(names), "publisher": SHINCHO_PUB, "label": SHINCHO_LABEL,
+            "release_date": date, "source_url": f"{SHINCHO_BASE}/book/{bid}/",
+        })
+    return out
+
+
 # ---------- 巻数表記の整形（volume_hint） ----------
 _LABEL_WORDS = r"KC|コミックス|コミック|COMICS|Comics|文庫|デラックス|リミックス|キャラクターズ|講談社|集英社"
 LABEL_RE = re.compile(r"\s*[(（]([^()（）]*(?:" + _LABEL_WORDS + r")[^()（）]*)[)）]\s*$")
@@ -744,6 +822,8 @@ def volume_hint(raw: str, publisher: str) -> str:
     if publisher == "少年画報社":
         t = re.sub(r"\s*全\s*(\d{1,4})\s*巻\s*$", r" \1巻", t)
     t = re.sub(r"\s*[(（\[](\d{1,4})[)）\]]$", r" \1", t)
+    if publisher == "新潮社":   # 「…の話　(上)」「(下)」→「… 上」（上・下は下の規則で巻数にする）
+        t = re.sub(r"\s*[(（]([上中下])[)）]$", r" \1", t)
     # 「X(5) キラキラスリーブケース付き特装版」「X(14)限定版」型: 括弧の巻数を取り、特典名は捨てて版表記だけ残す
     m = re.search(r"\s*[(（](\d{1,4})[)）]\s*([^()（）]*?(特装版|限定版|特別版|同梱版|通常版))$", t)
     if m:
