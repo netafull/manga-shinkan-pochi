@@ -378,9 +378,10 @@ class ShueishaScanTest(AmazonBase):
 
 class BudgetSplitTest(unittest.TestCase):
     def test_step_budgets_fit_daily_cap(self):
-        total = (update.SCAN_MAX_CALLS + update.SCAN_SHUEISHA_MAX_CALLS + update.ENRICH_MAX_CALLS
+        total = (update.SCAN_MAX_CALLS + update.SCAN_SHUEISHA_MAX_CALLS + update.SCAN_COAMIX_MAX_CALLS + update.ENRICH_MAX_CALLS
                  + update.REFRESH_MAX_CALLS)
         self.assertEqual(update.SCAN_SHUEISHA_MAX_CALLS, 60)
+        self.assertEqual(update.SCAN_COAMIX_MAX_CALLS, 10)
         self.assertLessEqual(total, amazon.DAILY_CAP)
 
 
@@ -406,3 +407,102 @@ class ShueishaUpdateTest(UpdateRunTest):
         kept = json.loads((self.data / "books_shueisha.json").read_text(encoding="utf-8"))
         self.assertEqual([b["isbn13"] for b in kept], ["9784088800004"])
         self.assertIn("集英社の新着が0件", out)
+
+
+class CoamixScanTest(AmazonBase):
+    def scan(self, items, max_calls=10):
+        # 1ページ目に固定の商品を返し、以後は空。呼び出しごとに本文を記録する
+        def f(url, body):
+            self.sent.append(body)
+            page = body.get("itemPage", 1)
+            return 200, {"searchResult": {"items": items if page == 1 else []}}
+        amazon._http_post = f
+        store, found = {"items": {}, "invalid": []}, {}
+        n = scan_kodansha.scan_coamix(store, TODAY, max_calls, found, log=lambda *_: None)
+        return n, store, found
+
+    def test_keywords_and_manufacturer(self):
+        # 「コアミックス」はキーワードに使わない（manufacturer が「株式会社」の中古セット品ばかりになる）
+        self.assertEqual(scan_kodansha.COAMIX_IMPRINTS, ["ゼノンコミックス"])
+        self.scan([raw_item("4800900001", "ゼノン作品 1", "コアミックス", "2026-11-25", "9784800900005")])
+        self.assertTrue(self.sent)
+        for body in self.sent:
+            self.assertEqual(body["keywords"], "ゼノンコミックス")
+            self.assertEqual(body["browseNodeId"], "466280")
+
+    def test_manufacturer_and_date_window(self):
+        items = [raw_item("4800900001", "ゼノン作品 1", "コアミックス", "2026-11-25", "9784800900005"),
+                 raw_item("4065000009", "講談作品 1", "講談社", "2026-11-25", "9784065000001"),
+                 raw_item("4800900010", "中古セット", "株式会社", "2026-11-25", "9784800900104"),
+                 raw_item("4800900002", "範囲外(未来)", "コアミックス", "2027-07-01", "9784800900029"),
+                 raw_item("4800900003", "範囲外(過去)", "コアミックス", "2026-11-01", "9784800900036"),
+                 raw_item("4800900004", "窓の端(今日-7)", "コアミックス", "2026-11-13", "9784800900043")]
+        n, store, found = self.scan(items)
+        self.assertEqual(sorted(found), ["4800900001", "4800900004"])
+        self.assertEqual(sorted(store["items"]), ["4800900001", "4800900004"])  # 他社・範囲外は保存しない
+        self.assertEqual(n, len(self.sent))
+
+    def test_pages_until_window_and_respects_budget(self):
+        old = [raw_item("4800900009", "古い", "コアミックス", "2026-10-01", "9784800900098")]
+        n, _, found = self.scan(old)
+        self.assertEqual(found, {})
+        self.assertEqual(n, 1)  # 窓より古い日付が出たのでキーワード1つ・1ページで打ち切り
+        import shutil
+        shutil.rmtree(amazon.CACHE, ignore_errors=True)  # 応答キャッシュ命中は呼び出しに数えないため消す
+        amazon.reset_run()
+        # 窓に届かない（未来の予約品だけが続く）場合は枠で止まる
+        future = [raw_item("4800900008", "予約品", "コアミックス", "2027-05-01", "9784800900081")]
+        def f(url, body):
+            self.sent.append(body)
+            return 200, {"searchResult": {"items": [dict(future[0], asin="48009%05d" % body.get("itemPage", 1))]}}
+        amazon._http_post = f
+        n2 = scan_kodansha.scan_coamix({"items": {}, "invalid": []}, TODAY, 3, {}, log=lambda *_: None)
+        self.assertEqual(n2, 3)
+
+    def test_coamix_book_record(self):
+        s = amazon.slim(raw_item("4800900001", "ゼノン作品(3) (ゼノンコミックス)", "コアミックス", "2026-11-25", "9784800900005"), "2026-11-20")
+        b = enrich.kodansha_book(s, "コアミックス")
+        self.assertEqual((b["publisher"], b["volume"]), ("コアミックス", 3))
+        self.assertEqual(b["source_note"], "Amazon の商品情報より")
+        self.assertIsNone(b["source_url"])
+        # 電子専売（ISBN/ean なし）は落ちる
+        self.assertIsNone(enrich.kodansha_book(amazon.slim(raw_item("B0XXXXXXXX", "電子のみ 1", "コアミックス", "2026-11-25")), "コアミックス"))
+
+
+class CoamixUpdateTest(UpdateRunTest):
+    def test_coamix_scan_runs_separately_and_is_logged(self):
+        self.mock_http(200, {"itemsResult": {"items": []}, "searchResult": {"items": [
+            raw_item("4800900001", "ゼノン作品 1 (ゼノンコミックス)", "コアミックス", "2026-11-25", "9784800900005")]}})
+        r, out = self.go()
+        saved = json.loads((self.data / "books_coamix.json").read_text(encoding="utf-8"))
+        self.assertEqual([b["publisher"] for b in saved], ["コアミックス"])
+        self.assertEqual(r["coamix"], 1)
+        self.assertGreater(r["calls"]["coamix"], 0)
+        self.assertLessEqual(r["calls"]["coamix"], update.SCAN_COAMIX_MAX_CALLS)
+        self.assertIn("coamix=", out)
+        # 他社の保存ファイルには混ざらない
+        shu = json.loads((self.data / "books_shueisha.json").read_text(encoding="utf-8"))
+        self.assertNotIn("9784800900005", [b["isbn13"] for b in shu])
+
+    def test_coamix_empty_keeps_previous(self):
+        prev = [{"id": "9784800900005", "isbn13": "9784800900005", "isbn10": "4800900001", "title": "ゼノン作品 1",
+                 "volume": 1, "series_key": "ゼノン作品", "series_title": "ゼノン作品", "author": "", "publisher": "コアミックス",
+                 "label": "", "release_date": "2026-11-27", "source_url": None, "editions": []}]
+        common.dump_records(self.data / "books_coamix.json", prev)
+        self.mock_http(200, {"itemsResult": {"items": []}, "searchResult": {"items": []}})
+        r, out = self.go()
+        kept = json.loads((self.data / "books_coamix.json").read_text(encoding="utf-8"))
+        self.assertEqual([b["isbn13"] for b in kept], ["9784800900005"])
+        self.assertIn("コアミックスの新着が0件", out)
+
+    def test_coamix_kept_when_amazon_stops(self):
+        prev = [{"id": "9784800900005", "isbn13": "9784800900005", "isbn10": "4800900001", "title": "ゼノン作品 1",
+                 "volume": 1, "series_key": "ゼノン作品", "series_title": "ゼノン作品", "author": "", "publisher": "コアミックス",
+                 "label": "", "release_date": "2026-11-27", "source_url": None, "editions": []}]
+        common.dump_records(self.data / "books_coamix.json", prev)
+        self.mock_http(429, {})
+        r, out = self.go()
+        self.assertEqual(r["stopped"], "HTTP 429")
+        kept = json.loads((self.data / "books_coamix.json").read_text(encoding="utf-8"))
+        self.assertEqual([b["isbn13"] for b in kept], ["9784800900005"])
+        self.assertEqual(r["coamix"], 1)
