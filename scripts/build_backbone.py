@@ -114,9 +114,38 @@ def _alt_ids(rec):
     return s
 
 
-def merge_publisher(old, new, today_iso):
-    """old/new は同一出版社の処理済みレコード。new は成功したページ由来の全件。"""
+# 出版社の月ごとの激減ガード。ページが「0件ではないが激減」を返した月は、新データで置き換えず前回を残す。
+# 比べるのは「今日以降（SQEXは明日以降）の本」だけ。過去分は常に保持され、日が進んでの自然な減少（発売日を過ぎる）は
+# 新旧とも同じ基準で数えるので影響しない。2026-11-20〜12-06 の実データ14回分の日次更新で、前回5件以上の月の最小比は 0.94。
+DROP_GUARD_MIN_PREV = 6      # 前回の今日以降の本がこの件数以上の月だけ判定する（少ない月の揺れで誤作動しない）
+DROP_GUARD_RATIO = 0.5       # 新しい件数が前回のこの割合より少なければ激減とみなす
+
+
+def dropped_months(old, new, today_iso, label="", warn=None):
+    """new に含まれる月のうち、今日以降の件数が前回から激減した月の集合を返す。warn(msg) で警告を渡す。"""
+    def count(recs):
+        c = {}
+        for b in recs:
+            if b["release_date"] >= today_iso:
+                m = b["release_date"][:7]
+                c[m] = c.get(m, 0) + 1
+        return c
+    co, cn = count(old), count(new)
+    out = set()
+    for m in sorted({b["release_date"][:7] for b in new}):
+        o, n = co.get(m, 0), cn.get(m, 0)
+        if o >= DROP_GUARD_MIN_PREV and n < o * DROP_GUARD_RATIO:
+            out.add(m)
+            if warn:
+                warn(f"{label}: {m} の今日以降の本が前回 {o} 件から {n} 件に激減しています。その月は前回のデータを保持します")
+    return out
+
+
+def merge_publisher(old, new, today_iso, label="", warn=None):
+    """old/new は同一出版社の処理済みレコード。new は成功したページ由来の全件。
+    激減した月（dropped_months）は置き換えず、前回の本を残す（新しく取れた本は追加される）。"""
     months = {b["release_date"][:7] for b in new}
+    months -= dropped_months(old, new, today_iso, label, warn)
     new_ids = {b["id"] for b in new}
     new_haku = {h for h in (_haku_id(b) for b in new) if h}
     new_alt = set().union(*(_alt_ids(b) for b in new)) if new else set()
@@ -439,7 +468,7 @@ def run(today, prev_books, net=True, use_cache=False, log=print, ichi_formats=No
         # スクウェア・エニックスのカレンダーは月単位ではなく「今日から先」を出す形なので、発売日当日に消えることがある。
         # 当日の本も前回分を残す（他社は月単位の一覧なので従来どおり）
         keep_before = today.fromordinal(today.toordinal() + 1).isoformat() if pub == SQEX_PUB else today_iso
-        merged = merge_publisher(prev, new, keep_before)
+        merged = merge_publisher(prev, new, keep_before, label=pub, warn=warnings.append)
         out += merged
         report[pub] = {"ok": True, "new": len(new), "kept": len(merged) - len(new)}
     out.sort(key=lambda x: (x["release_date"], x["publisher"], x["title"]))
