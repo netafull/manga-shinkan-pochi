@@ -21,11 +21,107 @@
   ],
   "講談社": [
    {
+    "id": "9784065464779",
+    "title": "1122 五代夫婦の場合 3巻",
+    "volume": 3,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065464773?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065466025",
+    "title": "8月31日のロングサマー 15巻",
+    "volume": 15,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065466024?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065463314",
+    "title": "POLE STAR 9巻",
+    "volume": 9,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065463319?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065464700",
+    "title": "SとX セラピスト霜鳥壱人の診察室 3巻",
+    "volume": 3,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065464706?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065464656",
+    "title": "「壇蜜」 4巻",
+    "volume": 4,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/406546465X?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/61kTsdfBwaL._SL500_.jpg"
+   },
+   {
+    "id": "9784065462515",
+    "title": "アパレルドッグ 9巻",
+    "volume": 9,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065462517?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065464120",
+    "title": "セカンドハーフガールズ 3巻",
+    "volume": 3,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065464129?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
     "id": "9784065464014",
     "title": "ドスカルト 1巻",
     "volume": 1,
     "label": "モーニング KC",
     "url": "https://www.amazon.co.jp/dp/4065464013?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065464632",
+    "title": "新刊100億冊ください 5巻",
+    "volume": 5,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065464633?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065464717",
+    "title": "望郷太郎 16巻",
+    "volume": 16,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065464714?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/61WsQabEdwL._SL500_.jpg"
+   },
+   {
+    "id": "9784065464670",
+    "title": "異世界将棋無双~将棋で戦争する世界で王子に転生した僕が弱小人類を救います 3巻",
+    "volume": 3,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065464676?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065461655",
+    "title": "異世界町工場無双 ~信頼と実績の異世界征服 10巻",
+    "volume": 10,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065461650?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/61g01PR-ngL._SL500_.jpg"
+   },
+   {
+    "id": "9784065464663",
+    "title": "花織さんは転生しても喧嘩がしたい 11巻",
+    "volume": 11,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065464668?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": null
    }
   ]
