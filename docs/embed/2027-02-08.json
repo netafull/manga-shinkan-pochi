@@ -1,0 +1,193 @@
+{
+ "date": "2027-02-08",
+ "publishers": {
+  "小学館": [
+   {
+    "id": "9784091795373",
+    "title": "ハートカクテル　ｔｗｅｌｖｅ",
+    "volume": null,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
+  "秋田書店": [
+   {
+    "id": "9784253022668",
+    "title": "「おかえり、パパ」 7巻",
+    "volume": 7,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022538",
+    "title": "うさ耳ジャックポット 5巻",
+    "volume": 5,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022521",
+    "title": "よ〜こそホラー学科へ 3巻",
+    "volume": 3,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022514",
+    "title": "カンピオーニ 6巻",
+    "volume": 6,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022484",
+    "title": "タイカの理性 10巻",
+    "volume": 10,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022415",
+    "title": "タタリガタチ-土着神迎撃学院 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022507",
+    "title": "ナインピークス NINE PEAKS 23巻",
+    "volume": 23,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022552",
+    "title": "バキのわ! 〜バキを語る女子高校生たち〜 2巻",
+    "volume": 2,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022606",
+    "title": "バキ外伝 ガイアとシコルスキー 〜ときどきノムラ 二人だけど三人暮らし〜 13巻",
+    "volume": 13,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022446",
+    "title": "バキ外伝 独歩-独り飲み喰い歩き 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022453",
+    "title": "バキ外伝 真・チハル 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022590",
+    "title": "ブラザー仁義 8巻",
+    "volume": 8,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022460",
+    "title": "刃牙らへん 8巻",
+    "volume": 8,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022613",
+    "title": "少女は異世界で『殺戮の才能』に目覚める 5巻",
+    "volume": 5,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022491",
+    "title": "弱虫ペダル 104巻",
+    "volume": 104,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022583",
+    "title": "拝田さんはヘタレ顔が見たい 2巻",
+    "volume": 2,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022620",
+    "title": "斎藤義龍に生まれ変わったので、織田信長に国譲りして長生きするのを目指します! 14巻",
+    "volume": 14,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022569",
+    "title": "片山くん、召し上がれ! 2巻",
+    "volume": 2,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022545",
+    "title": "田舎ではじめる休活スローライフ 〜ちょっと仕事辞めて実家に帰るわ〜 2巻",
+    "volume": 2,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022651",
+    "title": "追放僧侶の賢者タイム 4巻",
+    "volume": 4,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022576",
+    "title": "選手の交代をお知らせいたします 4巻",
+    "volume": 4,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022477",
+    "title": "閻魔の教室 9巻",
+    "volume": 9,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ]
+ }
+}

@@ -143,6 +143,14 @@
     "image": null
    },
    {
+    "id": "9784778033934",
+    "title": "安野モヨコ選集 ジェリービーンズ 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
     "id": "9784098638307",
     "title": "諸星大二郎短編集成 7巻",
     "volume": 7,
@@ -170,6 +178,14 @@
    }
   ],
   "講談社": [
+   {
+    "id": "9784065464625",
+    "title": "ただ静かに消え去るつもりでした 7巻",
+    "volume": 7,
+    "label": "KCx",
+    "url": "https://www.amazon.co.jp/dp/4065464625?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
    {
     "id": "9784065464076",
     "title": "傷モノの花嫁 13巻",

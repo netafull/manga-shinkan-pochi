@@ -72,7 +72,7 @@
     "volume": 3,
     "label": "電撃コミックスNEXT",
     "url": "https://www.amazon.co.jp/dp/4049525852?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51cBcJ95uzL._SL500_.jpg"
    },
    {
     "id": "9784041180464",
@@ -176,7 +176,7 @@
     "volume": 1,
     "label": "電撃コミックスNEXT",
     "url": "https://www.amazon.co.jp/dp/4049525933?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/31aQndD0wpL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51aAqYKif3L._SL500_.jpg"
    },
    {
     "id": "9784041180594",
@@ -360,7 +360,7 @@
     "volume": 1,
     "label": "電撃コミックスNEXT",
     "url": "https://www.amazon.co.jp/dp/4049525763?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51Hnvu2Q2XL._SL500_.jpg"
    },
    {
     "id": "9784049525779",
@@ -368,7 +368,7 @@
     "volume": 2,
     "label": "電撃コミックスNEXT",
     "url": "https://www.amazon.co.jp/dp/4049525771?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51YfRIRPn6L._SL500_.jpg"
    },
    {
     "id": "9784049526073",
@@ -444,7 +444,7 @@
     "volume": 7,
     "label": "webアクションコミックス",
     "url": "https://www.amazon.co.jp/dp/4575441368?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/41LGoOsfQBL._SL500_.jpg"
    },
    {
     "id": "9784575425772",
