@@ -45,6 +45,14 @@
     "image": null
    },
    {
+    "id": "9784098550623",
+    "title": "一勝千金 8巻",
+    "volume": 8,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
     "id": "9784098550760",
     "title": "異世界執事のおもてなし~異種族たちとカフェ開業します 1巻",
     "volume": 1,
@@ -148,7 +156,7 @@
     "volume": 23,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088944720?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/416++8RFhuL._SL500_.jpg"
    },
    {
     "id": "9784088944784",

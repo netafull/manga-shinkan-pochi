@@ -37,6 +37,14 @@
     "image": null
    },
    {
+    "id": "9784065459416",
+    "title": "K2 54巻",
+    "volume": 54,
+    "label": "イブニングKC",
+    "url": "https://www.amazon.co.jp/dp/4065459419?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
     "id": "9784065463314",
     "title": "POLE STAR 9巻",
     "volume": 9,
@@ -61,11 +69,27 @@
     "image": "https://m.media-amazon.com/images/I/61kTsdfBwaL._SL500_.jpg"
    },
    {
+    "id": "9784065464946",
+    "title": "きのう何食べた? 26巻",
+    "volume": 26,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065464943?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
     "id": "9784065462515",
     "title": "アパレルドッグ 9巻",
     "volume": 9,
     "label": "モーニング KC",
     "url": "https://www.amazon.co.jp/dp/4065462517?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065464618",
+    "title": "クッキングパパ 180巻",
+    "volume": 180,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065464617?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": null
    },
    {
@@ -82,6 +106,22 @@
     "volume": 1,
     "label": "モーニング KC",
     "url": "https://www.amazon.co.jp/dp/4065464013?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065464366",
+    "title": "ビション絵日記 3巻",
+    "volume": 3,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065464366?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065462454",
+    "title": "二階堂地獄ゴルフ 16巻",
+    "volume": 16,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065462452?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": null
    },
    {

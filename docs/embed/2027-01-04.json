@@ -8,7 +8,7 @@
     "volume": 13,
     "label": "ヒューコミックス",
     "url": "https://www.amazon.co.jp/dp/4046608897?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51MiI7wII3L._SL500_.jpg"
    },
    {
     "id": "9784046608499",
@@ -16,7 +16,7 @@
     "volume": 1,
     "label": "FLOS COMIC",
     "url": "https://www.amazon.co.jp/dp/4046608498?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51XKgK61DML._SL500_.jpg"
    },
    {
     "id": "9784046607317",
@@ -24,7 +24,7 @@
     "volume": 2,
     "label": "FLOS COMIC",
     "url": "https://www.amazon.co.jp/dp/4046607319?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51M3DTX7IuL._SL500_.jpg"
    },
    {
     "id": "9784046608772",
@@ -32,7 +32,7 @@
     "volume": 7,
     "label": "FLOS COMIC",
     "url": "https://www.amazon.co.jp/dp/4046608773?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/31Vc7RpepLL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51O6NT4ohxL._SL500_.jpg"
    },
    {
     "id": "9784041177662",
@@ -48,7 +48,7 @@
     "volume": 4,
     "label": "FLOS COMIC",
     "url": "https://www.amazon.co.jp/dp/404660851X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51A-S0jwCzL._SL500_.jpg"
    },
    {
     "id": "9784041180488",
@@ -120,7 +120,7 @@
     "volume": 1,
     "label": "",
     "url": "https://www.amazon.co.jp/dp/4046607971?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51PsAdRaxbL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/515Id3QgjsL._SL500_.jpg"
    },
    {
     "id": "9784041180563",
@@ -136,7 +136,7 @@
     "volume": 2,
     "label": "FLOS COMIC",
     "url": "https://www.amazon.co.jp/dp/404660848X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51TNMllhRuL._SL500_.jpg"
    }
   ],
   "少年画報社": [
@@ -238,7 +238,7 @@
     "volume": 4,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088853245?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/41DgHtqiZEL._SL500_.jpg"
    },
    {
     "id": "9784088853291",
@@ -278,7 +278,7 @@
     "volume": 1,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/408885330X?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51Hh1OBQ+BL._SL500_.jpg"
    },
    {
     "id": "9784088854151",
@@ -382,7 +382,7 @@
     "volume": 2,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088853261?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/510FgNhL1jL._SL500_.jpg"
    },
    {
     "id": "9784088853062",
@@ -430,7 +430,7 @@
     "volume": 1,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/408885375X?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51nMW64o9KL._SL500_.jpg"
    },
    {
     "id": "9784088853277",
@@ -438,7 +438,7 @@
     "volume": 3,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/408885327X?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/413LNxU1dWL._SL500_.jpg"
    },
    {
     "id": "9784088853222",

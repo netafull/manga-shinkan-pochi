@@ -1,0 +1,81 @@
+{
+ "date": "2027-02-09",
+ "publishers": {
+  "新潮社": [
+   {
+    "id": "9784107730237",
+    "title": "コンビニ兄弟 テンダネス門司港こがね村店 3巻",
+    "volume": 3,
+    "label": "バンチコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784107730213",
+    "title": "ファーストペンギン・レクイエム 1巻",
+    "volume": 1,
+    "label": "バンチコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784107730268",
+    "title": "応天の門 22巻",
+    "volume": 22,
+    "label": "バンチコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784107730244",
+    "title": "景虎君はもどれない 3巻",
+    "volume": 3,
+    "label": "バンチコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784107730251",
+    "title": "最後のレストラン Dante 6巻",
+    "volume": 6,
+    "label": "バンチコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784107730220",
+    "title": "裏道不動産 2巻",
+    "volume": 2,
+    "label": "バンチコミックス",
+    "url": null,
+    "image": null
+   }
+  ],
+  "講談社": [
+   {
+    "id": "9784065467497",
+    "title": "ギークラウン 1巻",
+    "volume": 1,
+    "label": "講談社コミックス",
+    "url": "https://www.amazon.co.jp/dp/4065467497?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/61SblMVIKEL._SL500_.jpg"
+   },
+   {
+    "id": "9784065454107",
+    "title": "元カノカフェ 1巻",
+    "volume": 1,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065454107?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51MXj9k-X1L._SL500_.jpg"
+   },
+   {
+    "id": "9784065463727",
+    "title": "魔法少女リリカルなのはEXCEEDS 4巻",
+    "volume": 4,
+    "label": "シリウスKC",
+    "url": "https://www.amazon.co.jp/dp/4065463726?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   }
+  ]
+ }
+}
