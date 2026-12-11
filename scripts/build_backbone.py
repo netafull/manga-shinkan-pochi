@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""出版社13社(小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・マッグガーデン・新潮社・アース・スター エンターテイメント)の発売予定から data/books.json を更新する。
+"""出版社14社(小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・マッグガーデン・新潮社・アース・スター エンターテイメント・幻冬舎コミックス)の発売予定から data/books.json を更新する。
 
   python3 scripts/build_backbone.py            # キャッシュのみ使う（ネットワークなし）
   python3 scripts/build_backbone.py --fetch    # 一覧ページを各1回取得して更新
@@ -27,6 +27,9 @@
   今月初日以降の本だけ載せる(過去月は前回データが残る)。雑誌・記念号・編集部の「編」は除く。/search/ 系は robots 禁止なので使わない。
 / アース・スター エンターテイメント https://comic-earthstar.com/comics を1回だけ(今月・先月の約20点。Next.js の __NEXT_DATA__ の Paperback)。
   ISBN-13は purchaseUrl(amazon.co.jp/dp/ISBN-10)から検証して作る。B0…などISBNでないものはスキップ(件数をログに出す)。label なし。詳細ページは取らない。
+/ 幻冬舎コミックス コミックスの書籍検索 /search/?order=book_date_desc&search_genre=16321&amount=60 を1回だけ(新しい順・60件。札が「コミックス」の紙の本だけ。電子書籍のみは除く)。
+  一覧にISBN・発売日は無いので、前回までに載せていない本だけ商品ページ /book/bNNNNNN.html を1回あたり最大10件取り、ISBN・発売日・著者・レーベルを読む(一覧の順)。
+  載せた本は前回の記録をそのまま引き継ぐ(追加だけで、一覧から消えても消さない)。ISBNが読めない本は載せず次回また試す。小説のレーベル(文庫・ロマンス・ノベルス)は載せない。
 
 失敗に強くする:
 - ページ単位（出版社×ページ）で成功・失敗を判定する。取得失敗・パース例外・0件は「失敗」。
@@ -50,6 +53,7 @@ MAX_TAKE_DETAILS = 30
 MAX_SGH_DETAILS = 20
 MAX_HOUBUN_DETAILS = 10
 MAX_ICHI_DETAILS = 30
+MAX_GEN_DETAILS = 10
 SQEX_PUB = "スクウェア・エニックス"
 SQEX_DETAIL = "https://magazine.jp.square-enix.com/top/comics/detail/{}/"   # 新刊一覧の詳細URL(末尾がISBN-13)
 MAX_TAKE_PAGES = 3
@@ -58,6 +62,7 @@ ICHI_PUB = pp.ICHI_PUB
 MAG_PUB = pp.MAG_PUB
 SHINCHO_PUB = pp.SHINCHO_PUB
 ES_PUB = pp.ES_PUB
+GEN_PUB = pp.GEN_PUB
 BOOKS = ROOT / "data" / "books.json"
 ICHI_FORMATS = ROOT / "data" / "ichijinsha_formats.json"   # 更新スクリプトが書く状態。手で編集しない
 
@@ -176,7 +181,7 @@ def run(today, prev_books, net=True, use_cache=False, log=print, ichi_formats=No
     戻り値: (books, report)。report は {出版社: {"ok":bool,"new":n,"kept":n}} と warnings のリスト。"""
     today_iso = today.isoformat()
     warnings = []
-    units = {"小学館": [], "秋田書店": [], "白泉社": [], "KADOKAWA": [], "双葉社": [], "竹書房": [], "少年画報社": [], SQEX_PUB: [], HOUBUN_PUB: [], ICHI_PUB: [], MAG_PUB: [], SHINCHO_PUB: [], ES_PUB: []}  # 出版社 -> ページ結果のリスト(None=失敗)
+    units = {"小学館": [], "秋田書店": [], "白泉社": [], "KADOKAWA": [], "双葉社": [], "竹書房": [], "少年画報社": [], SQEX_PUB: [], HOUBUN_PUB: [], ICHI_PUB: [], MAG_PUB: [], SHINCHO_PUB: [], ES_PUB: [], GEN_PUB: []}  # 出版社 -> ページ結果のリスト(None=失敗)
 
     def page(pub, url, parser, **kw):
         try:
@@ -258,6 +263,36 @@ def run(today, prev_books, net=True, use_cache=False, log=print, ichi_formats=No
     units[ES_PUB].append(page(ES_PUB, pp.ES_URL, pp.parse_earthstar_comics, stats=es_stats))   # 今月・先月の2か月分が載る1ページだけ
     if es_stats.get("skipped"):
         log(f"{ES_PUB}: ISBN-10が無い（B0…）か検証に失敗した本 {es_stats['skipped']} 件（全 {es_stats['total']} 点中）をスキップ")
+    # 幻冬舎コミックス: 一覧(1回)で紙のコミックスを見つけ、前回までに載せていない本だけ商品ページを取る(最大 MAX_GEN_DETAILS 件・一覧の順)。
+    # 載せた本は前回の記録を引き継ぐだけで、一覧から消えても消さない(一覧は60件で月の途中で切れ、そこから先の月が欠けて見えるため)。
+    n_gen = 0
+    gen_items = page(GEN_PUB, pp.GEN_LIST_URL, pp.parse_gentosha_list)
+    if gen_items:
+        gen_prev = [o for o in prev_books if o["publisher"] == GEN_PUB]
+        gen_known = {pp.gen_book_id(o.get("source_url")) for o in gen_prev} - {None}
+        gen_recs = [{"isbn13": o["isbn13"], "title_raw": o["title"], "author": o["author"], "publisher": GEN_PUB, "label": o["label"],
+                     "release_date": o["release_date"], "source_url": o["source_url"]} for o in gen_prev if o.get("isbn13")]
+        for it in [x for x in gen_items if x["gen_id"] not in gen_known][:MAX_GEN_DETAILS]:
+            url = pp.gen_book_url(it["gen_id"])
+            try:
+                h = pubfetch.fetch(url, net, use_cache=use_cache)
+            except Exception:
+                h = None
+            if not h:
+                continue
+            n_gen += 1
+            try:
+                d = pp.parse_gentosha_detail(h)
+            except Exception as e:   # レイアウト変更。その本は載せず次回また試す
+                warnings.append(f"{GEN_PUB}: {url} の解析に失敗 ({type(e).__name__})")
+                continue
+            if pp.gen_is_comic(d):
+                gen_recs.append(pp.gen_record(it["gen_id"], d))
+            else:
+                warnings.append(f"{GEN_PUB}: {url} はISBN・発売日が読めないか小説のため載せません（{d['title']}）")
+        units[GEN_PUB].append(gen_recs or None)
+    else:
+        units[GEN_PUB].append(None)
     for code in sorted({b["label_code"] for b in houbun if b["label"] is None}):
         n = sum(1 for b in houbun if b["label_code"] == code and b["label"] is None)
         warnings.append(f"{HOUBUN_PUB}: 未知のレーベルコード「{code}」({n}件)。レーベルなしで載せます")
@@ -490,7 +525,7 @@ def run(today, prev_books, net=True, use_cache=False, log=print, ichi_formats=No
     out.sort(key=lambda x: (x["release_date"], x["publisher"], x["title"]))
     for w in warnings:
         log("WARNING: " + w)
-    return out, {"publishers": report, "warnings": warnings, "haku_details": n_detail, "take_details": n_take, "sgh_details": n_sgh, "sqex_isbns": n_sqex, "houbun_details": n_houbun, "ichi_details": n_ichi}
+    return out, {"publishers": report, "warnings": warnings, "haku_details": n_detail, "take_details": n_take, "sgh_details": n_sgh, "sqex_isbns": n_sqex, "houbun_details": n_houbun, "ichi_details": n_ichi, "gen_details": n_gen}
 
 
 def main():
@@ -503,7 +538,7 @@ def main():
     books, rep = run(common.today(), prev, net=args.fetch, use_cache=not args.fetch, ichi_formats=fmts)
     common.dump_records(BOOKS, books)
     dump_ichi_formats(ICHI_FORMATS, fmts)
-    print(f"books={len(books)}", rep["publishers"], f"haku_details={rep['haku_details']} take_details={rep['take_details']} sgh_details={rep['sgh_details']} sqex_isbns={rep['sqex_isbns']} houbun_details={rep['houbun_details']} ichi_details={rep['ichi_details']}")
+    print(f"books={len(books)}", rep["publishers"], f"haku_details={rep['haku_details']} take_details={rep['take_details']} sgh_details={rep['sgh_details']} sqex_isbns={rep['sqex_isbns']} houbun_details={rep['houbun_details']} ichi_details={rep['ichi_details']} gen_details={rep['gen_details']}")
 
 
 if __name__ == "__main__":

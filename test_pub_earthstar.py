@@ -253,7 +253,7 @@ class EarthStarBuildSiteTest(unittest.TestCase):
         self.assertEqual(build.PUBLISHERS["earthstar"][1], "https://comic-earthstar.com/comics")
         self.assertEqual(build.PUB_SLUG[PUB], "earthstar")
         self.assertIn(PUB, build.DESCRIPTION)
-        self.assertIn("16社", build.SOURCE_NOTE)
+        self.assertIn("17社", build.SOURCE_NOTE)
 
     def test_book_appears_in_build(self):
         r = pp.parse_earthstar_comics(page(paper("ヤマノススメ㉘", "4803024413"), paper("戦国小町苦労譚㉑　北近江の愁嘆", "4803024405")))
@@ -273,7 +273,7 @@ class EarthStarBuildSiteTest(unittest.TestCase):
             self.assertIn("戦国小町苦労譚", h)
             self.assertIn("アース・スター エンターテイメント", (docs / "index.html").read_text(encoding="utf-8"))
             self.assertIn("ヤマノススメ", (docs / "date/2026-12-11/index.html").read_text(encoding="utf-8"))
-            self.assertIn("16社", (docs / "month/2026-12/index.html").read_text(encoding="utf-8"))
+            self.assertIn("17社", (docs / "month/2026-12/index.html").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

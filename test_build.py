@@ -149,7 +149,7 @@ class BuildSmokeTest(unittest.TestCase):
         self.assertNotIn("coamix.co.jp", h)
         self.assertIn("ゼノン試験作品", (docs / "date/2026-11-27/index.html").read_text(encoding="utf-8"))
         self.assertIn("コアミックス", (docs / "index.html").read_text(encoding="utf-8"))
-        self.assertIn("16社", (docs / "month/2026-11/index.html").read_text(encoding="utf-8"))
+        self.assertIn("17社", (docs / "month/2026-11/index.html").read_text(encoding="utf-8"))
 
     def test_kodansha_source_wording(self):
         h = (self.docs / "publisher/kodansha/index.html").read_text(encoding="utf-8")

@@ -29,10 +29,10 @@ CNAME = "shinkan.netaful.jp"
 NAME = "マンガ新刊ポチ"
 TAGLINE = "コミック新刊の発売日を、まとめてチェック"
 DESCRIPTION = ("コミック新刊の発売日を発売日順にまとめたサイトです。"
-               "小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・マッグガーデン・新潮社・アース・スター エンターテイメント・講談社・集英社・コアミックスの紙のコミックスについて、今日・今週・来週の発売をひと目で確認できます。")
+               "小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・マッグガーデン・新潮社・アース・スター エンターテイメント・幻冬舎コミックス・講談社・集英社・コアミックスの紙のコミックスについて、今日・今週・来週の発売をひと目で確認できます。")
 MANGA_POCHI = "https://manga.netaful.jp/"
 # 日付・月別ページの説明文の後半（出典の説明）。出版社を増やしたら社数も直す
-SOURCE_NOTE = "小学館・集英社・講談社・KADOKAWAなど16社の紙のコミックスを、出版社の発売予定とAmazonの商品情報からまとめています。"
+SOURCE_NOTE = "小学館・集英社・講談社・KADOKAWAなど17社の紙のコミックスを、出版社の発売予定とAmazonの商品情報からまとめています。"
 # AdSense（手動の広告ユニットだけ。Auto adsは使わない）。ポチシリーズ共通の値。
 # どちらかが空なら、広告タグ・広告枠・広告の開示文を一切出さない。埋め込み（docs/embed/）には使わない
 ADSENSE_CLIENT = "ca-pub-2195959398357532"
@@ -52,6 +52,7 @@ PUBLISHERS = {  # slug -> (表示名, 公式ページ)
     "maggarden": ("マッグガーデン", "https://www.mag-garden.co.jp/calendar/"),
     "shinchosha": ("新潮社", "https://www.shinchosha.co.jp/series/bunch/"),
     "earthstar": ("アース・スター エンターテイメント", "https://comic-earthstar.com/comics"),
+    "gentosha": ("幻冬舎コミックス", "https://www.gentosha-comics.net/search/g16321.html"),
     "kodansha": ("講談社", None),
     "shueisha": ("集英社", None),
     "coamix": ("コアミックス", None),   # 講談社・集英社と同じくAmazonの商品情報だけ。公式サイトには触れないので公式ページのリンクは置かない
@@ -679,7 +680,7 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
     next_week = span(week_end + datetime.timedelta(days=1), next_end)
 
     body = (f'<div class="hero"><h2>マンガ・コミック新刊の発売日一覧</h2><p class="intro">{fmt_date(iso)} 時点。'
-            '小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・マッグガーデン・新潮社・アース・スター エンターテイメント・講談社・集英社・コアミックスの紙のコミックスを掲載しています。</p></div>')
+            '小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・マッグガーデン・新潮社・アース・スター エンターテイメント・幻冬舎コミックス・講談社・集英社・コアミックスの紙のコミックスを掲載しています。</p></div>')
     # リスト内広告: ページ全体（今日・今週・来週の各日のリスト）で最大 AD_MAX 枠
     lists = ([(iso, today_books)] if today_books else []) + this_week + next_week
     plan = dict(zip([d for d, _ in lists], compute_ad_plan([len(bs) for _, bs in lists])))

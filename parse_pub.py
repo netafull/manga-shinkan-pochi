@@ -868,6 +868,96 @@ def parse_earthstar_comics(page_html: str, stats=None):
     return out
 
 
+# ---------- 幻冬舎コミックス ----------
+# コミックスの書籍検索 /search/g16321.html（ジャンル「コミックス」・出版年月日の新しい順）を1日1回、この1ページだけ取る。
+# 取得は「?order=book_date_desc&search_genre=16321&amount=60」（並び順と表示件数を明示。robots.txt が許す /search/ の下。page=2 以降は読まない）。
+# 一覧にISBN・発売日は無い。商品ページ /book/bNNNNNN.html（robots.txt が許す /book/）にだけ、著者・レーベル・サイズ・ISBN・発売日・定価がある。
+# 一覧で札が「コミックス」（紙の本）のものだけ対象にし、「電子書籍のみ」（札・題名横の「（電子書籍）」）は商品ページも取らない。
+# 商品ページは、前回までに載せた本（出典URLの bNNNNNN）に無い本だけ、1回の実行で最大 MAX_GEN_DETAILS 件取る。
+# 保存するのは書名・巻数・著者・レーベル・ISBN・発売日・出典URLだけ。表紙・内容紹介・定価は読まない・保存しない。
+GEN_BASE = "https://www.gentosha-comics.net"
+GEN_PUB = "幻冬舎コミックス"
+GEN_LIST_URL = f"{GEN_BASE}/search/?order=book_date_desc&search_genre=16321&amount=60"
+_GEN_NOT_COMIC_LABEL = re.compile(r"ロマンス|ノベルス|ノベル")   # 小説のレーベル（リンクスロマンス・バーズノベルス等）。コミックス欄には来ないはずだが念のため
+
+
+def gen_book_id(url):
+    """出典URL（https://www.gentosha-comics.net/book/b681070.html）→ 'b681070'。違えば None。"""
+    m = re.search(r"/book/(b\d+)\.html", url or "")
+    return m.group(1) if m else None
+
+
+def gen_book_url(book_id):
+    return f"{GEN_BASE}/book/{book_id}.html"
+
+
+def parse_gentosha_list(page_html: str):
+    """幻冬舎コミックスの書籍検索（コミックス）→ [{"gen_id": "b681070", "title": 一覧の題名}]。札が「コミックス」の紙の本だけ（一覧の順）。
+    「電子書籍のみ」の札や題名横の「（電子書籍）」の本は除く。構造が違うとき（本の一覧が無い）は ValueError。紙の本が1冊も無ければ空リスト。"""
+    if 'class="bookWrap"' not in (page_html or ""):
+        raise ValueError("本の一覧が見つからない")
+    out, seen = [], set()
+    for blk in re.findall(r'<li>\s*(<div class="tag">.*?)</li>', page_html, re.S):
+        tag = re.search(r'<div class="tag">(.*?)</div>', blk, re.S)
+        am = re.search(r'<div class="ttl">\s*<a href="[^"]*?/book/(b\d+)\.html">(.*?)</a>(.*?)</div>', blk, re.S)
+        if not tag or not am:
+            continue
+        if re.sub(r"<[^>]+>", "", tag.group(1)).strip() != "コミックス" or "電子書籍" in am.group(3):
+            continue
+        title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", am.group(2)))).strip()
+        if title and am.group(1) not in seen:
+            seen.add(am.group(1))
+            out.append({"gen_id": am.group(1), "title": title})
+    return out
+
+
+def parse_gentosha_detail(page_html: str):
+    """幻冬舎コミックスの商品ページ → {"title","author","label","size","isbn13","release_date"}。ISBN・発売日が読めない項目は None。
+    表の行（著者・レーベル・サイズ・ISBN・発売日）と題名 <h1> だけを読む（内容紹介・定価・表紙は読まない）。題名が読めない（構造が違う）ときは ValueError。"""
+    hm = re.search(r'<h1 class="titleType1">(.*?)</h1>', page_html or "", re.S)
+    if not hm:
+        raise ValueError("題名が見つからない")
+    title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", hm.group(1)))).strip()
+    rows = {}
+    for th, td in re.findall(r"<tr[^>]*>\s*<th>(.*?)</th>\s*<td>(.*?)</td>\s*</tr>", page_html[hm.end():], re.S):
+        key = re.sub(r"<[^>]+>", "", th).strip()
+        if key in ("著者", "レーベル", "サイズ", "ISBN", "発売日") and key not in rows:
+            rows[key] = td
+    names = []
+    for a in re.split(r"<br\s*/?>", rows.get("著者", "")):
+        n = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", a))).strip()
+        if n and n not in names:
+            names.append(n)
+
+    def flat(k):
+        return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", rows.get(k, "")))).strip()
+
+    isbn = flat("ISBN").replace("-", "").replace(" ", "")
+    dm = re.search(r"(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日", unicodedata.normalize("NFKC", flat("発売日")))
+    return {
+        "title": title, "author": " / ".join(names), "label": flat("レーベル") or None, "size": flat("サイズ") or None,
+        "isbn13": isbn if isbnlib.valid_isbn13(isbn) else None,
+        "release_date": f"{int(dm.group(1)):04d}-{int(dm.group(2)):02d}-{int(dm.group(3)):02d}" if dm else None,
+    }
+
+
+def gen_is_comic(d):
+    """商品ページの内容が紙のコミックスとして載せられるか。ISBN-13と発売日があり、題名があり、小説のレーベル（文庫・ロマンス・ノベルス）でないこと。
+    サイズ（B6など）では絞らない（コミックスのジャンルに来た本はサイズが違っても漫画文庫などコミックスなので）。"""
+    label = d.get("label") or ""
+    return bool(d.get("isbn13") and d.get("release_date") and d.get("title")
+                and not is_novel_label(label, d["title"]) and not _GEN_NOT_COMIC_LABEL.search(label))
+
+
+def gen_record(book_id, d):
+    """商品ページの解析結果 → build_backbone の処理前レコード。"""
+    return {
+        "isbn13": d["isbn13"], "title_raw": d["title"], "author": d["author"], "publisher": GEN_PUB,
+        "label": re.sub(r"\s+", " ", unicodedata.normalize("NFKC", d["label"])).strip() if d.get("label") else None,
+        "release_date": d["release_date"], "source_url": gen_book_url(book_id),
+    }
+
+
 # ---------- 巻数表記の整形（volume_hint） ----------
 _LABEL_WORDS = r"KC|コミックス|コミック|COMICS|Comics|文庫|デラックス|リミックス|キャラクターズ|講談社|集英社"
 LABEL_RE = re.compile(r"\s*[(（]([^()（）]*(?:" + _LABEL_WORDS + r")[^()（）]*)[)）]\s*$")
@@ -919,7 +1009,7 @@ def volume_hint(raw: str, publisher: str) -> str:
     if publisher == "少年画報社":
         t = re.sub(r"\s*全\s*(\d{1,4})\s*巻\s*$", r" \1巻", t)
     t = re.sub(r"\s*[(（\[](\d{1,4})[)）\]]$", r" \1", t)
-    if publisher == "新潮社":   # 「…の話　(上)」「(下)」→「… 上」（上・下は下の規則で巻数にする）
+    if publisher in ("新潮社", GEN_PUB):   # 「…の話　(上)」「(下)」→「… 上」（上・下は下の規則で巻数にする）
         t = re.sub(r"\s*[(（]([上中下])[)）]$", r" \1", t)
     # 「X(5) キラキラスリーブケース付き特装版」「X(14)限定版」型: 括弧の巻数を取り、特典名は捨てて版表記だけ残す
     m = re.search(r"\s*[(（](\d{1,4})[)）]\s*([^()（）]*?(特装版|限定版|特別版|同梱版|通常版))$", t)
