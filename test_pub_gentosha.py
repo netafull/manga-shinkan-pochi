@@ -288,7 +288,7 @@ class GentoshaBuildSiteTest(unittest.TestCase):
         self.assertEqual(build.PUBLISHERS["gentosha"][1], "https://www.gentosha-comics.net/search/g16321.html")
         self.assertEqual(build.PUB_SLUG[PUB], "gentosha")
         self.assertIn(PUB, build.DESCRIPTION)
-        self.assertIn("17社", build.SOURCE_NOTE)
+        self.assertIn("18社", build.SOURCE_NOTE)
 
     def test_book_appears_in_build(self):
         rec = build_backbone._process(pp.gen_record("b681070", pp.parse_gentosha_detail(fx("detail_b681070.html"))))
@@ -308,7 +308,7 @@ class GentoshaBuildSiteTest(unittest.TestCase):
             self.assertIn("https://www.gentosha-comics.net/search/g16321.html", h)
             self.assertIn("幻冬舎コミックス", (docs / "index.html").read_text(encoding="utf-8"))
             self.assertIn("グラスハート", (docs / "date/2026-11-24/index.html").read_text(encoding="utf-8"))
-            self.assertIn("17社", (docs / "month/2026-11/index.html").read_text(encoding="utf-8"))
+            self.assertIn("18社", (docs / "month/2026-11/index.html").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

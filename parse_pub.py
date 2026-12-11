@@ -958,6 +958,112 @@ def gen_record(book_id, d):
     }
 
 
+# ---------- オーバーラップ ----------
+# コミックの商品一覧 /Form/Product/ProductList.aspx?cat=COM（発売日の新しい順。ガルド・クリエ・LiQulle・ラブパルフェなどコミックスだけ。小説は別カテゴリ）を
+# 「dpcnt=60」（60件表示）で1日1回この1ページだけ取る。発売前の本（書影が NowPrinting のもの）も並ぶ。page=2 以降は読まない。
+# robots.txt は無い（エラーページへ転送されるので制限なしとみなす）。利用規約のページは開けない。オーナー判断（2026-12-11）で書誌事実＋出典リンクだけを保存する。
+# 一覧にISBNは商品URL（/題名/product/0/<ISBN-13>/）にあるが、発売日・レーベル・著者は無い。商品ページ（ProductDetail.aspx?shop=0&pid=<ISBN-13>）の
+# 商品概要（判型・レーベル・ISBN・発売日・価格）と題名・著者から読む。商品ページは前回までに載せていないISBNだけ、1回あたり最大 MAX_OVL_DETAILS 件取る。
+# 保存するのは書名・巻数・著者・レーベル・ISBN・発売日・出典URLだけ。表紙・あらすじ・価格は読まない・保存しない。
+OVL_BASE = "https://over-lap.co.jp"
+OVL_PUB = "オーバーラップ"
+OVL_LIST_URL = f"{OVL_BASE}/Form/Product/ProductList.aspx?cat=COM&dpcnt=60"
+OVL_CATS = {"cgb": "CGB", "cqb": "CQB", "liq": "LIQ", "lpb": "LPB"}   # 一覧のバッジ(cgb__badge など)→商品ページのカテゴリ。これを付けると転送されずに開ける
+
+
+def ovl_book_url(isbn13):
+    """出典URL。サイトが正しいカテゴリへ転送してくれる。"""
+    return f"{OVL_BASE}/Form/Product/ProductDetail.aspx?shop=0&pid={isbn13}"
+
+
+def ovl_fetch_url(isbn13, cat=None):
+    return f"{OVL_BASE}/Form/Product/ProductDetail.aspx?shop=0&pid={isbn13}&vid=&cat={cat or 'COM'}&swrd="
+
+
+def ovl_isbn_of(url):
+    m = re.search(r"pid=(\d{13})(?:&|$)", url or "")
+    return m.group(1) if m else None
+
+
+def parse_overlap_list(page_html: str):
+    """オーバーラップのコミック一覧 → [{"isbn13", "title", "cat"}]（一覧の順）。ISBNは商品URLの /product/0/<13桁>/ から読み、検証に通らないものは除く。
+    構造が違うとき（商品カードが無い）は ValueError。カードはあるがISBNが取れる本が0なら空リスト。"""
+    cards = re.findall(r'<li class="product-card">\s*<a href="([^"]+)">(.*?)</li>', page_html or "", re.S)
+    if not cards:
+        raise ValueError("商品カードが見つからない")
+    out, seen = [], set()
+    for href, blk in cards:
+        im = re.search(r"/product/0/(\d{13})/", href)
+        tm = re.search(r'<p class="product-card__title">(.*?)</p>', blk, re.S)
+        if not im or not tm or not isbnlib.valid_isbn13(im.group(1)) or im.group(1) in seen:
+            continue
+        title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", tm.group(1)))).strip()
+        bm = re.search(r'class="goods-card__category (\w+?)__badge"', blk)
+        if title:
+            seen.add(im.group(1))
+            out.append({"isbn13": im.group(1), "title": title, "cat": OVL_CATS.get(bm.group(1)) if bm else None})
+    return out
+
+
+_OVL_ROLE = re.compile(r"(?:原作|原案|漫画|作画|イラスト|デザイン|構成|脚本|シナリオ|監修|協力|[著作画])$")
+
+
+def _ovl_authors(text: str):
+    """「青色まろ　原作／赤池 宗　原作イラスト／転」「赤井七味　原作／七原みさ」「むしろ」→ 名前の並び（役割は外す）。"""
+    names = []
+    for seg in re.split(r"[／/]", text):
+        parts = [x for x in re.split(r"[\s　 ]+", html.unescape(seg).strip()) if x]
+        if len(parts) >= 2 and _OVL_ROLE.search(parts[-1]):
+            parts = parts[:-1]
+        n = " ".join(parts).strip()
+        if n and n not in names:
+            names.append(n)
+    return names
+
+
+def parse_overlap_detail(page_html: str):
+    """オーバーラップの商品ページ → {"title","author","label","format","isbn13","release_date"}（読めない項目は None）。
+    商品概要の行（判型・レーベル・ISBN・発売日。表型と dl 型の2つの作りがある）と、その直前の題名 <h2>・著者 <h4> だけを読む（価格・あらすじ・書影は読まない）。
+    商品概要が無い（構造が違う）ときは ValueError。"""
+    page_html = re.sub(r"<!--.*?-->", "", page_html or "", flags=re.S)
+    m = re.search(r"<td>判型</td>|<dt>判型</dt>", page_html)
+    if not m:
+        raise ValueError("商品概要が見つからない")
+    pre, post = page_html[:m.start()], page_html[m.start():m.start() + 3000]
+
+    def row(key):
+        rm = re.search(r"(?:<td>|<dt>)\s*" + key + r"\s*(?:</td>|</dt>)\s*(?:<td>|<dd>)(.*?)(?:</td>|</dd>)", post, re.S)
+        return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", rm.group(1)))).strip() if rm else ""
+
+    def last_plain(tag):
+        found = [x.group(1) for x in re.finditer(rf"<{tag}[^>]*>(.*?)</{tag}>", pre, re.S) if not re.search(r"<(?:a|img)\b", x.group(1))]
+        found = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<br\s*/?>", "　", x))).strip() for x in found]
+        found = [x for x in found if x]
+        return found[-1] if found else ""
+
+    isbn = row("ISBN").replace("-", "").replace(" ", "")
+    dm = re.search(r"(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日", unicodedata.normalize("NFKC", row("発売日")))
+    return {
+        "title": last_plain("h2"), "author": " / ".join(_ovl_authors(last_plain("h4"))), "label": row("レーベル") or None,
+        "format": row("判型") or None, "isbn13": isbn if isbnlib.valid_isbn13(isbn) else None,
+        "release_date": f"{int(dm.group(1)):04d}-{int(dm.group(2)):02d}-{int(dm.group(3)):02d}" if dm else None,
+    }
+
+
+def ovl_is_comic(d, list_isbn=None):
+    """商品ページの内容が載せられるか。題名・ISBN-13・発売日があり、レーベルが「…コミックス」で、一覧のISBNと一致すること。"""
+    return bool(d.get("title") and d.get("isbn13") and d.get("release_date") and "コミック" in (d.get("label") or "")
+                and (list_isbn is None or d["isbn13"] == list_isbn))
+
+
+def ovl_record(d):
+    return {
+        "isbn13": d["isbn13"], "title_raw": d["title"], "author": d["author"], "publisher": OVL_PUB,
+        "label": re.sub(r"\s+", " ", unicodedata.normalize("NFKC", d["label"])).strip(),
+        "release_date": d["release_date"], "source_url": ovl_book_url(d["isbn13"]),
+    }
+
+
 # ---------- 巻数表記の整形（volume_hint） ----------
 _LABEL_WORDS = r"KC|コミックス|コミック|COMICS|Comics|文庫|デラックス|リミックス|キャラクターズ|講談社|集英社"
 LABEL_RE = re.compile(r"\s*[(（]([^()（）]*(?:" + _LABEL_WORDS + r")[^()（）]*)[)）]\s*$")

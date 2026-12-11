@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""出版社14社(小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・マッグガーデン・新潮社・アース・スター エンターテイメント・幻冬舎コミックス)の発売予定から data/books.json を更新する。
+"""出版社15社(小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・マッグガーデン・新潮社・アース・スター エンターテイメント・幻冬舎コミックス・オーバーラップ)の発売予定から data/books.json を更新する。
 
   python3 scripts/build_backbone.py            # キャッシュのみ使う（ネットワークなし）
   python3 scripts/build_backbone.py --fetch    # 一覧ページを各1回取得して更新
@@ -30,6 +30,9 @@
 / 幻冬舎コミックス コミックスの書籍検索 /search/?order=book_date_desc&search_genre=16321&amount=60 を1回だけ(新しい順・60件。札が「コミックス」の紙の本だけ。電子書籍のみは除く)。
   一覧にISBN・発売日は無いので、前回までに載せていない本だけ商品ページ /book/bNNNNNN.html を1回あたり最大10件取り、ISBN・発売日・著者・レーベルを読む(一覧の順)。
   載せた本は前回の記録をそのまま引き継ぐ(追加だけで、一覧から消えても消さない)。ISBNが読めない本は載せず次回また試す。小説のレーベル(文庫・ロマンス・ノベルス)は載せない。
+/ オーバーラップ コミックの商品一覧 /Form/Product/ProductList.aspx?cat=COM&dpcnt=60 を1回だけ(発売前の本も並ぶ。60件。ISBNは商品URLにある)。
+  一覧に発売日・レーベル・著者は無いので、前回までに載せていないISBNだけ商品ページ ProductDetail.aspx?shop=0&pid=ISBN を1回あたり最大10件取り、
+  レーベル・発売日・著者を読む(一覧の順)。レーベルが「…コミックス」でない本は載せない。載せた本は引き継ぐ追加専用。
 
 失敗に強くする:
 - ページ単位（出版社×ページ）で成功・失敗を判定する。取得失敗・パース例外・0件は「失敗」。
@@ -54,6 +57,7 @@ MAX_SGH_DETAILS = 20
 MAX_HOUBUN_DETAILS = 10
 MAX_ICHI_DETAILS = 30
 MAX_GEN_DETAILS = 10
+MAX_OVL_DETAILS = 10
 SQEX_PUB = "スクウェア・エニックス"
 SQEX_DETAIL = "https://magazine.jp.square-enix.com/top/comics/detail/{}/"   # 新刊一覧の詳細URL(末尾がISBN-13)
 MAX_TAKE_PAGES = 3
@@ -63,6 +67,7 @@ MAG_PUB = pp.MAG_PUB
 SHINCHO_PUB = pp.SHINCHO_PUB
 ES_PUB = pp.ES_PUB
 GEN_PUB = pp.GEN_PUB
+OVL_PUB = pp.OVL_PUB
 BOOKS = ROOT / "data" / "books.json"
 ICHI_FORMATS = ROOT / "data" / "ichijinsha_formats.json"   # 更新スクリプトが書く状態。手で編集しない
 
@@ -181,7 +186,7 @@ def run(today, prev_books, net=True, use_cache=False, log=print, ichi_formats=No
     戻り値: (books, report)。report は {出版社: {"ok":bool,"new":n,"kept":n}} と warnings のリスト。"""
     today_iso = today.isoformat()
     warnings = []
-    units = {"小学館": [], "秋田書店": [], "白泉社": [], "KADOKAWA": [], "双葉社": [], "竹書房": [], "少年画報社": [], SQEX_PUB: [], HOUBUN_PUB: [], ICHI_PUB: [], MAG_PUB: [], SHINCHO_PUB: [], ES_PUB: [], GEN_PUB: []}  # 出版社 -> ページ結果のリスト(None=失敗)
+    units = {"小学館": [], "秋田書店": [], "白泉社": [], "KADOKAWA": [], "双葉社": [], "竹書房": [], "少年画報社": [], SQEX_PUB: [], HOUBUN_PUB: [], ICHI_PUB: [], MAG_PUB: [], SHINCHO_PUB: [], ES_PUB: [], GEN_PUB: [], OVL_PUB: []}  # 出版社 -> ページ結果のリスト(None=失敗)
 
     def page(pub, url, parser, **kw):
         try:
@@ -293,6 +298,36 @@ def run(today, prev_books, net=True, use_cache=False, log=print, ichi_formats=No
         units[GEN_PUB].append(gen_recs or None)
     else:
         units[GEN_PUB].append(None)
+    # オーバーラップ: 一覧(1回)のISBNのうち前回までに載せていない本だけ商品ページを取る(最大 MAX_OVL_DETAILS 件・一覧の順)。幻冬舎コミックスと同じ追加専用
+    # (発売日が公式で変わっても、載せた本は取り直さない)。レーベルが「…コミックス」でない本・一覧とISBNが食い違う本は載せない。
+    n_ovl = 0
+    ovl_items = page(OVL_PUB, pp.OVL_LIST_URL, pp.parse_overlap_list)
+    if ovl_items:
+        ovl_prev = [o for o in prev_books if o["publisher"] == OVL_PUB]
+        ovl_known = {o["isbn13"] for o in ovl_prev if o.get("isbn13")}
+        ovl_recs = [{"isbn13": o["isbn13"], "title_raw": o["title"], "author": o["author"], "publisher": OVL_PUB, "label": o["label"],
+                     "release_date": o["release_date"], "source_url": o["source_url"]} for o in ovl_prev if o.get("isbn13")]
+        for it in [x for x in ovl_items if x["isbn13"] not in ovl_known][:MAX_OVL_DETAILS]:
+            url = pp.ovl_fetch_url(it["isbn13"], it["cat"])
+            try:
+                h = pubfetch.fetch(url, net, use_cache=use_cache)
+            except Exception:
+                h = None
+            if not h:
+                continue
+            n_ovl += 1
+            try:
+                d = pp.parse_overlap_detail(h)
+            except Exception as e:   # レイアウト変更。その本は載せず次回また試す
+                warnings.append(f"{OVL_PUB}: {url} の解析に失敗 ({type(e).__name__})")
+                continue
+            if pp.ovl_is_comic(d, it["isbn13"]):
+                ovl_recs.append(pp.ovl_record(d))
+            else:
+                warnings.append(f"{OVL_PUB}: {url} はコミックスのレーベルでないかISBN・発売日が読めないため載せません（{it['title']}）")
+        units[OVL_PUB].append(ovl_recs or None)
+    else:
+        units[OVL_PUB].append(None)
     for code in sorted({b["label_code"] for b in houbun if b["label"] is None}):
         n = sum(1 for b in houbun if b["label_code"] == code and b["label"] is None)
         warnings.append(f"{HOUBUN_PUB}: 未知のレーベルコード「{code}」({n}件)。レーベルなしで載せます")
@@ -525,7 +560,7 @@ def run(today, prev_books, net=True, use_cache=False, log=print, ichi_formats=No
     out.sort(key=lambda x: (x["release_date"], x["publisher"], x["title"]))
     for w in warnings:
         log("WARNING: " + w)
-    return out, {"publishers": report, "warnings": warnings, "haku_details": n_detail, "take_details": n_take, "sgh_details": n_sgh, "sqex_isbns": n_sqex, "houbun_details": n_houbun, "ichi_details": n_ichi, "gen_details": n_gen}
+    return out, {"publishers": report, "warnings": warnings, "haku_details": n_detail, "take_details": n_take, "sgh_details": n_sgh, "sqex_isbns": n_sqex, "houbun_details": n_houbun, "ichi_details": n_ichi, "gen_details": n_gen, "ovl_details": n_ovl}
 
 
 def main():
@@ -538,7 +573,7 @@ def main():
     books, rep = run(common.today(), prev, net=args.fetch, use_cache=not args.fetch, ichi_formats=fmts)
     common.dump_records(BOOKS, books)
     dump_ichi_formats(ICHI_FORMATS, fmts)
-    print(f"books={len(books)}", rep["publishers"], f"haku_details={rep['haku_details']} take_details={rep['take_details']} sgh_details={rep['sgh_details']} sqex_isbns={rep['sqex_isbns']} houbun_details={rep['houbun_details']} ichi_details={rep['ichi_details']} gen_details={rep['gen_details']}")
+    print(f"books={len(books)}", rep["publishers"], f"haku_details={rep['haku_details']} take_details={rep['take_details']} sgh_details={rep['sgh_details']} sqex_isbns={rep['sqex_isbns']} houbun_details={rep['houbun_details']} ichi_details={rep['ichi_details']} gen_details={rep['gen_details']} ovl_details={rep['ovl_details']}")
 
 
 if __name__ == "__main__":
