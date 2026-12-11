@@ -78,6 +78,7 @@ SERIES_SITES = (
     ("新発売ポチ", "食の新商品を発売日で集約", "https://shinhatsubai.netaful.jp/"),
     ("ニュースポチ", "ブログの新着をまとめて", "https://news.netaful.jp/"),
     ("キャンペーンポチ", "チェーンのキャンペーン", "https://campaign.netaful.jp/"),
+    ("セールカレンダーポチ", "セールとお得な日", "https://sale.netaful.jp/"),
 )
 
 _pages = {}  # 書き出したページ: パス -> html（sitemap の lastmod 判定に使う）
