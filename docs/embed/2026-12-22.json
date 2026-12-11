@@ -32,7 +32,7 @@
     "volume": 13,
     "label": "MFコミックス アライブシリーズ",
     "url": "https://www.amazon.co.jp/dp/4046609230?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51yXUIoIlaL._SL500_.jpg"
    },
    {
     "id": "9784046608246",
@@ -132,7 +132,7 @@
     "volume": 2,
     "label": "モーニング KC",
     "url": "https://www.amazon.co.jp/dp/406546305X?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61iw0tSoQLL._SL500_.jpg"
    },
    {
     "id": "9784065456958",
@@ -140,7 +140,7 @@
     "volume": 13,
     "label": "モーニング KC",
     "url": "https://www.amazon.co.jp/dp/4065456959?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61zWMPKjuXL._SL500_.jpg"
    },
    {
     "id": "9784065462447",
@@ -148,7 +148,7 @@
     "volume": 13,
     "label": "モーニング KC",
     "url": "https://www.amazon.co.jp/dp/4065462444?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/613Zary1kzL._SL500_.jpg"
    },
    {
     "id": "9784065459362",
@@ -316,7 +316,7 @@
     "volume": 12,
     "label": "モーニング KC",
     "url": "https://www.amazon.co.jp/dp/4065462762?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61JwZU3xk9L._SL500_.jpg"
    }
   ]
  }

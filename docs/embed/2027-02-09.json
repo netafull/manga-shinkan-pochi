@@ -53,12 +53,68 @@
   ],
   "講談社": [
    {
+    "id": "9784065470763",
+    "title": "「後で追いつくから、先に行け!」と言ってダンジョンに残り五年。王都に戻るとなぜか大罪人になっていたので、隠居することにします。でも、傑物たちが集まってくるんですけど......。 1巻",
+    "volume": 1,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065470765?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065468906",
+    "title": "その青春 5巻",
+    "volume": 5,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065468906?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065467916",
+    "title": "まだ君を見上げてる 2巻",
+    "volume": 2,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065467918?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
     "id": "9784065467497",
     "title": "ギークラウン 1巻",
     "volume": 1,
     "label": "講談社コミックス",
     "url": "https://www.amazon.co.jp/dp/4065467497?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/61SblMVIKEL._SL500_.jpg"
+   },
+   {
+    "id": "9784065468944",
+    "title": "ハナバス 苔石花江のバスケ論 9巻",
+    "volume": 9,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065468949?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065468982",
+    "title": "ハードワーカー中田 10巻",
+    "volume": 10,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065468981?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065467619",
+    "title": "リアルター 3巻",
+    "volume": 3,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065467616?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065470398",
+    "title": "下層スラムでガラクタを修理していた転生者はあらゆる魔術を〈再現〉し、世界最高の魔術師へと至る~原典魔術の創造者 1巻",
+    "volume": 1,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065470390?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
    },
    {
     "id": "9784065454107",
@@ -69,11 +125,107 @@
     "image": "https://m.media-amazon.com/images/I/51MXj9k-X1L._SL500_.jpg"
    },
    {
+    "id": "9784065467541",
+    "title": "呪イアツメ 1巻",
+    "volume": 1,
+    "label": "シリウスKC",
+    "url": "https://www.amazon.co.jp/dp/4065467543?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065469064",
+    "title": "味方が弱すぎて補助魔法に徹していた宮廷魔法師、追放されて最強を目指す 22巻",
+    "volume": 22,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065469066?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065469019",
+    "title": "愛妻の裏アカ 11巻",
+    "volume": 11,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065469015?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065468951",
+    "title": "戦隊タブー 11巻",
+    "volume": 11,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065468957?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065466193",
+    "title": "最強出戻り中年冒険者は、いまさら命なんてかけたくない 4巻",
+    "volume": 4,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065466199?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/61af6bTrQJL._SL500_.jpg"
+   },
+   {
+    "id": "9784065469002",
+    "title": "殺し屋の営業術 3巻",
+    "volume": 3,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065469007?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065470367",
+    "title": "瑠夏と杏珠の逃避行 1巻",
+    "volume": 1,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065470366?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065465332",
+    "title": "矢野くんの普通の日々 14巻",
+    "volume": 14,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065465338?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065468937",
+    "title": "転生したら第七王子だったので、気ままに魔術を極めます 26巻",
+    "volume": 26,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065468930?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065467626",
+    "title": "金田一パパの事件簿 6巻",
+    "volume": 6,
+    "label": "モーニング KC",
+    "url": "https://www.amazon.co.jp/dp/4065467624?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065458938",
+    "title": "顔憑 1巻",
+    "volume": 1,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065458935?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
     "id": "9784065463727",
     "title": "魔法少女リリカルなのはEXCEEDS 4巻",
     "volume": 4,
     "label": "シリウスKC",
     "url": "https://www.amazon.co.jp/dp/4065463726?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065469132",
+    "title": "黄昏町プリズナーズ 7巻",
+    "volume": 7,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065469139?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": null
    }
   ]

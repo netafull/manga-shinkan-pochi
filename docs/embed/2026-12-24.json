@@ -48,7 +48,7 @@
     "volume": 4,
     "label": "MFC キューンシリーズ",
     "url": "https://www.amazon.co.jp/dp/4046609222?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/516SjhKUdyL._SL500_.jpg"
    },
    {
     "id": "9784041178836",
@@ -452,7 +452,7 @@
     "volume": 2,
     "label": "モンスターコミックス",
     "url": "https://www.amazon.co.jp/dp/457542577X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51qEBJ6pE7L._SL500_.jpg"
    },
    {
     "id": "9784575425840",
@@ -460,7 +460,7 @@
     "volume": 8,
     "label": "モンスターコミックス",
     "url": "https://www.amazon.co.jp/dp/4575425842?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51lHs7CA0SL._SL500_.jpg"
    },
    {
     "id": "9784575441413",
@@ -476,7 +476,7 @@
     "volume": 12,
     "label": "モンスターコミックス",
     "url": "https://www.amazon.co.jp/dp/4575425818?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/5103SxkFMcL._SL500_.jpg"
    },
    {
     "id": "9784575863109",
@@ -484,7 +484,7 @@
     "volume": 9,
     "label": "アクションコミックス",
     "url": "https://www.amazon.co.jp/dp/4575863106?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51AEWG8T1SL._SL500_.jpg"
    },
    {
     "id": "9784575425796",
@@ -492,7 +492,7 @@
     "volume": 3,
     "label": "モンスターコミックス",
     "url": "https://www.amazon.co.jp/dp/4575425796?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51yKyZLD7KL._SL500_.jpg"
    },
    {
     "id": "9784575863123",
@@ -500,7 +500,7 @@
     "volume": 11,
     "label": "月刊アクションコミックス",
     "url": "https://www.amazon.co.jp/dp/4575863122?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51iLz51bzYL._SL500_.jpg"
    },
    {
     "id": "9784575863130",
@@ -508,7 +508,7 @@
     "volume": 3,
     "label": "アクションコミックス",
     "url": "https://www.amazon.co.jp/dp/4575863130?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51BpgzF-FhL._SL500_.jpg"
    },
    {
     "id": "9784575425765",
@@ -516,7 +516,7 @@
     "volume": 1,
     "label": "モンスターコミックス",
     "url": "https://www.amazon.co.jp/dp/4575425761?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51M9Rxp4z9L._SL500_.jpg"
    },
    {
     "id": "9784575425802",
@@ -524,7 +524,7 @@
     "volume": 6,
     "label": "モンスターコミックス",
     "url": "https://www.amazon.co.jp/dp/457542580X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51lA6HYx88L._SL500_.jpg"
    },
    {
     "id": "9784575863093",
@@ -532,7 +532,7 @@
     "volume": 1,
     "label": "アクションコミックス",
     "url": "https://www.amazon.co.jp/dp/4575863092?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51ZEy0ghkiL._SL500_.jpg"
    },
    {
     "id": "9784575425826",
@@ -540,7 +540,7 @@
     "volume": 13,
     "label": "モンスターコミックス",
     "url": "https://www.amazon.co.jp/dp/4575425826?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51GYc1iacTL._SL500_.jpg"
    },
    {
     "id": "9784575863116",
@@ -548,7 +548,7 @@
     "volume": 8,
     "label": "アクションコミックス",
     "url": "https://www.amazon.co.jp/dp/4575863114?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/41am5eP3zQL._SL500_.jpg"
    }
   ],
   "小学館": [
@@ -558,6 +558,14 @@
     "volume": 1,
     "label": "",
     "url": null,
+    "image": null
+   },
+   {
+    "id": "9784098736676",
+    "title": "カケちがいボイス 1巻",
+    "volume": 1,
+    "label": "",
+    "url": "https://www.amazon.co.jp/dp/4098736675?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
    {
@@ -580,7 +588,7 @@
     "id": "9784098736683",
     "title": "ビューティーポップ Returns 2巻",
     "volume": 2,
-    "label": "",
+    "label": "フラワーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098736683?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -604,7 +612,7 @@
     "id": "9784098736256",
     "title": "僕の化け妻 2巻",
     "volume": 2,
-    "label": "",
+    "label": "フラワーコミックス",
     "url": "https://www.amazon.co.jp/dp/409873625X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -612,31 +620,39 @@
     "id": "9784098735679",
     "title": "巫の婿探し 3巻",
     "volume": 3,
-    "label": "",
+    "label": "フラワーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098735679?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784098736454",
+    "title": "幼なじみに好きって言わせたいし言いたい 1巻",
+    "volume": 1,
+    "label": "",
+    "url": "https://www.amazon.co.jp/dp/4098736454?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
    {
     "id": "9784098735631",
     "title": "恋と呪いは秘めやかに 1巻",
     "volume": 1,
-    "label": "",
+    "label": "フラワーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098735636?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51f4UTVeV1L._SL500_.jpg"
    },
    {
     "id": "9784098736881",
     "title": "恋の温度～青木琴美よみきり集～",
     "volume": null,
-    "label": "",
+    "label": "フラワーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098736888?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51SzzHcNo7L._SL500_.jpg"
    },
    {
     "id": "9784098735693",
     "title": "恋は空から降ってくる 4巻",
     "volume": 4,
-    "label": "",
+    "label": "フラワーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098735695?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -652,7 +668,7 @@
     "id": "9784098735686",
     "title": "生まれ変わってやり直させて 4巻",
     "volume": 4,
-    "label": "",
+    "label": "フラワーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098735687?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -660,7 +676,7 @@
     "id": "9784098735648",
     "title": "薔薇色ノ約束 14巻",
     "volume": 14,
-    "label": "",
+    "label": "フラワーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098735644?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -668,7 +684,7 @@
     "id": "9784098736232",
     "title": "虎と花~虎王の花嫁さんスピンオフ 3巻",
     "volume": 3,
-    "label": "",
+    "label": "フラワーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098736233?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -676,7 +692,7 @@
     "id": "9784098736249",
     "title": "虎王の花嫁さん 12巻",
     "volume": 12,
-    "label": "",
+    "label": "フラワーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098736241?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -684,7 +700,7 @@
     "id": "9784091795328",
     "title": "電撃デイジー 新装版 5巻",
     "volume": 5,
-    "label": "",
+    "label": "書籍扱いコミックス単行本",
     "url": "https://www.amazon.co.jp/dp/4091795323?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -692,7 +708,7 @@
     "id": "9784091795335",
     "title": "電撃デイジー 新装版 6巻",
     "volume": 6,
-    "label": "",
+    "label": "書籍扱いコミックス単行本",
     "url": "https://www.amazon.co.jp/dp/4091795331?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    }

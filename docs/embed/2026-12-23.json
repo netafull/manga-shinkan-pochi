@@ -159,6 +159,24 @@
     "image": "https://m.media-amazon.com/images/I/51rc1cog7jL._SL500_.jpg"
    }
   ],
+  "幻冬舎コミックス": [
+   {
+    "id": "9784344857810",
+    "title": "このはな綺譚 18巻",
+    "volume": 18,
+    "label": "バーズコミックス",
+    "url": "https://www.amazon.co.jp/dp/434485781X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51cvT5KMNqL._SL500_.jpg"
+   },
+   {
+    "id": "9784344858466",
+    "title": "詰んでる元悪役令嬢はドS王子様から逃げ出したい 8巻",
+    "volume": 8,
+    "label": "バーズコミックス",
+    "url": "https://www.amazon.co.jp/dp/4344858468?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51cDFTD9URL._SL500_.jpg"
+   }
+  ],
   "芳文社": [
    {
     "id": "9784832297760",

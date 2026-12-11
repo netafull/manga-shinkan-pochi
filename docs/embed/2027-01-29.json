@@ -177,6 +177,16 @@
     "image": null
    }
   ],
+  "幻冬舎コミックス": [
+   {
+    "id": "9784344858572",
+    "title": "無用の人",
+    "volume": null,
+    "label": "バーズコミックス スペシャル",
+    "url": null,
+    "image": null
+   }
+  ],
   "講談社": [
    {
     "id": "9784065464625",
@@ -227,6 +237,14 @@
     "image": null
    },
    {
+    "id": "9784065464472",
+    "title": "星読み姫は借りぐらし 三食昼寝、陰謀つき 1巻",
+    "volume": 1,
+    "label": "KCx",
+    "url": "https://www.amazon.co.jp/dp/4065464471?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
     "id": "9784065465363",
     "title": "極悪令嬢は仁義を貫く 2巻",
     "volume": 2,
@@ -235,11 +253,27 @@
     "image": null
    },
    {
+    "id": "9784065454442",
+    "title": "死に戻りの幸薄令嬢、今世では最恐ラスボスお義兄様に溺愛されてます 15巻",
+    "volume": 15,
+    "label": "KCx",
+    "url": "https://www.amazon.co.jp/dp/4065454441?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
     "id": "9784065465417",
     "title": "死に戻り聖女は毒家族と決別する~未来を変えたら、狂暴王子様の溺愛が待ってました!? 2巻",
     "volume": 2,
     "label": "KCx",
     "url": "https://www.amazon.co.jp/dp/4065465419?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065464373",
+    "title": "水無月家の許嫁 ~十六歳の誕生日、本家の当主が迎えに来ました。 11巻",
+    "volume": 11,
+    "label": "KCx",
+    "url": "https://www.amazon.co.jp/dp/4065464374?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": null
    },
    {
@@ -272,6 +306,14 @@
     "volume": 1,
     "label": "KCx",
     "url": "https://www.amazon.co.jp/dp/4065467519?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065464328",
+    "title": "非の打ち所のない令息から婚約の打診が来たので、断ってみました 2巻",
+    "volume": 2,
+    "label": "KCx",
+    "url": "https://www.amazon.co.jp/dp/4065464323?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": null
    }
   ],
