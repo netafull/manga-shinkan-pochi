@@ -161,12 +161,36 @@
   ],
   "幻冬舎コミックス": [
    {
+    "id": "9784344858473",
+    "title": "28歳OL、悪役王子を始めました 2巻",
+    "volume": 2,
+    "label": "バーズコミックス",
+    "url": "https://www.amazon.co.jp/dp/4344858476?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51aH4U-H7OL._SL500_.jpg"
+   },
+   {
+    "id": "9784344858497",
+    "title": "いただきます、夜明けまで。 1巻",
+    "volume": 1,
+    "label": "バーズコミックス",
+    "url": "https://www.amazon.co.jp/dp/4344858492?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51uZzDpyHjL._SL500_.jpg"
+   },
+   {
     "id": "9784344857810",
     "title": "このはな綺譚 18巻",
     "volume": 18,
     "label": "バーズコミックス",
     "url": "https://www.amazon.co.jp/dp/434485781X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51cvT5KMNqL._SL500_.jpg"
+   },
+   {
+    "id": "9784344858480",
+    "title": "精霊達の楽園と理想の異世界生活 13巻",
+    "volume": 13,
+    "label": "バーズコミックス",
+    "url": "https://www.amazon.co.jp/dp/4344858484?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51zaCm7q5CL._SL500_.jpg"
    },
    {
     "id": "9784344858466",

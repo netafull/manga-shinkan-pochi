@@ -13,10 +13,18 @@
   ],
   "秋田書店": [
    {
+    "id": "9784253021388",
+    "title": "あたしにオテロを踊らせてごらん 1巻",
+    "volume": 1,
+    "label": "秋田レディースコミックスDX",
+    "url": "https://www.amazon.co.jp/dp/4253021387?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51BiJMf8mDL._SL500_.jpg"
+   },
+   {
     "id": "9784253021449",
     "title": "ぼんくら陰陽師の鬼嫁 15巻",
     "volume": 15,
-    "label": "ボニータ・コミックス",
+    "label": "ボニータコミックス",
     "url": "https://www.amazon.co.jp/dp/4253021441?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51UHY1r6ZlL._SL500_.jpg"
    },
@@ -24,15 +32,31 @@
     "id": "9784253019934",
     "title": "アフレコブースの君たちへ 2巻",
     "volume": 2,
-    "label": "ボニータ・コミックス",
+    "label": "ボニータコミックス",
     "url": "https://www.amazon.co.jp/dp/4253019935?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51ehIEkochL._SL500_.jpg"
+   },
+   {
+    "id": "9784253021395",
+    "title": "婚活とミシン もう一度恋がしたいけどめんどくさい気もする 4巻",
+    "volume": 4,
+    "label": "秋田レディースコミックスDX",
+    "url": "https://www.amazon.co.jp/dp/4253021395?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/91c8jzM+giL._SL500_.jpg"
+   },
+   {
+    "id": "9784253021371",
+    "title": "酒と恋には酔って然るべき 14巻",
+    "volume": 14,
+    "label": "秋田レディースコミックスDX",
+    "url": "https://www.amazon.co.jp/dp/4253021379?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51bK58sk9XL._SL500_.jpg"
    },
    {
     "id": "9784253021425",
     "title": "魔女先輩日報 6巻",
     "volume": 6,
-    "label": "プリンセス・コミックス",
+    "label": "プリンセスコミックス",
     "url": "https://www.amazon.co.jp/dp/4253021425?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -40,7 +64,7 @@
     "id": "9784253021432",
     "title": "魔女先輩日報 7巻",
     "volume": 7,
-    "label": "プリンセス・コミックス",
+    "label": "プリンセスコミックス",
     "url": "https://www.amazon.co.jp/dp/4253021433?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -48,7 +72,7 @@
     "id": "9784253021418",
     "title": "魔王陛下のお掃除係 14巻",
     "volume": 14,
-    "label": "プリンセス・コミックス",
+    "label": "プリンセスコミックス",
     "url": "https://www.amazon.co.jp/dp/4253021417?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51bh97zfsWL._SL500_.jpg"
    }
@@ -108,7 +132,7 @@
     "id": "9784065462034",
     "title": "あの島の海音荘 4巻",
     "volume": 4,
-    "label": "講談社コミックス",
+    "label": "少年マガジンKC",
     "url": "https://www.amazon.co.jp/dp/4065462037?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/61mI61CZU3L._SL500_.jpg"
    },
@@ -132,7 +156,7 @@
     "id": "9784065462195",
     "title": "りりむホリック 2巻",
     "volume": 2,
-    "label": "講談社コミックス",
+    "label": "少年マガジンKC",
     "url": "https://www.amazon.co.jp/dp/4065462193?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/61RnmssUwrL._SL500_.jpg"
    },
@@ -140,7 +164,7 @@
     "id": "9784065457160",
     "title": "カッコウの許嫁 35巻",
     "volume": 35,
-    "label": "講談社コミックス",
+    "label": "少年マガジンKC",
     "url": "https://www.amazon.co.jp/dp/4065457165?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/61nycfSlxKL._SL500_.jpg"
    },
@@ -156,7 +180,7 @@
     "id": "9784065461976",
     "title": "キラーシッター 2巻",
     "volume": 2,
-    "label": "講談社コミックス",
+    "label": "少年マガジンKC",
     "url": "https://www.amazon.co.jp/dp/4065461979?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/615eptGnYCL._SL500_.jpg"
    },
@@ -164,7 +188,7 @@
     "id": "9784065462058",
     "title": "デッドアカウント 17巻",
     "volume": 17,
-    "label": "講談社コミックス",
+    "label": "少年マガジンKC",
     "url": "https://www.amazon.co.jp/dp/4065462053?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/61qnc29BhjL._SL500_.jpg"
    },
@@ -172,7 +196,7 @@
     "id": "9784065462225",
     "title": "怨霊日和 1巻",
     "volume": 1,
-    "label": "講談社コミックス",
+    "label": "少年マガジンKC",
     "url": "https://www.amazon.co.jp/dp/4065462223?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/61gPH+jNBCL._SL500_.jpg"
    },
@@ -196,7 +220,7 @@
     "id": "9784065462171",
     "title": "盤上のオリオン 12巻",
     "volume": 12,
-    "label": "講談社コミックス",
+    "label": "少年マガジンKC",
     "url": "https://www.amazon.co.jp/dp/4065462177?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/61C1kVaK-bL._SL500_.jpg"
    },
@@ -204,7 +228,7 @@
     "id": "9784065462218",
     "title": "群雄を綴る 2巻",
     "volume": 2,
-    "label": "講談社コミックス",
+    "label": "少年マガジンKC",
     "url": "https://www.amazon.co.jp/dp/4065462215?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/71u5eN937CL._SL500_.jpg"
    },

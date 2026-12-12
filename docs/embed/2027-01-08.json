@@ -8,7 +8,7 @@
     "volume": 1,
     "label": "BRIDGE COMICS",
     "url": "https://www.amazon.co.jp/dp/4046820136?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51PB5yPgxRL._SL500_.jpg"
    },
    {
     "id": "9784040767505",
@@ -240,7 +240,7 @@
     "volume": 1,
     "label": "電撃コミックスNEXT",
     "url": "https://www.amazon.co.jp/dp/4049525755?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51lpGsNya5L._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51cWTWqBiwL._SL500_.jpg"
    },
    {
     "id": "9784041181072",
@@ -281,6 +281,56 @@
     "label": "ブシロードコミックス",
     "url": "https://www.amazon.co.jp/dp/4049212358?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
+   }
+  ],
+  "オーバーラップ": [
+   {
+    "id": "9784824019912",
+    "title": "アルドの異世界転生 3巻",
+    "volume": 3,
+    "label": "ガルドコミックス",
+    "url": "https://www.amazon.co.jp/dp/4824019915?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51vc5lEO1dL._SL500_.jpg"
+   },
+   {
+    "id": "9784824019950",
+    "title": "創成魔法の再現者 9巻",
+    "volume": 9,
+    "label": "ガルドコミックス",
+    "url": "https://www.amazon.co.jp/dp/4824019958?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51HnscrHtZL._SL500_.jpg"
+   },
+   {
+    "id": "9784824019967",
+    "title": "勘違い結婚 4巻",
+    "volume": 4,
+    "label": "ガルドコミックス",
+    "url": "https://www.amazon.co.jp/dp/4824019966?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/519bZjyd00L._SL500_.jpg"
+   },
+   {
+    "id": "9784824019530",
+    "title": "影の宮廷魔術師 10巻",
+    "volume": 10,
+    "label": "ガルドコミックス",
+    "url": "https://www.amazon.co.jp/dp/4824019532?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/511p7stBtiL._SL500_.jpg"
+   },
+   {
+    "id": "9784824019943",
+    "title": "現代社会で乙女ゲームの悪役令嬢をするのはちょっと大変 5巻",
+    "volume": 5,
+    "label": "ガルドコミックス",
+    "url": "https://www.amazon.co.jp/dp/482401994X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51qyxpILsXL._SL500_.jpg"
+   },
+   {
+    "id": "9784824019899",
+    "title": "聖旗《ベクシラム》は叛逆の血に染まる 1巻",
+    "volume": 1,
+    "label": "ガルドコミックス",
+    "url": "https://www.amazon.co.jp/dp/4824019893?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51v4wTJxAuL._SL500_.jpg"
    }
   ],
   "マッグガーデン": [
