@@ -1,0 +1,153 @@
+{
+ "date": "2027-02-12",
+ "publishers": {
+  "小学館": [
+   {
+    "id": "9784098641383",
+    "title": "ひねもすのたり日記　第８集",
+    "volume": null,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784098551132",
+    "title": "ブルーウルスス 4巻",
+    "volume": 4,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784098551330",
+    "title": "モルタ伯爵の朝ふかし 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784098551118",
+    "title": "宵宮凪がマネに夜食を作る理由 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784098551248",
+    "title": "極北天獄 ~Escape from the Far North 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784098551361",
+    "title": "猫降臨 2巻",
+    "volume": 2,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784091795205",
+    "title": "画業７０周年　愛と平和とちばてつや",
+    "volume": null,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
+  "講談社": [
+   {
+    "id": "9784065466650",
+    "title": "いつか、お伽話になるまで 2巻",
+    "volume": 2,
+    "label": "KC デザート",
+    "url": "https://www.amazon.co.jp/dp/4065466652?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065466704",
+    "title": "おしえて執事くん 4巻",
+    "volume": 4,
+    "label": "KC デザート",
+    "url": "https://www.amazon.co.jp/dp/4065466709?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065466711",
+    "title": "おしえて執事くん 4巻",
+    "volume": 4,
+    "label": "プレミアムKC",
+    "url": "https://www.amazon.co.jp/dp/4065466717?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065466766",
+    "title": "ちはやふる plus きみがため 8巻",
+    "volume": 8,
+    "label": "BE LOVE KC",
+    "url": "https://www.amazon.co.jp/dp/4065466768?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065466681",
+    "title": "ステッカーセットつき 惚れたはれたパンダ 3巻",
+    "volume": 3,
+    "label": "講談社キャラクターズA",
+    "url": "https://www.amazon.co.jp/dp/4065466687?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065466933",
+    "title": "世界の果ては深愛 8巻",
+    "volume": 8,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065466938?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065466643",
+    "title": "君は僕の理想の彼氏 4巻",
+    "volume": 4,
+    "label": "KC デザート",
+    "url": "https://www.amazon.co.jp/dp/4065466644?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065466810",
+    "title": "恋スルシカク 6巻",
+    "volume": 6,
+    "label": "BE LOVE KC",
+    "url": "https://www.amazon.co.jp/dp/4065466814?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065466698",
+    "title": "惚れたはれたパンダ 3巻",
+    "volume": 3,
+    "label": "KC デザート",
+    "url": "https://www.amazon.co.jp/dp/4065466695?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065466728",
+    "title": "木守のこのは 1巻",
+    "volume": 1,
+    "label": "KCデラックス",
+    "url": "https://www.amazon.co.jp/dp/4065466725?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065466834",
+    "title": "生贄の神は鈴の音に眠る 3巻",
+    "volume": 3,
+    "label": "BE LOVE KC",
+    "url": "https://www.amazon.co.jp/dp/4065466830?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   }
+  ]
+ }
+}
