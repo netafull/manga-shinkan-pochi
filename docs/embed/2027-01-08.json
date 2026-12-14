@@ -40,7 +40,7 @@
     "volume": null,
     "label": "ブシロードコミックス",
     "url": "https://www.amazon.co.jp/dp/4049212366?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51INsgKMsIL._SL500_.jpg"
    },
    {
     "id": "9784040767093",
@@ -56,7 +56,7 @@
     "volume": 9,
     "label": "ブシロードコミックス",
     "url": "https://www.amazon.co.jp/dp/404921234X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51xVvjCWjRL._SL500_.jpg"
    },
    {
     "id": "9784049724301",
@@ -104,7 +104,7 @@
     "volume": null,
     "label": "ブシロードコミックス",
     "url": "https://www.amazon.co.jp/dp/4049212331?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/5145E8HzZVL._SL500_.jpg"
    },
    {
     "id": "9784041180518",
@@ -152,7 +152,7 @@
     "volume": 3,
     "label": "ブシロードコミックス",
     "url": "https://www.amazon.co.jp/dp/4049212323?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51pHzcfm1IL._SL500_.jpg"
    },
    {
     "id": "9784041167793",
@@ -280,7 +280,7 @@
     "volume": 3,
     "label": "ブシロードコミックス",
     "url": "https://www.amazon.co.jp/dp/4049212358?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51lHxI-bdHL._SL500_.jpg"
    }
   ],
   "オーバーラップ": [
@@ -466,7 +466,7 @@
     "volume": 6,
     "label": "バンブーコミックス 異世界ＢＣ",
     "url": "https://www.amazon.co.jp/dp/4801991548?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41Mg-upwNpL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51mfwZQfqnL._SL500_.jpg"
    },
    {
     "id": "9784801991538",
