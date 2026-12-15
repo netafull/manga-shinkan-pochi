@@ -1,6 +1,24 @@
 {
  "date": "2027-02-09",
  "publishers": {
+  "小学館": [
+   {
+    "id": "9784098551378",
+    "title": "KAMUDO 風の神門 3巻",
+    "volume": 3,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784098736904",
+    "title": "花とメオト-大正溺愛お伽草子 4巻",
+    "volume": 4,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
   "新潮社": [
    {
     "id": "9784107730237",

@@ -32,7 +32,7 @@
     "volume": 3,
     "label": "カドコミ",
     "url": "https://www.amazon.co.jp/dp/4049723786?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41c-mHVFNsL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/41mEob9LxcL._SL500_.jpg"
    },
    {
     "id": "9784049723793",
@@ -40,7 +40,7 @@
     "volume": 4,
     "label": "カドコミ",
     "url": "https://www.amazon.co.jp/dp/4049723794?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41-7yg+eN1L._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/41ODvwPIjuL._SL500_.jpg"
    },
    {
     "id": "9784049723717",
@@ -56,7 +56,7 @@
     "volume": null,
     "label": "カドコミ",
     "url": "https://www.amazon.co.jp/dp/4049723778?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/21c72HCW+ZL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51SKD7Fg8FL._SL500_.jpg"
    },
    {
     "id": "9784049723816",
@@ -64,7 +64,7 @@
     "volume": 1,
     "label": "カドコミ",
     "url": "https://www.amazon.co.jp/dp/4049723816?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51O17Py-WAL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51pIWBIFJWL._SL500_.jpg"
    }
   ],
   "コアミックス": [
@@ -83,6 +83,120 @@
     "label": "ゼノンコミックス タタン",
     "url": "https://www.amazon.co.jp/dp/4867209546?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51TkFmKcjsL._SL500_.jpg"
+   }
+  ],
+  "スクウェア・エニックス": [
+   {
+    "id": "sqex:20270107-99a159b8",
+    "title": "『触れられると死ぬ』と言われた私、王子に触れたら最強の大聖女になりました。ところで殿下の愛が重い 3巻",
+    "volume": 3,
+    "label": "マンガUP!",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20270107-0dd144e9",
+    "title": "わたしたちのことはなんと呼べば 1巻",
+    "volume": 1,
+    "label": "マンガUP!",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20270107-c121a460",
+    "title": "アラサー教師、生徒の転移に巻き込まれ二度目の異世界へ 1巻",
+    "volume": 1,
+    "label": "マンガUP!",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20270107-cab0510a",
+    "title": "アラフォー賢者の異世界生活日記~気ままな異世界教師ライフ 19巻",
+    "volume": 19,
+    "label": "マンガUP!",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20270107-abd1b093",
+    "title": "エリスの聖杯 16巻",
+    "volume": 16,
+    "label": "マンガUP!",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20270107-25683f68",
+    "title": "エルフに育てられて人類唯一の精霊術師になりました~世間知らずの最強冒険者、無自覚なまま人間社会で無双する 2巻",
+    "volume": 2,
+    "label": "マンガUP!",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20270107-7c4be109",
+    "title": "底辺戦士、チート魔導師に転職する! 13巻",
+    "volume": 13,
+    "label": "マンガUP!",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20270107-fd46d078",
+    "title": "悪役にされた冷徹令嬢は王太子を守りたい~やり直し人生で我慢をやめたら溺愛され始めた様子 2巻",
+    "volume": 2,
+    "label": "マンガUP!",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20270107-cf3a3539",
+    "title": "悪役令嬢の矜持~婚約者を奪い取って義姉を追い出した私は、どうやら今から破滅するようです。 5巻",
+    "volume": 5,
+    "label": "マンガUP!",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20270107-658e7ae6",
+    "title": "異世界で鍛冶神の力を得た俺、女神とスローライフはじめました。 3巻",
+    "volume": 3,
+    "label": "マンガUP!",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20270107-2190b262",
+    "title": "童貞勇者は仲良くシたい 5巻",
+    "volume": 5,
+    "label": "マンガUP!",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20270107-f18c0da6",
+    "title": "逃がした魚は大きかったが釣りあげた魚が大きすぎた件 12巻",
+    "volume": 12,
+    "label": "マンガUP!",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20270107-d1dca1f7",
+    "title": "騎士に憧れた最強の剣士、騎士家系の落ちこぼれ令嬢に転生する。 3巻",
+    "volume": 3,
+    "label": "マンガUP!",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20270107-58453f08",
+    "title": "魔物喰らいの冒険者 4巻",
+    "volume": 4,
+    "label": "マンガUP!",
+    "url": null,
+    "image": null
    }
   ],
   "少年画報社": [
@@ -289,16 +403,6 @@
     "label": "少年チャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253021867?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51PuA+IaXPL._SL500_.jpg"
-   }
-  ],
-  "竹書房": [
-   {
-    "id": "9784801991514",
-    "title": "エリーナ・スカイはもう間違えない 最強魔女のやりなおし幸福譚 1巻",
-    "volume": 1,
-    "label": "バンブーコミックス 異世界ＢＣ",
-    "url": "https://www.amazon.co.jp/dp/4801991513?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
    }
   ],
   "芳文社": [

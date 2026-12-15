@@ -11,72 +11,6 @@
     "image": "https://m.media-amazon.com/images/I/51Q0ZKXv1-L._SL500_.jpg"
    }
   ],
-  "秋田書店": [
-   {
-    "id": "9784253021388",
-    "title": "あたしにオテロを踊らせてごらん 1巻",
-    "volume": 1,
-    "label": "秋田レディースコミックスDX",
-    "url": "https://www.amazon.co.jp/dp/4253021387?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51BiJMf8mDL._SL500_.jpg"
-   },
-   {
-    "id": "9784253021449",
-    "title": "ぼんくら陰陽師の鬼嫁 15巻",
-    "volume": 15,
-    "label": "ボニータコミックス",
-    "url": "https://www.amazon.co.jp/dp/4253021441?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51UHY1r6ZlL._SL500_.jpg"
-   },
-   {
-    "id": "9784253019934",
-    "title": "アフレコブースの君たちへ 2巻",
-    "volume": 2,
-    "label": "ボニータコミックス",
-    "url": "https://www.amazon.co.jp/dp/4253019935?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51ehIEkochL._SL500_.jpg"
-   },
-   {
-    "id": "9784253021395",
-    "title": "婚活とミシン もう一度恋がしたいけどめんどくさい気もする 4巻",
-    "volume": 4,
-    "label": "秋田レディースコミックスDX",
-    "url": "https://www.amazon.co.jp/dp/4253021395?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/91c8jzM+giL._SL500_.jpg"
-   },
-   {
-    "id": "9784253021371",
-    "title": "酒と恋には酔って然るべき 14巻",
-    "volume": 14,
-    "label": "秋田レディースコミックスDX",
-    "url": "https://www.amazon.co.jp/dp/4253021379?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51bK58sk9XL._SL500_.jpg"
-   },
-   {
-    "id": "9784253021425",
-    "title": "魔女先輩日報 6巻",
-    "volume": 6,
-    "label": "プリンセスコミックス",
-    "url": "https://www.amazon.co.jp/dp/4253021425?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
-   },
-   {
-    "id": "9784253021432",
-    "title": "魔女先輩日報 7巻",
-    "volume": 7,
-    "label": "プリンセスコミックス",
-    "url": "https://www.amazon.co.jp/dp/4253021433?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
-   },
-   {
-    "id": "9784253021418",
-    "title": "魔王陛下のお掃除係 14巻",
-    "volume": 14,
-    "label": "プリンセスコミックス",
-    "url": "https://www.amazon.co.jp/dp/4253021417?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51bh97zfsWL._SL500_.jpg"
-   }
-  ],
   "竹書房": [
    {
     "id": "9784801991477",
@@ -134,7 +68,7 @@
     "volume": 4,
     "label": "少年マガジンKC",
     "url": "https://www.amazon.co.jp/dp/4065462037?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61mI61CZU3L._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/41G5EkibJtL._SL500_.jpg"
    },
    {
     "id": "9784065462010",
@@ -150,7 +84,7 @@
     "volume": 20,
     "label": "KCデラックス",
     "url": "https://www.amazon.co.jp/dp/4065462258?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61x3SB09GgL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51HJ0pmATwL._SL500_.jpg"
    },
    {
     "id": "9784065462195",
@@ -158,7 +92,7 @@
     "volume": 2,
     "label": "少年マガジンKC",
     "url": "https://www.amazon.co.jp/dp/4065462193?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61RnmssUwrL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/41i1c+kuqmL._SL500_.jpg"
    },
    {
     "id": "9784065457160",
@@ -166,7 +100,7 @@
     "volume": 35,
     "label": "少年マガジンKC",
     "url": "https://www.amazon.co.jp/dp/4065457165?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61nycfSlxKL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51n+FjysmbL._SL500_.jpg"
    },
    {
     "id": "9784065461990",
@@ -174,7 +108,7 @@
     "volume": 15,
     "label": "KCデラックス",
     "url": "https://www.amazon.co.jp/dp/4065461995?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61xm6iGO7-L._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51D4m4Q35zL._SL500_.jpg"
    },
    {
     "id": "9784065461976",
@@ -182,7 +116,7 @@
     "volume": 2,
     "label": "少年マガジンKC",
     "url": "https://www.amazon.co.jp/dp/4065461979?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/615eptGnYCL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51Sqjy3TUYL._SL500_.jpg"
    },
    {
     "id": "9784065462058",
@@ -190,7 +124,7 @@
     "volume": 17,
     "label": "少年マガジンKC",
     "url": "https://www.amazon.co.jp/dp/4065462053?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61qnc29BhjL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51NLzPwRsqL._SL500_.jpg"
    },
    {
     "id": "9784065462225",
@@ -198,7 +132,7 @@
     "volume": 1,
     "label": "少年マガジンKC",
     "url": "https://www.amazon.co.jp/dp/4065462223?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61gPH+jNBCL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51MhykURbVL._SL500_.jpg"
    },
    {
     "id": "9784065462188",
@@ -206,7 +140,7 @@
     "volume": 7,
     "label": "KCデラックス",
     "url": "https://www.amazon.co.jp/dp/4065462185?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61dq-p365qL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51sIZ-7+suL._SL500_.jpg"
    },
    {
     "id": "9784065462201",
@@ -214,7 +148,7 @@
     "volume": 14,
     "label": "KCデラックス",
     "url": "https://www.amazon.co.jp/dp/4065462207?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61ZagLt6q+L._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/512Ye2lXZAL._SL500_.jpg"
    },
    {
     "id": "9784065462171",
@@ -222,7 +156,7 @@
     "volume": 12,
     "label": "少年マガジンKC",
     "url": "https://www.amazon.co.jp/dp/4065462177?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61C1kVaK-bL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51FFbGrWCgL._SL500_.jpg"
    },
    {
     "id": "9784065462218",
@@ -230,7 +164,7 @@
     "volume": 2,
     "label": "少年マガジンKC",
     "url": "https://www.amazon.co.jp/dp/4065462215?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/71u5eN937CL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51IrxXjnicL._SL500_.jpg"
    },
    {
     "id": "9784065457337",

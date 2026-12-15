@@ -178,7 +178,7 @@
     "volume": 1,
     "label": "ZERO-SUMコミックス",
     "url": "https://www.amazon.co.jp/dp/4825102654?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51qF2+73IWL._SL500_.jpg"
    },
    {
     "id": "9784825102644",
@@ -226,9 +226,17 @@
     "id": "9784098641963",
     "title": "ひらやすみ 11巻",
     "volume": 11,
-    "label": "",
+    "label": "ビッグコミックス",
     "url": "https://www.amazon.co.jp/dp/4098641968?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51RUfuY0OiL._SL500_.jpg"
+   },
+   {
+    "id": "9784098642366",
+    "title": "ぴうぱ　浅野いにお短編集",
+    "volume": null,
+    "label": "ビッグコミックス",
+    "url": "https://www.amazon.co.jp/dp/4098642360?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
    },
    {
     "id": "9784098642069",
@@ -236,7 +244,7 @@
     "volume": 2,
     "label": "ビッグコミックス",
     "url": "https://www.amazon.co.jp/dp/4098642069?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51tTftZAsfL._SL500_.jpg"
    },
    {
     "id": "9784098641956",
@@ -250,7 +258,7 @@
     "id": "9784098642014",
     "title": "アオアシ ブラザーフット 4巻",
     "volume": 4,
-    "label": "",
+    "label": "ビッグコミックス",
     "url": "https://www.amazon.co.jp/dp/4098642018?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -268,7 +276,7 @@
     "volume": 4,
     "label": "ビッグコミックス",
     "url": "https://www.amazon.co.jp/dp/4098642085?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51khQYbAflL._SL500_.jpg"
    },
    {
     "id": "9784098642038",
@@ -292,7 +300,7 @@
     "volume": 5,
     "label": "ビッグコミックス",
     "url": "https://www.amazon.co.jp/dp/4098642077?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/41GbVevevnL._SL500_.jpg"
    },
    {
     "id": "9784098641826",
@@ -356,7 +364,7 @@
     "volume": 9,
     "label": "ビッグコミックス",
     "url": "https://www.amazon.co.jp/dp/4098641976?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51PhtH8OZsL._SL500_.jpg"
    },
    {
     "id": "9784098642052",
@@ -372,7 +380,7 @@
     "volume": 32,
     "label": "ビッグコミックス",
     "url": "https://www.amazon.co.jp/dp/4098641941?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/41AptXFKHCL._SL500_.jpg"
    },
    {
     "id": "9784098642168",

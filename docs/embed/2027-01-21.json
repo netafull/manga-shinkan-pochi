@@ -19,6 +19,64 @@
     "image": null
    }
   ],
+  "スクウェア・エニックス": [
+   {
+    "id": "sqex:20270121-883b27a9",
+    "title": "もいもん 5巻",
+    "volume": 5,
+    "label": "ガンガンpixiv",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20270121-39c6792b",
+    "title": "クマとウサギは友達ではいられない 5巻",
+    "volume": 5,
+    "label": "ガンガンpixiv",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20270121-e686c919",
+    "title": "ラグナクリムゾン 18巻",
+    "volume": 18,
+    "label": "ガンガンJOKER",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20270121-c9374be8",
+    "title": "八重乃遥可は8人いる!! 1巻",
+    "volume": 1,
+    "label": "ガンガンJOKER",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20270121-949efd46",
+    "title": "寡黙だけどめちゃくちゃノリの良い黒猫ちゃん 3巻",
+    "volume": 3,
+    "label": "ガンガンpixiv",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20270121-e868d7b1",
+    "title": "蛇神くんは寒いと変身しちゃうから 3巻",
+    "volume": 3,
+    "label": "ガンガンpixiv",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sqex:20270121-9afe5f1a",
+    "title": "龍とカメレオン 10巻",
+    "volume": 10,
+    "label": "ガンガンJOKER",
+    "url": null,
+    "image": null
+   }
+  ],
   "講談社": [
    {
     "id": "9784065464779",
@@ -42,6 +100,22 @@
     "volume": 54,
     "label": "イブニングKC",
     "url": "https://www.amazon.co.jp/dp/4065459419?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065463666",
+    "title": "KRAKEN MARE 3巻",
+    "volume": 3,
+    "label": "アフタヌーンKC",
+    "url": "https://www.amazon.co.jp/dp/4065463661?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065464557",
+    "title": "PAX 国民幸福管理局 2巻",
+    "volume": 2,
+    "label": "アフタヌーンKC",
+    "url": "https://www.amazon.co.jp/dp/4065464552?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": null
    },
    {
@@ -114,6 +188,14 @@
     "volume": 3,
     "label": "モーニング KC",
     "url": "https://www.amazon.co.jp/dp/4065464366?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065464403",
+    "title": "モジポニカ! 4巻",
+    "volume": 4,
+    "label": "アフタヌーンKC",
+    "url": "https://www.amazon.co.jp/dp/4065464404?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": null
    },
    {

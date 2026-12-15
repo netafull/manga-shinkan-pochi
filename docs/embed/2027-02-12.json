@@ -3,6 +3,14 @@
  "publishers": {
   "小学館": [
    {
+    "id": "9784098551255",
+    "title": "ただいま待機中につき 3巻",
+    "volume": 3,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
     "id": "9784098641383",
     "title": "ひねもすのたり日記　第８集",
     "volume": null,
@@ -30,6 +38,14 @@
     "id": "9784098551118",
     "title": "宵宮凪がマネに夜食を作る理由 1巻",
     "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784098551422",
+    "title": "極北のゲロイ 3巻",
+    "volume": 3,
     "label": "",
     "url": null,
     "image": null

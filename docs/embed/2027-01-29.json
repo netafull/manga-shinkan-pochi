@@ -103,6 +103,14 @@
     "image": null
    },
    {
+    "id": "9784098641994",
+    "title": "しすたれじすた 5巻",
+    "volume": 5,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
     "id": "9784098642281",
     "title": "れぎをん 2巻",
     "volume": 2,
@@ -212,6 +220,14 @@
    }
   ],
   "講談社": [
+   {
+    "id": "9784065467237",
+    "title": "かつては悪役令嬢でしたが今では立派なオジサンです 2巻",
+    "volume": 2,
+    "label": "KCx",
+    "url": "https://www.amazon.co.jp/dp/4065467233?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
    {
     "id": "9784065464625",
     "title": "ただ静かに消え去るつもりでした 7巻",
