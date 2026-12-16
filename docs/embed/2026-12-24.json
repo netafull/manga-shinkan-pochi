@@ -24,7 +24,7 @@
     "volume": 2,
     "label": "MFC キューンシリーズ",
     "url": "https://www.amazon.co.jp/dp/4046608285?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51yPncad5BL._SL500_.jpg"
    },
    {
     "id": "9784049525908",
@@ -604,7 +604,7 @@
     "id": "9784098736447",
     "title": "上杉くんは女の子をやめたい 6巻",
     "volume": 6,
-    "label": "ちゃおコミックス",
+    "label": "ちゃおプラスミックス",
     "url": "https://www.amazon.co.jp/dp/4098736446?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -660,7 +660,7 @@
     "id": "9784098736492",
     "title": "愛蔵版 天は赤い河のほとり 7巻",
     "volume": 7,
-    "label": "フラワーコミックス",
+    "label": "フラワーコミックススペシャル",
     "url": "https://www.amazon.co.jp/dp/4098736497?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51rHAiaHOZL._SL500_.jpg"
    },

@@ -16,7 +16,7 @@
     "volume": 9,
     "label": "ドラゴンコミックスエイジ",
     "url": "https://www.amazon.co.jp/dp/4040767500?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41JpIfbZEoL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/419woUaVaTL._SL500_.jpg"
    },
    {
     "id": "9784040767147",
@@ -24,7 +24,7 @@
     "volume": 1,
     "label": "ドラゴンコミックスエイジ",
     "url": "https://www.amazon.co.jp/dp/4040767144?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41JpIfbZEoL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51s0lonztxL._SL500_.jpg"
    },
    {
     "id": "9784041181249",
@@ -48,7 +48,7 @@
     "volume": 3,
     "label": "ドラゴンコミックスエイジ",
     "url": "https://www.amazon.co.jp/dp/4040767098?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41JpIfbZEoL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51DIwwbUVWL._SL500_.jpg"
    },
    {
     "id": "9784049212341",
@@ -136,7 +136,7 @@
     "volume": 6,
     "label": "ドラゴンコミックスエイジ",
     "url": "https://www.amazon.co.jp/dp/4040767152?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41JpIfbZEoL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51vhTZUEjRL._SL500_.jpg"
    },
    {
     "id": "9784041170373",
@@ -176,7 +176,7 @@
     "volume": 11,
     "label": "ドラゴンコミックスエイジ",
     "url": "https://www.amazon.co.jp/dp/404076756X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41JpIfbZEoL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51iZuOf7sQL._SL500_.jpg"
    },
    {
     "id": "9784040767161",
@@ -184,7 +184,7 @@
     "volume": 4,
     "label": "ドラゴンコミックスエイジ",
     "url": "https://www.amazon.co.jp/dp/4040767160?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41JpIfbZEoL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51bLhdpWG2L._SL500_.jpg"
    },
    {
     "id": "9784041181829",
@@ -216,7 +216,7 @@
     "volume": 2,
     "label": "ドラゴンコミックスエイジ",
     "url": "https://www.amazon.co.jp/dp/4040767136?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41JpIfbZEoL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/510E-q97jTL._SL500_.jpg"
    },
    {
     "id": "9784049722567",
@@ -232,7 +232,7 @@
     "volume": 1,
     "label": "ドラゴンコミックスエイジ",
     "url": "https://www.amazon.co.jp/dp/404076689X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41JpIfbZEoL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51sYPnK3boL._SL500_.jpg"
    },
    {
     "id": "9784049525755",
@@ -264,7 +264,7 @@
     "volume": 2,
     "label": "ドラゴンコミックスエイジ",
     "url": "https://www.amazon.co.jp/dp/4040767128?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41JpIfbZEoL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51hPBRi4TNL._SL500_.jpg"
    },
    {
     "id": "9784040766409",
@@ -272,7 +272,7 @@
     "volume": 1,
     "label": "ドラゴンコミックスエイジ",
     "url": "https://www.amazon.co.jp/dp/4040766407?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41JpIfbZEoL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51YPszlz5rL._SL500_.jpg"
    },
    {
     "id": "9784049212358",
@@ -382,7 +382,7 @@
     "id": "9784098736850",
     "title": "おとなの初恋 8巻",
     "volume": 8,
-    "label": "",
+    "label": "フラワーコミックス α",
     "url": "https://www.amazon.co.jp/dp/4098736853?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -390,7 +390,7 @@
     "id": "9784098737062",
     "title": "さようなら、エデン。 11巻",
     "volume": 11,
-    "label": "",
+    "label": "フラワーコミックス α",
     "url": "https://www.amazon.co.jp/dp/409873706X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -398,7 +398,7 @@
     "id": "9784098737130",
     "title": "スパダリ王子様の狂い愛 3巻",
     "volume": 3,
-    "label": "",
+    "label": "フラワーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098737132?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51-OouRyEYL._SL500_.jpg"
    },
@@ -406,7 +406,7 @@
     "id": "9784098550647",
     "title": "君と花火と約束と@comic 2巻",
     "volume": 2,
-    "label": "",
+    "label": "サンデーうぇぶり",
     "url": "https://www.amazon.co.jp/dp/4098550644?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -414,7 +414,7 @@
     "id": "9784098737079",
     "title": "拗らせ御曹司は懐かない 2巻",
     "volume": 2,
-    "label": "",
+    "label": "フラワーコミックス α",
     "url": "https://www.amazon.co.jp/dp/4098737078?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -422,7 +422,7 @@
     "id": "9784098737161",
     "title": "終の花嫁 4巻",
     "volume": 4,
-    "label": "",
+    "label": "flowers コミックス",
     "url": "https://www.amazon.co.jp/dp/4098737167?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -438,7 +438,7 @@
     "id": "9784098737048",
     "title": "舞台裏のヒロイン 1巻",
     "volume": 1,
-    "label": "",
+    "label": "フラワーコミックス α",
     "url": "https://www.amazon.co.jp/dp/4098737043?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -446,7 +446,7 @@
     "id": "9784098737055",
     "title": "花城院家の嫁取り 2巻",
     "volume": 2,
-    "label": "",
+    "label": "フラワーコミックス α",
     "url": "https://www.amazon.co.jp/dp/4098737051?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    }
