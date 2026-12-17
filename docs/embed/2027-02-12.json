@@ -3,6 +3,14 @@
  "publishers": {
   "小学館": [
    {
+    "id": "9784098551439",
+    "title": "これ描いて死ね 11巻",
+    "volume": 11,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
     "id": "9784098551255",
     "title": "ただいま待機中につき 3巻",
     "volume": 3,
@@ -73,6 +81,14 @@
     "label": "",
     "url": null,
     "image": null
+   },
+   {
+    "id": "9784098551293",
+    "title": "異世界リーマン 3巻",
+    "volume": 3,
+    "label": "",
+    "url": null,
+    "image": null
    }
   ],
   "講談社": [
@@ -114,6 +130,14 @@
     "volume": 3,
     "label": "講談社キャラクターズA",
     "url": "https://www.amazon.co.jp/dp/4065466687?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065466742",
+    "title": "不慣れな恋にいいねして! 1巻",
+    "volume": 1,
+    "label": "講談社コミックス別冊フレンド",
+    "url": "https://www.amazon.co.jp/dp/4065466741?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": null
    },
    {

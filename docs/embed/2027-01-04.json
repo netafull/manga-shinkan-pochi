@@ -164,7 +164,7 @@
     "volume": 16,
     "label": "ヤンマガKCスペシャル",
     "url": "https://www.amazon.co.jp/dp/4065465176?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61M6zWX2NeL._SL500_.jpg"
    },
    {
     "id": "9784065465158",
@@ -206,7 +206,7 @@
     "volume": 5,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088853288?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51+j83xRgJL._SL500_.jpg"
    },
    {
     "id": "9784088854106",
@@ -246,7 +246,7 @@
     "volume": 1,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088853296?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51KeqVQbEYL._SL500_.jpg"
    },
    {
     "id": "9784088853093",
@@ -374,7 +374,7 @@
     "volume": null,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088852443?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51ywtBTgasL._SL500_.jpg"
    },
    {
     "id": "9784088853260",

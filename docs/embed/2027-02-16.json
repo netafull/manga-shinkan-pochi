@@ -1,0 +1,55 @@
+{
+ "date": "2027-02-16",
+ "publishers": {
+  "秋田書店": [
+   {
+    "id": "9784253022712",
+    "title": "くちびるに嘘の上塗り",
+    "volume": null,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022101",
+    "title": "なんぼの食卓 2巻",
+    "volume": 2,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022699",
+    "title": "刀剣乱舞 あうとどあ異聞 刀剣野営 5巻",
+    "volume": 5,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022675",
+    "title": "海老は鯛を泳がせる 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022729",
+    "title": "画媚 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022705",
+    "title": "鬼に拾われた花嫁 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ]
+ }
+}

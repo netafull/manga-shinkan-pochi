@@ -16,7 +16,7 @@
     "volume": 10,
     "label": "ヤンマガKCスペシャル",
     "url": "https://www.amazon.co.jp/dp/4065464870?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61cu7ruIxZL._SL500_.jpg"
    },
    {
     "id": "9784065465196",
@@ -24,7 +24,7 @@
     "volume": 19,
     "label": "ヤンマガKCスペシャル",
     "url": "https://www.amazon.co.jp/dp/4065465192?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/71F2nDPOTEL._SL500_.jpg"
    },
    {
     "id": "9784065464960",
@@ -32,7 +32,7 @@
     "volume": 3,
     "label": "ヤンマガKCスペシャル",
     "url": "https://www.amazon.co.jp/dp/406546496X?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/610ASRCH8dL._SL500_.jpg"
    },
    {
     "id": "9784065464885",
@@ -40,7 +40,7 @@
     "volume": 9,
     "label": "ヤンマガKCスペシャル",
     "url": "https://www.amazon.co.jp/dp/4065464889?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61g8Onm3R0L._SL500_.jpg"
    },
    {
     "id": "9784065465202",
@@ -48,7 +48,7 @@
     "volume": 39,
     "label": "ヤンマガKCスペシャル",
     "url": "https://www.amazon.co.jp/dp/4065465206?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61eg9LSOikL._SL500_.jpg"
    },
    {
     "id": "9784065464854",
@@ -56,7 +56,7 @@
     "volume": 9,
     "label": "ヤンマガKCスペシャル",
     "url": "https://www.amazon.co.jp/dp/4065464854?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/611AiT5OBSL._SL500_.jpg"
    },
    {
     "id": "9784065453223",
@@ -72,7 +72,7 @@
     "volume": 57,
     "label": "ヤンマガKCスペシャル",
     "url": "https://www.amazon.co.jp/dp/4065464757?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61h2WXo3k7L._SL500_.jpg"
    },
    {
     "id": "9784065470381",
@@ -80,7 +80,7 @@
     "volume": 1,
     "label": "KCデラックス",
     "url": "https://www.amazon.co.jp/dp/4065470382?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61uHJ-ESTvL._SL500_.jpg"
    },
    {
     "id": "9784065470312",
@@ -88,7 +88,7 @@
     "volume": 2,
     "label": "KCデラックス",
     "url": "https://www.amazon.co.jp/dp/4065470315?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61v1jW2bHVL._SL500_.jpg"
    },
    {
     "id": "9784065470329",
@@ -104,7 +104,7 @@
     "volume": 4,
     "label": "ヤンマガKCスペシャル",
     "url": "https://www.amazon.co.jp/dp/4065464919?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61AhNEFiPEL._SL500_.jpg"
    },
    {
     "id": "9784065462317",
@@ -128,7 +128,7 @@
     "volume": 22,
     "label": "ヤンマガKCスペシャル",
     "url": "https://www.amazon.co.jp/dp/4065465184?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61gN02BrkWL._SL500_.jpg"
    },
    {
     "id": "9784065462782",
@@ -144,7 +144,7 @@
     "volume": 2,
     "label": "ヤンマガKCスペシャル",
     "url": "https://www.amazon.co.jp/dp/4065464927?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/613juK6-1lL._SL500_.jpg"
    },
    {
     "id": "9784065464861",
@@ -152,7 +152,7 @@
     "volume": 20,
     "label": "ヤンマガKCスペシャル",
     "url": "https://www.amazon.co.jp/dp/4065464862?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61nVlG33ibL._SL500_.jpg"
    }
   ]
  }
