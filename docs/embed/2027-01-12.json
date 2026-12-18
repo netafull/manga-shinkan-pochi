@@ -138,7 +138,7 @@
     "id": "9784098550975",
     "title": "MAD BOY 1巻",
     "volume": 1,
-    "label": "",
+    "label": "マンガワンコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550970?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -146,7 +146,7 @@
     "id": "9784098551163",
     "title": "かくて謀反の冬は去り 2巻",
     "volume": 2,
-    "label": "",
+    "label": "マンガワンコミックス",
     "url": "https://www.amazon.co.jp/dp/4098551160?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
@@ -180,13 +180,13 @@
     "volume": 9,
     "label": "サンデーうぇぶり",
     "url": "https://www.amazon.co.jp/dp/4098550814?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51RfsUiuEeL._SL500_.jpg"
    },
    {
     "id": "9784098550807",
     "title": "ジャイアントお嬢様 15巻",
     "volume": 15,
-    "label": "",
+    "label": "サンデーうぇぶり",
     "url": "https://www.amazon.co.jp/dp/4098550806?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51BqREyTgIL._SL500_.jpg"
    },
