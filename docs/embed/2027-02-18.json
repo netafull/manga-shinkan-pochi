@@ -1,0 +1,469 @@
+{
+ "date": "2027-02-18",
+ "publishers": {
+  "小学館": [
+   {
+    "id": "9784091582614",
+    "title": "メイド&ロイドはお嬢様のお役に立ちたい! 2巻",
+    "volume": 2,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784098551316",
+    "title": "水月の恋人 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784098551651",
+    "title": "終の退魔師 エンダーガイスター 29巻",
+    "volume": 29,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784098551620",
+    "title": "魔界天領 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
+  "秋田書店": [
+   {
+    "id": "9784253022743",
+    "title": "DEAD Tube 〜デッドチューブ〜 30巻",
+    "volume": 30,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022293",
+    "title": "WORST外伝 グリコ 41巻",
+    "volume": 41,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022644",
+    "title": "WORST外伝 サブロクサンタ 名もなきカラスたち 15巻",
+    "volume": 15,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022637",
+    "title": "WORST外伝 ゼットン先生 20巻",
+    "volume": 20,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022781",
+    "title": "すりこみっ! 5巻",
+    "volume": 5,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253021722",
+    "title": "カンテラ 〜訪問精神科医 由留木照のカルテ〜 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022774",
+    "title": "センセ。 18巻",
+    "volume": 18,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022255",
+    "title": "ダストランド 3巻",
+    "volume": 3,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022811",
+    "title": "チチチチ 10巻",
+    "volume": 10,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022736",
+    "title": "ニンジャスレイヤー キョート・ヘル・オン・アース 21巻",
+    "volume": 21,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022828",
+    "title": "ラーメン大好き小泉さん 17巻",
+    "volume": 17,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022804",
+    "title": "人狼機ウィンヴルガ ―叛逆篇― 6巻",
+    "volume": 6,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253021616",
+    "title": "凍牌 コールドガール 14巻",
+    "volume": 14,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022798",
+    "title": "地政学ボーイズ 〜国がサラリーマンになって働く会社〜 10巻",
+    "volume": 10,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022750",
+    "title": "父と母を亡くし富山の山小屋で働く話 3巻",
+    "volume": 3,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784253022170",
+    "title": "若気の至りまくり、夏。 10巻",
+    "volume": 10,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
+  "講談社": [
+   {
+    "id": "9784065471111",
+    "title": "フィフス-REBOOT 1巻",
+    "volume": 1,
+    "label": "ヤンマガKCスペシャル",
+    "url": "https://www.amazon.co.jp/dp/4065471117?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51LoYvsgbpL._SL500_.jpg"
+   },
+   {
+    "id": "9784065459560",
+    "title": "全裸刑事チャーリー 1巻",
+    "volume": 1,
+    "label": "ヤンマガKCスペシャル",
+    "url": "https://www.amazon.co.jp/dp/4065459567?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/41-JekQhemL._SL500_.jpg"
+   },
+   {
+    "id": "9784065468074",
+    "title": "聖なる乙女と秘めごとを 15巻",
+    "volume": 15,
+    "label": "ヤンマガKCスペシャル",
+    "url": "https://www.amazon.co.jp/dp/4065468078?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   }
+  ],
+  "集英社": [
+   {
+    "id": "9784088945309",
+    "title": "いとこのお姉ちゃんに甘えちゃう? 7巻",
+    "volume": 7,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945301?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945163",
+    "title": "これってハラスメントですか? 6巻",
+    "volume": 6,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945166?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945323",
+    "title": "やる気なんかありません 2巻",
+    "volume": 2,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945328?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945088",
+    "title": "イリオス 15巻",
+    "volume": 15,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945085?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945248",
+    "title": "ウマ娘 プリティーダービー スターブロッサム 8巻",
+    "volume": 8,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945247?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945095",
+    "title": "エニグマティカ 4巻",
+    "volume": 4,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945093?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945156",
+    "title": "カモのネギには毒がある 16巻",
+    "volume": 16,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945158?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088944906",
+    "title": "ギルド追放された雑用係の下剋上 9巻",
+    "volume": 9,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088944909?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088946023",
+    "title": "ココハ家族ガキエル町 4巻",
+    "volume": 4,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088946022?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784087930146",
+    "title": "ゴールデンボーイ・ガクラン仁義 本宮ひろ志漫画大全集014",
+    "volume": null,
+    "label": "",
+    "url": "https://www.amazon.co.jp/dp/4087930149?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088944647",
+    "title": "シュガーハイに放課後 1巻",
+    "volume": 1,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/408894464X?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945316",
+    "title": "ハイこちら解奇部です 3巻",
+    "volume": 3,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/408894531X?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088944746",
+    "title": "モンキーハンティング 2巻",
+    "volume": 2,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088944747?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945057",
+    "title": "万年を生きる平和主義ヴァンパイア、いつの間にか世界最強に 2巻",
+    "volume": 2,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945050?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945262",
+    "title": "俺だけ不遇スキルの異世界召喚叛逆記 21巻",
+    "volume": 21,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945263?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784087930313",
+    "title": "俺の空 4巻",
+    "volume": 4,
+    "label": "",
+    "url": "https://www.amazon.co.jp/dp/4087930319?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945347",
+    "title": "只野工業高校の日常 16巻",
+    "volume": 16,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945344?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945705",
+    "title": "商人令嬢アニエス 3巻",
+    "volume": 3,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945700?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945217",
+    "title": "太陽の王国っ! 2巻",
+    "volume": 2,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945212?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945231",
+    "title": "夫婦のヒケツは晩酌です 5巻",
+    "volume": 5,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945239?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945330",
+    "title": "岩元先輩ノ推薦 16巻",
+    "volume": 16,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945336?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088944944",
+    "title": "幼馴染彼女のモラハラがひどいんで絶縁宣言してやった 7巻",
+    "volume": 7,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088944941?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088943886",
+    "title": "月刊トリレンマ 4巻",
+    "volume": 4,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088943880?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945064",
+    "title": "未プレイの乙女ゲームに転生した平凡令嬢は聖なる刺繍の糸を刺す 4巻",
+    "volume": 4,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945069?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088944876",
+    "title": "森野さんだるがらむ 1巻",
+    "volume": 1,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088944879?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945170",
+    "title": "機動戦士ガンダム ラストホライズン 8巻",
+    "volume": 8,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945174?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945286",
+    "title": "皇帝の孫に転生する皇帝 9巻",
+    "volume": 9,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/408894528X?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945187",
+    "title": "私と相性良い人、いませんか? 4巻",
+    "volume": 4,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945182?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945149",
+    "title": "私のこと好きじゃなかったのかよ!? 3巻",
+    "volume": 3,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/408894514X?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088943909",
+    "title": "聖女聖戦 ―大罪勇者と思い出の魔女― 1巻",
+    "volume": 1,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088943902?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945354",
+    "title": "転生アラサー女子の異世改活 5巻",
+    "volume": 5,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945352?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088944227",
+    "title": "転生ゴブリンだけど質問ある? 17巻",
+    "volume": 17,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088944224?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088944579",
+    "title": "都市伝説解体センター Parallel File 4巻",
+    "volume": 4,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088944577?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945224",
+    "title": "釣って食べたいギャル澤さん 8巻",
+    "volume": 8,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945220?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   }
+  ]
+ }
+}
