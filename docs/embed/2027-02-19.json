@@ -1,0 +1,49 @@
+{
+ "date": "2027-02-19",
+ "publishers": {
+  "コアミックス": [
+   {
+    "id": "9784867209684",
+    "title": "くじらの料理人 4巻",
+    "volume": 4,
+    "label": "ゼノンコミックス",
+    "url": "https://www.amazon.co.jp/dp/4867209686?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784867209660",
+    "title": "リーガルドック 医療弁護士アラタの証明 2巻",
+    "volume": 2,
+    "label": "ゼノンコミックス",
+    "url": "https://www.amazon.co.jp/dp/486720966X?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784867209707",
+    "title": "ワカコ酒 28巻",
+    "volume": 28,
+    "label": "ゼノンコミックス",
+    "url": "https://www.amazon.co.jp/dp/4867209708?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784867209691",
+    "title": "今日からCITY HUNTER 19巻",
+    "volume": 19,
+    "label": "ゼノンコミックス",
+    "url": "https://www.amazon.co.jp/dp/4867209694?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   }
+  ],
+  "講談社": [
+   {
+    "id": "9784065467596",
+    "title": "カフネのレシピ せつなと薫子の料理",
+    "volume": null,
+    "label": "",
+    "url": "https://www.amazon.co.jp/dp/4065467594?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51aB-+6lbHL._SL500_.jpg"
+   }
+  ]
+ }
+}
