@@ -33,6 +33,14 @@
     "label": "",
     "url": null,
     "image": null
+   },
+   {
+    "id": "9784098551521",
+    "title": "麗の世界で有栖川 12巻",
+    "volume": 12,
+    "label": "",
+    "url": null,
+    "image": null
    }
   ],
   "秋田書店": [
@@ -286,6 +294,14 @@
     "volume": 24,
     "label": "ヤングジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088945115?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784088945125",
+    "title": "テラフォーマーズ 25巻",
+    "volume": 25,
+    "label": "ヤングジャンプコミックス",
+    "url": "https://www.amazon.co.jp/dp/4088945123?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": null
    },
    {

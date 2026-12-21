@@ -3,6 +3,14 @@
  "publishers": {
   "小学館": [
    {
+    "id": "9784098551279",
+    "title": "GREEN BOY 2巻",
+    "volume": 2,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
     "id": "9784098551439",
     "title": "これ描いて死ね 11巻",
     "volume": 11,
@@ -27,6 +35,14 @@
     "image": null
    },
    {
+    "id": "9784098642953",
+    "title": "ほしのさんちは日々是漫画 2巻",
+    "volume": 2,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
     "id": "9784098551132",
     "title": "ブルーウルスス 4巻",
     "volume": 4,
@@ -38,6 +54,22 @@
     "id": "9784098551330",
     "title": "モルタ伯爵の朝ふかし 1巻",
     "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784098642939",
+    "title": "南緯六〇度線の約束 8巻",
+    "volume": 8,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784098551262",
+    "title": "及第点でも青春を! 2巻",
+    "volume": 2,
     "label": "",
     "url": null,
     "image": null

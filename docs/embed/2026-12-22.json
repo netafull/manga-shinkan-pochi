@@ -69,36 +69,36 @@
   ],
   "スクウェア・エニックス": [
    {
-    "id": "sqex:20261222-cca61c00",
+    "id": "9784301009702",
     "title": "える先生と編集くん 1巻",
     "volume": 1,
     "label": "ガンガンJOKER",
-    "url": null,
-    "image": null
+    "url": "https://www.amazon.co.jp/dp/4301009701?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51JnVVF981L._SL500_.jpg"
    },
    {
-    "id": "sqex:20261222-a29df797",
+    "id": "9784301009689",
     "title": "ブラトデア 9巻",
     "volume": 9,
     "label": "ガンガンJOKER",
-    "url": null,
-    "image": null
+    "url": "https://www.amazon.co.jp/dp/430100968X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51UMRKoBNUL._SL500_.jpg"
    },
    {
-    "id": "sqex:20261222-c4d4c39a",
+    "id": "9784301009726",
     "title": "今日なに着てこ 1巻",
     "volume": 1,
     "label": "ガンガンpixiv",
-    "url": null,
-    "image": null
+    "url": "https://www.amazon.co.jp/dp/4301009728?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51NADCH7JpL._SL500_.jpg"
    },
    {
-    "id": "sqex:20261222-ab8ead5e",
+    "id": "9784301009719",
     "title": "席替えしたら陽キャに囲まれた話。 2巻",
     "volume": 2,
     "label": "ガンガンpixiv",
-    "url": null,
-    "image": null
+    "url": "https://www.amazon.co.jp/dp/430100971X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51Trzsm+nSL._SL500_.jpg"
    }
   ],
   "講談社": [
@@ -108,7 +108,7 @@
     "volume": 2,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/4065461138?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51JBk9WDA6L._SL500_.jpg"
    },
    {
     "id": "9784065459393",
@@ -116,7 +116,7 @@
     "volume": 14,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/4065459397?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61rygxvp3HL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51cdPrVE++L._SL500_.jpg"
    },
    {
     "id": "9784065467466",
@@ -124,7 +124,7 @@
     "volume": 1,
     "label": "KCデラックス",
     "url": "https://www.amazon.co.jp/dp/4065467462?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61p5jMuPsEL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51D+a5F+DlL._SL500_.jpg"
    },
    {
     "id": "9784065463055",
@@ -132,7 +132,7 @@
     "volume": 2,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/406546305X?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61iw0tSoQLL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/41emW0P0PVL._SL500_.jpg"
    },
    {
     "id": "9784065456958",
@@ -140,7 +140,7 @@
     "volume": 13,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/4065456959?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61zWMPKjuXL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51QDG1-y7eL._SL500_.jpg"
    },
    {
     "id": "9784065462447",
@@ -148,7 +148,7 @@
     "volume": 13,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/4065462444?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/613Zary1kzL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51HvAmjjauL._SL500_.jpg"
    },
    {
     "id": "9784065459362",
@@ -156,7 +156,7 @@
     "volume": 4,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/4065459362?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61wvjiFj9eL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51Ush6R29XL._SL500_.jpg"
    },
    {
     "id": "9784065463246",
@@ -164,7 +164,7 @@
     "volume": null,
     "label": "講談社プラチナコミックス",
     "url": "https://www.amazon.co.jp/dp/4065463246?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51hFjY9U-EL._SL500_.jpg"
    },
    {
     "id": "9784065461242",
@@ -172,7 +172,7 @@
     "volume": 12,
     "label": "アフタヌーンKC",
     "url": "https://www.amazon.co.jp/dp/4065461243?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61FB0VSnAbL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51h6lCkiDHL._SL500_.jpg"
    },
    {
     "id": "9784065459911",
@@ -180,7 +180,7 @@
     "volume": 5,
     "label": "アフタヌーンKC",
     "url": "https://www.amazon.co.jp/dp/4065459915?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/71E2gmzzD4L._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51YCBTBOD0L._SL500_.jpg"
    },
    {
     "id": "9784065461471",
@@ -188,7 +188,7 @@
     "volume": 8,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/4065461472?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61lgSxetasL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51bEn7LM-0L._SL500_.jpg"
    },
    {
     "id": "9784065462508",
@@ -196,7 +196,7 @@
     "volume": 4,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/4065462509?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/614bPbukGoL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51vXfVBE1rL._SL500_.jpg"
    },
    {
     "id": "9784065460474",
@@ -204,7 +204,7 @@
     "volume": 13,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/4065460476?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/618-Sn2++4L._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51-2o6Nh50L._SL500_.jpg"
    },
    {
     "id": "9784065459430",
@@ -212,7 +212,7 @@
     "volume": 51,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/4065459435?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61JSyhgAg-L._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/5153S-bF+iL._SL500_.jpg"
    },
    {
     "id": "9784065460436",
@@ -220,7 +220,7 @@
     "volume": 20,
     "label": "アフタヌーンKC",
     "url": "https://www.amazon.co.jp/dp/4065460433?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/6167SK2HALL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/512U1m0cEPL._SL500_.jpg"
    },
    {
     "id": "9784065460979",
@@ -228,7 +228,7 @@
     "volume": 11,
     "label": "アフタヌーンKC",
     "url": "https://www.amazon.co.jp/dp/4065460972?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61tEh002B5L._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51YJRuIRodL._SL500_.jpg"
    },
    {
     "id": "9784065462461",
@@ -236,7 +236,7 @@
     "volume": 21,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/4065462460?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61nrFUlztoL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51CfPONV5ZL._SL500_.jpg"
    },
    {
     "id": "9784065463079",
@@ -244,7 +244,7 @@
     "volume": 2,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/4065463076?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61G1iF6dP8L._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51cQgrczcDL._SL500_.jpg"
    },
    {
     "id": "9784065463253",
@@ -252,7 +252,7 @@
     "volume": 4,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/4065463254?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61mSWdIjWDL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/511K1Tm3vhL._SL500_.jpg"
    },
    {
     "id": "9784065461747",
@@ -260,7 +260,7 @@
     "volume": 14,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/406546174X?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61P0PY7fwsL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51tMUl1MxaL._SL500_.jpg"
    },
    {
     "id": "9784065461730",
@@ -276,7 +276,7 @@
     "volume": 15,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/4065461669?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61Ab5734X3L._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/514zdnW168L._SL500_.jpg"
    },
    {
     "id": "9784065463062",
@@ -284,7 +284,7 @@
     "volume": 7,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/4065463068?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61iNkBrWbAL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51j3lldz2tL._SL500_.jpg"
    },
    {
     "id": "9784065461594",
@@ -292,7 +292,7 @@
     "volume": 4,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/4065461596?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61bIl0eN-lL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51DL6i9sz9L._SL500_.jpg"
    },
    {
     "id": "9784065456965",
@@ -300,7 +300,7 @@
     "volume": 26,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/4065456967?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61Ahwh-hP7L._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51EkCnjPt5L._SL500_.jpg"
    },
    {
     "id": "9784065453124",
@@ -308,7 +308,7 @@
     "volume": 4,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/4065453127?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61mtAJvgQtL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/41KhKQiS-gL._SL500_.jpg"
    },
    {
     "id": "9784065462768",
@@ -316,7 +316,7 @@
     "volume": 12,
     "label": "モーニングKC",
     "url": "https://www.amazon.co.jp/dp/4065462762?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61JwZU3xk9L._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51lBH1mGXeL._SL500_.jpg"
    }
   ]
  }

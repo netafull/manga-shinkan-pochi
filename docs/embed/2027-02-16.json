@@ -50,6 +50,16 @@
     "url": null,
     "image": null
    }
+  ],
+  "講談社": [
+   {
+    "id": "9784065470817",
+    "title": "文庫版 賭博黙示録カイジ 9巻",
+    "volume": 9,
+    "label": "講談社文庫",
+    "url": "https://www.amazon.co.jp/dp/4065470811?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   }
   ]
  }
 }
