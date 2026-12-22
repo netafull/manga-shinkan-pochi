@@ -88,7 +88,7 @@
     "volume": 1,
     "label": "BRIDGE COMICS",
     "url": "https://www.amazon.co.jp/dp/4046610034?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51YVcNuAqRL._SL500_.jpg"
    },
    {
     "id": "9784041181065",
@@ -340,7 +340,7 @@
     "volume": 7,
     "label": "BLADEコミックス",
     "url": "https://www.amazon.co.jp/dp/4800018617?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41-HAW03bkL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51i-bV1BmAL._SL500_.jpg"
    },
    {
     "id": "9784800018601",
@@ -348,7 +348,7 @@
     "volume": 10,
     "label": "BLADEコミックス",
     "url": "https://www.amazon.co.jp/dp/4800018609?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41-HAW03bkL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51mz5ChurtL._SL500_.jpg"
    }
   ],
   "双葉社": [
@@ -384,7 +384,7 @@
     "volume": 8,
     "label": "フラワーコミックス α",
     "url": "https://www.amazon.co.jp/dp/4098736853?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/41pmBHYaecL._SL500_.jpg"
    },
    {
     "id": "9784098737062",
@@ -448,7 +448,7 @@
     "volume": 2,
     "label": "フラワーコミックス α",
     "url": "https://www.amazon.co.jp/dp/4098737051?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51dMawDXdiL._SL500_.jpg"
    }
   ],
   "竹書房": [

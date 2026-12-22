@@ -1,6 +1,40 @@
 {
  "date": "2027-01-18",
  "publishers": {
+  "一迅社": [
+   {
+    "id": "9784825102408",
+    "title": "ぜんぶ壊して地獄で愛して 7巻",
+    "volume": 7,
+    "label": "百合姫コミックス",
+    "url": "https://www.amazon.co.jp/dp/4825102409?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784825102873",
+    "title": "バリキャリJKモネ先輩 1巻",
+    "volume": 1,
+    "label": "百合姫コミックス",
+    "url": "https://www.amazon.co.jp/dp/4825102875?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784825102767",
+    "title": "今日はカノジョがいないから 8巻",
+    "volume": 8,
+    "label": "百合姫コミックス",
+    "url": "https://www.amazon.co.jp/dp/482510276X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784825102880",
+    "title": "神は私を撮りたいって言ってます! 1巻",
+    "volume": 1,
+    "label": "百合姫コミックス",
+    "url": "https://www.amazon.co.jp/dp/4825102883?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   }
+  ],
   "小学館": [
    {
     "id": "9784098550883",
@@ -40,7 +74,7 @@
     "volume": null,
     "label": "",
     "url": "https://www.amazon.co.jp/dp/4094533214?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51tF43kUrfL._SL500_.jpg"
    },
    {
     "id": "9784098550777",
@@ -88,7 +122,7 @@
     "volume": null,
     "label": "",
     "url": "https://www.amazon.co.jp/dp/409461205X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51zNBh+PgqL._SL500_.jpg"
    }
   ]
  }
