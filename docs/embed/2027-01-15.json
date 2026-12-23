@@ -350,7 +350,7 @@
     "volume": 1,
     "label": "モンスターコミックス",
     "url": "https://www.amazon.co.jp/dp/4575425885?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51BNKIze-qL._SL500_.jpg"
    },
    {
     "id": "9784575425918",
@@ -358,7 +358,7 @@
     "volume": 11,
     "label": "モンスターコミックス",
     "url": "https://www.amazon.co.jp/dp/4575425915?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/512zAbrGh4L._SL500_.jpg"
    },
    {
     "id": "9784575425895",
@@ -366,7 +366,7 @@
     "volume": 3,
     "label": "モンスターコミックス",
     "url": "https://www.amazon.co.jp/dp/4575425893?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/514Ex-4eNyL._SL500_.jpg"
    },
    {
     "id": "9784575425901",
@@ -374,7 +374,7 @@
     "volume": 7,
     "label": "モンスターコミックス",
     "url": "https://www.amazon.co.jp/dp/4575425907?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51O6u6+qpGL._SL500_.jpg"
    },
    {
     "id": "9784575425673",
@@ -382,7 +382,7 @@
     "volume": 2,
     "label": "モンスターコミックス",
     "url": "https://www.amazon.co.jp/dp/4575425672?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51NBo3NMm7L._SL500_.jpg"
    },
    {
     "id": "9784575426076",
@@ -390,7 +390,7 @@
     "volume": 2,
     "label": "モンスターコミックス",
     "url": "https://www.amazon.co.jp/dp/4575426075?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51mL+1eYggL._SL500_.jpg"
    }
   ],
   "少年画報社": [
@@ -442,7 +442,7 @@
     "volume": 8,
     "label": "ボニータ・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253022073?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/41oLrlcBm9L._SL500_.jpg"
    },
    {
     "id": "9784253022095",
@@ -450,7 +450,7 @@
     "volume": 10,
     "label": "ボニータ・コミックス",
     "url": "https://www.amazon.co.jp/dp/425302209X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51jL1uPyQEL._SL500_.jpg"
    },
    {
     "id": "9784253021999",
@@ -466,7 +466,7 @@
     "volume": 6,
     "label": "ボニータ・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253022081?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/5138yMmoOuL._SL500_.jpg"
    },
    {
     "id": "9784253021753",
@@ -474,7 +474,7 @@
     "volume": 2,
     "label": "書籍扱いコミックス",
     "url": "https://www.amazon.co.jp/dp/4253021751?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51Qyc6CMpAL._SL500_.jpg"
    },
    {
     "id": "9784253022064",
@@ -482,7 +482,7 @@
     "volume": 4,
     "label": "ボニータ・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253022065?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51eUtHmJrLL._SL500_.jpg"
    },
    {
     "id": "9784253022040",
@@ -490,7 +490,7 @@
     "volume": 1,
     "label": "プリンセス・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253022049?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51kWGidu5LL._SL500_.jpg"
    },
    {
     "id": "9784253022002",
@@ -498,7 +498,7 @@
     "volume": 2,
     "label": "プリンセス・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253022006?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51lF1YTXW3L._SL500_.jpg"
    },
    {
     "id": "9784253022033",
@@ -506,7 +506,7 @@
     "volume": 4,
     "label": "プリンセス・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253022030?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51SX5GKvRPL._SL500_.jpg"
    },
    {
     "id": "9784253022057",
@@ -514,7 +514,7 @@
     "volume": 3,
     "label": "プリンセス・コミックス プチプリ",
     "url": "https://www.amazon.co.jp/dp/4253022057?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51l8kVZboWL._SL500_.jpg"
    },
    {
     "id": "9784253022026",
@@ -522,7 +522,7 @@
     "volume": 13,
     "label": "プリンセス・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253022022?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51RD0BW6sHL._SL500_.jpg"
    },
    {
     "id": "9784253022118",
@@ -530,7 +530,7 @@
     "volume": 4,
     "label": "ボニータ・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253022111?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51gPR7aMdFL._SL500_.jpg"
    },
    {
     "id": "9784253022019",
@@ -538,7 +538,7 @@
     "volume": 1,
     "label": "プリンセス・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253022014?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51noJojy7eL._SL500_.jpg"
    }
   ],
   "竹書房": [

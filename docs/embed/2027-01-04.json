@@ -182,15 +182,15 @@
     "volume": 2,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088853172?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/515h0k1UzwL._SL500_.jpg"
    },
    {
     "id": "9784088853185",
     "title": "SAKAMOTO DAYS 30巻",
     "volume": 30,
     "label": "ジャンプコミックス",
-    "url": "https://www.amazon.co.jp/dp/4088853180?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "url": "https://www.amazon.co.jp/dp/4088853180?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/5168Rp4BEbL._SL500_.jpg"
    },
    {
     "id": "9784088853031",
@@ -206,31 +206,31 @@
     "volume": 5,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088853288?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51+j83xRgJL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51RbW8iHKcL._SL500_.jpg"
    },
    {
     "id": "9784088854106",
     "title": "WITCHRIV 5巻",
     "volume": 5,
     "label": "ジャンプコミックス",
-    "url": "https://www.amazon.co.jp/dp/4088854101?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "url": "https://www.amazon.co.jp/dp/4088854101?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/41ZdoBbbwTL._SL500_.jpg"
    },
    {
     "id": "9784088853208",
     "title": "さむわんへるつ 6巻",
     "volume": 6,
     "label": "ジャンプコミックス",
-    "url": "https://www.amazon.co.jp/dp/4088853202?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "url": "https://www.amazon.co.jp/dp/4088853202?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51VgDSRazAL._SL500_.jpg"
    },
    {
     "id": "9784088853055",
     "title": "ふつうの軽音部 13巻",
     "volume": 13,
     "label": "ジャンプコミックス",
-    "url": "https://www.amazon.co.jp/dp/4088853059?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "url": "https://www.amazon.co.jp/dp/4088853059?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51IbjxgvOqL._SL500_.jpg"
    },
    {
     "id": "9784088853246",
@@ -238,7 +238,7 @@
     "volume": 4,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088853245?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41DgHtqiZEL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/41aTk61bOGL._SL500_.jpg"
    },
    {
     "id": "9784088853291",
@@ -254,7 +254,7 @@
     "volume": 1,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088853091?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41pwQ2j+jlL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/41zQEY1RuHL._SL500_.jpg"
    },
    {
     "id": "9784088853819",
@@ -262,15 +262,15 @@
     "volume": 2,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088853814?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51onJOhUERL._SL500_.jpg"
    },
    {
     "id": "9784088853079",
     "title": "キン肉マン 95巻",
     "volume": 95,
     "label": "ジャンプコミックス",
-    "url": "https://www.amazon.co.jp/dp/4088853075?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "url": "https://www.amazon.co.jp/dp/4088853075?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51lNPAVWdRL._SL500_.jpg"
    },
    {
     "id": "9784088853307",
@@ -278,15 +278,15 @@
     "volume": 1,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/408885330X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/21LXWDSU4qL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51yo379ju6L._SL500_.jpg"
    },
    {
     "id": "9784088854151",
     "title": "ケントゥリア 11巻",
     "volume": 11,
     "label": "ジャンプコミックス",
-    "url": "https://www.amazon.co.jp/dp/4088854152?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "url": "https://www.amazon.co.jp/dp/4088854152?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/41j261Y6bIL._SL500_.jpg"
    },
    {
     "id": "9784088853796",
@@ -294,39 +294,39 @@
     "volume": 1,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088853792?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51WkTuvxTcL._SL500_.jpg"
    },
    {
     "id": "9784088854083",
     "title": "ダンダダン 27巻",
     "volume": 27,
     "label": "ジャンプコミックス",
-    "url": "https://www.amazon.co.jp/dp/408885408X?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "url": "https://www.amazon.co.jp/dp/408885408X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51Iq4xaQBJL._SL500_.jpg"
    },
    {
     "id": "9784088852737",
     "title": "ダークギャザリング 21巻",
     "volume": 21,
     "label": "ジャンプコミックス",
-    "url": "https://www.amazon.co.jp/dp/4088852737?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "url": "https://www.amazon.co.jp/dp/4088852737?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/41X6WUsDK1L._SL500_.jpg"
    },
    {
     "id": "9784088852874",
     "title": "ハイキュー!! キャラクターリミックス 絆 孤爪と黒尾 (ジャンプコミックス)",
     "volume": null,
     "label": "ジャンプコミックス",
-    "url": "https://www.amazon.co.jp/dp/4088852877?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "url": "https://www.amazon.co.jp/dp/4088852877?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51dYFd4WMfL._SL500_.jpg"
    },
    {
     "id": "9784088853437",
     "title": "ヒトナー 2巻",
     "volume": 2,
     "label": "ジャンプコミックス",
-    "url": "https://www.amazon.co.jp/dp/4088853431?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/31EZL6AKbmL._SL500_.jpg"
+    "url": "https://www.amazon.co.jp/dp/4088853431?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/316DUwp7iTL._SL500_.jpg"
    },
    {
     "id": "9784088854090",
@@ -341,8 +341,8 @@
     "title": "マリッジトキシン 20巻",
     "volume": 20,
     "label": "ジャンプコミックス",
-    "url": "https://www.amazon.co.jp/dp/4088853393?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51Q-I6hltZL._SL500_.jpg"
+    "url": "https://www.amazon.co.jp/dp/4088853393?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51qrJhIldmL._SL500_.jpg"
    },
    {
     "id": "9784088853727",
@@ -365,8 +365,8 @@
     "title": "僕とロボコ 29巻",
     "volume": 29,
     "label": "ジャンプコミックス",
-    "url": "https://www.amazon.co.jp/dp/4088853318?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "url": "https://www.amazon.co.jp/dp/4088853318?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51De3lDZTCL._SL500_.jpg"
    },
    {
     "id": "9784088852447",
@@ -374,7 +374,7 @@
     "volume": null,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088852443?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51ywtBTgasL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51+kpDRpc2L._SL500_.jpg"
    },
    {
     "id": "9784088853260",
@@ -382,15 +382,15 @@
     "volume": 2,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088853261?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/510FgNhL1jL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/510Y0-05E-L._SL500_.jpg"
    },
    {
     "id": "9784088853062",
     "title": "忘却バッテリー 25巻",
     "volume": 25,
     "label": "ジャンプコミックス",
-    "url": "https://www.amazon.co.jp/dp/4088853067?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "url": "https://www.amazon.co.jp/dp/4088853067?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51eL+ypP2oL._SL500_.jpg"
    },
    {
     "id": "9784088853215",
@@ -398,7 +398,7 @@
     "volume": 11,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088853210?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51QnHFg8eGL._SL500_.jpg"
    },
    {
     "id": "9784088853369",
@@ -414,15 +414,15 @@
     "volume": 1,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/4088853105?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51XDEybG2oL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51x5Jwg6k-L._SL500_.jpg"
    },
    {
     "id": "9784088853253",
     "title": "青の祓魔師 35巻",
     "volume": 35,
     "label": "ジャンプコミックス",
-    "url": "https://www.amazon.co.jp/dp/4088853253?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "url": "https://www.amazon.co.jp/dp/4088853253?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/41LR9n9pE+L._SL500_.jpg"
    },
    {
     "id": "9784088853758",
@@ -430,7 +430,7 @@
     "volume": 1,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/408885375X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51nMW64o9KL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51KwgQeyUrL._SL500_.jpg"
    },
    {
     "id": "9784088853277",
@@ -438,15 +438,15 @@
     "volume": 3,
     "label": "ジャンプコミックス",
     "url": "https://www.amazon.co.jp/dp/408885327X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/413LNxU1dWL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/417JKPH9UCL._SL500_.jpg"
    },
    {
     "id": "9784088853222",
     "title": "鵺の陰陽師 18巻",
     "volume": 18,
     "label": "ジャンプコミックス",
-    "url": "https://www.amazon.co.jp/dp/4088853229?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "url": "https://www.amazon.co.jp/dp/4088853229?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51zXpZQqphL._SL500_.jpg"
    }
   ]
  }

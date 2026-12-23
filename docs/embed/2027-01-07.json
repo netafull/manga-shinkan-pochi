@@ -248,7 +248,7 @@
     "volume": 20,
     "label": "バンチコミックス",
     "url": "https://www.amazon.co.jp/dp/4107730204?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/512k8h4cU+L._SL500_.jpg"
    },
    {
     "id": "9784107730190",
@@ -256,7 +256,7 @@
     "volume": 6,
     "label": "バンチコミックス",
     "url": "https://www.amazon.co.jp/dp/4107730190?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51Z90nhaq5L._SL500_.jpg"
    },
    {
     "id": "9784107730176",
@@ -264,7 +264,7 @@
     "volume": 3,
     "label": "バンチコミックス",
     "url": "https://www.amazon.co.jp/dp/4107730174?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51z6WmueT-L._SL500_.jpg"
    },
    {
     "id": "9784107730183",
@@ -272,7 +272,7 @@
     "volume": 4,
     "label": "バンチコミックス",
     "url": "https://www.amazon.co.jp/dp/4107730182?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51KUO2EMNTL._SL500_.jpg"
    },
    {
     "id": "9784107730152",
@@ -280,7 +280,7 @@
     "volume": 1,
     "label": "バンチコミックス",
     "url": "https://www.amazon.co.jp/dp/4107730158?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51IZqYUh1bL._SL500_.jpg"
    },
    {
     "id": "9784107730169",
@@ -288,7 +288,7 @@
     "volume": 2,
     "label": "バンチコミックス",
     "url": "https://www.amazon.co.jp/dp/4107730166?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/510-1daWI7L._SL500_.jpg"
    }
   ],
   "秋田書店": [
@@ -386,7 +386,7 @@
     "volume": 1,
     "label": "少年チャンピオン・コミックス",
     "url": "https://www.amazon.co.jp/dp/4253021875?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51YC6gphZXL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51qft+O4fOL._SL500_.jpg"
    },
    {
     "id": "9784253021838",
@@ -462,7 +462,7 @@
     "volume": 4,
     "label": "シリウスKC",
     "url": "https://www.amazon.co.jp/dp/4065464161?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/619ZJRn6scL._SL500_.jpg"
    },
    {
     "id": "9784065463949",
@@ -478,7 +478,7 @@
     "volume": 34,
     "label": "シリウスKC",
     "url": "https://www.amazon.co.jp/dp/4065464188?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61D4vhSqdlL._SL500_.jpg"
    },
    {
     "id": "9784065464410",
@@ -486,7 +486,7 @@
     "volume": 13,
     "label": "アフタヌーンKC",
     "url": "https://www.amazon.co.jp/dp/4065464412?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61iVb40w9mL._SL500_.jpg"
    },
    {
     "id": "9784065462744",
@@ -494,7 +494,7 @@
     "volume": 1,
     "label": "シリウスKC",
     "url": "https://www.amazon.co.jp/dp/4065462746?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61qUEUlBQOL._SL500_.jpg"
    },
    {
     "id": "9784065464519",
@@ -526,7 +526,7 @@
     "volume": 4,
     "label": "アフタヌーンKC",
     "url": "https://www.amazon.co.jp/dp/406546160X?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61Z-hyCQhYL._SL500_.jpg"
    },
    {
     "id": "9784065451250",
@@ -582,7 +582,7 @@
     "volume": 3,
     "label": "シリウスKC",
     "url": "https://www.amazon.co.jp/dp/4065464196?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61uYl67wqCL._SL500_.jpg"
    },
    {
     "id": "9784065464311",
@@ -622,7 +622,7 @@
     "volume": 3,
     "label": "シリウスKC",
     "url": "https://www.amazon.co.jp/dp/406546417X?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61PAiDg8nCL._SL500_.jpg"
    },
    {
     "id": "9784065464380",
@@ -646,7 +646,7 @@
     "volume": 15,
     "label": "シリウスKC",
     "url": "https://www.amazon.co.jp/dp/4065464358?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/71F8FWTRRwL._SL500_.jpg"
    },
    {
     "id": "9784065460306",
@@ -654,7 +654,7 @@
     "volume": 3,
     "label": "シリウスKC",
     "url": "https://www.amazon.co.jp/dp/4065460301?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61JYTkGPKQL._SL500_.jpg"
    },
    {
     "id": "9784065459768",
@@ -686,7 +686,7 @@
     "volume": 1,
     "label": "シリウスKC",
     "url": "https://www.amazon.co.jp/dp/4065464064?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61uZkLe65iL._SL500_.jpg"
    }
   ]
  }

@@ -654,7 +654,7 @@
     "volume": 4,
     "label": "フラワーコミックス",
     "url": "https://www.amazon.co.jp/dp/4098735695?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/41-2rvFMVkL._SL500_.jpg"
    },
    {
     "id": "9784098736492",
@@ -718,7 +718,7 @@
     "id": "9784253021692",
     "title": "「魔王倒したし帰るか」 1巻",
     "volume": 1,
-    "label": "ヤングチャンピオン・コミックス",
+    "label": "ヤングチャンピオンコミックス",
     "url": "https://www.amazon.co.jp/dp/4253021697?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/517anRv-eJL._SL500_.jpg"
    },
@@ -726,7 +726,7 @@
     "id": "9784253021654",
     "title": "信長公弟記 〜転生したら織田さんちの八男になりました〜 8巻",
     "volume": 8,
-    "label": "ヤングチャンピオン・コミックス",
+    "label": "ヤングチャンピオンコミックス",
     "url": "https://www.amazon.co.jp/dp/4253021654?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/91Ee6FpJBJL._SL500_.jpg"
    },
@@ -734,7 +734,7 @@
     "id": "9784253021685",
     "title": "最低ランクの冒険者、勇者少女を育てる 〜俺って数合わせのおっさんじゃなかったか?〜 3巻",
     "volume": 3,
-    "label": "ヤングチャンピオン・コミックス",
+    "label": "ヤングチャンピオンコミックス",
     "url": "https://www.amazon.co.jp/dp/4253021689?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51hH1FwtjXL._SL500_.jpg"
    },
@@ -742,7 +742,7 @@
     "id": "9784253021715",
     "title": "死に戻りの冷害王子が賢王と呼ばれるまで 〜導いたのは不器用な侯爵令嬢の祈りでした〜 2巻",
     "volume": 2,
-    "label": "ヤングチャンピオン・コミックス",
+    "label": "ヤングチャンピオンコミックス",
     "url": "https://www.amazon.co.jp/dp/4253021719?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/516wFEw-auL._SL500_.jpg"
    },
@@ -750,7 +750,7 @@
     "id": "9784253021678",
     "title": "氷結系こそ最強です! 〜小さくて可愛い師匠と結婚するために最強の魔術師を目指します〜 5巻",
     "volume": 5,
-    "label": "ヤングチャンピオン・コミックス",
+    "label": "ヤングチャンピオンコミックス",
     "url": "https://www.amazon.co.jp/dp/4253021670?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51IViaXuBHL._SL500_.jpg"
    },
@@ -758,7 +758,7 @@
     "id": "9784253021708",
     "title": "猫又黒兵衛 4巻",
     "volume": 4,
-    "label": "ヤングチャンピオン・コミックス",
+    "label": "ヤングチャンピオンコミックス",
     "url": "https://www.amazon.co.jp/dp/4253021700?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51yRqJMxE5L._SL500_.jpg"
    },
@@ -766,7 +766,7 @@
     "id": "9784253021661",
     "title": "限界OLさんは悪役令嬢さまに仕えたい 7巻",
     "volume": 7,
-    "label": "ヤングチャンピオン・コミックス",
+    "label": "ヤングチャンピオンコミックス",
     "url": "https://www.amazon.co.jp/dp/4253021662?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51RK1YttN6L._SL500_.jpg"
    }
