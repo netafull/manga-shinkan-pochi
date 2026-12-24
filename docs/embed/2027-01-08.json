@@ -168,7 +168,7 @@
     "volume": 1,
     "label": "角川コミックス・エース",
     "url": "https://www.amazon.co.jp/dp/4049724316?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41UUKvjMITL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51OkD3B1GPL._SL500_.jpg"
    },
    {
     "id": "9784040767567",
@@ -224,7 +224,7 @@
     "volume": 1,
     "label": "角川コミックス・エース",
     "url": "https://www.amazon.co.jp/dp/4049722569?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41UUKvjMITL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/519wvF3Uu3L._SL500_.jpg"
    },
    {
     "id": "9784040766898",
@@ -254,7 +254,7 @@
     "id": "9784049723625",
     "title": "鍋に弾丸を受けながら Transit 1巻",
     "volume": 1,
-    "label": "",
+    "label": "単行本コミックス",
     "url": "https://www.amazon.co.jp/dp/404972362X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51MAywpC90L._SL500_.jpg"
    },
@@ -379,26 +379,10 @@
   ],
   "小学館": [
    {
-    "id": "9784098736850",
-    "title": "おとなの初恋 8巻",
-    "volume": 8,
-    "label": "フラワーコミックス α",
-    "url": "https://www.amazon.co.jp/dp/4098736853?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/41pmBHYaecL._SL500_.jpg"
-   },
-   {
-    "id": "9784098737062",
-    "title": "さようなら、エデン。 11巻",
-    "volume": 11,
-    "label": "フラワーコミックス α",
-    "url": "https://www.amazon.co.jp/dp/409873706X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51VOTSwXtpL._SL500_.jpg"
-   },
-   {
     "id": "9784098737130",
     "title": "スパダリ王子様の狂い愛 3巻",
     "volume": 3,
-    "label": "フラワーコミックス",
+    "label": "フラワーコミックススペシャル",
     "url": "https://www.amazon.co.jp/dp/4098737132?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51-OouRyEYL._SL500_.jpg"
    },
@@ -411,18 +395,10 @@
     "image": null
    },
    {
-    "id": "9784098737079",
-    "title": "拗らせ御曹司は懐かない 2巻",
-    "volume": 2,
-    "label": "フラワーコミックス α",
-    "url": "https://www.amazon.co.jp/dp/4098737078?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
-   },
-   {
     "id": "9784098737161",
     "title": "終の花嫁 4巻",
     "volume": 4,
-    "label": "flowers コミックス",
+    "label": "フラワーコミックススペシャル",
     "url": "https://www.amazon.co.jp/dp/4098737167?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51VPqlk7nNL._SL500_.jpg"
    },
@@ -440,15 +416,7 @@
     "volume": 1,
     "label": "フラワーコミックス α",
     "url": "https://www.amazon.co.jp/dp/4098737043?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
-   },
-   {
-    "id": "9784098737055",
-    "title": "花城院家の嫁取り 2巻",
-    "volume": 2,
-    "label": "フラワーコミックス α",
-    "url": "https://www.amazon.co.jp/dp/4098737051?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51dMawDXdiL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51EiTkFEJ+L._SL500_.jpg"
    }
   ],
   "竹書房": [

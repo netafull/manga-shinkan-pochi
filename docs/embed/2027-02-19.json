@@ -35,6 +35,24 @@
     "image": null
    }
   ],
+  "小学館": [
+   {
+    "id": "9784099432584",
+    "title": "『とっておきドラえもん　チクタクわくわく時間編』特別版",
+    "volume": null,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784091544391",
+    "title": "とっておきドラえもん　チクタクわくわく時間編",
+    "volume": null,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
   "講談社": [
    {
     "id": "9784065467596",
@@ -42,7 +60,7 @@
     "volume": null,
     "label": "",
     "url": "https://www.amazon.co.jp/dp/4065467594?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51aB-+6lbHL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51SWOquPIbL._SL500_.jpg"
    }
   ]
  }
