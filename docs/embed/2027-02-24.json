@@ -1,0 +1,33 @@
+{
+ "date": "2027-02-24",
+ "publishers": {
+  "小学館": [
+   {
+    "id": "9784778033941",
+    "title": "篠原千絵短編傑作集1981~1991 愛蔵版 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
+  "講談社": [
+   {
+    "id": "9784065460214",
+    "title": "ぼくのあたまにさくらのき (講談社の創作絵本)",
+    "volume": null,
+    "label": "講談社の創作絵本",
+    "url": "https://www.amazon.co.jp/dp/4065460212?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065468852",
+    "title": "クッキングパパ 揚げだしそば (講談社プラチナコミックス)",
+    "volume": null,
+    "label": "講談社プラチナコミックス",
+    "url": "https://www.amazon.co.jp/dp/406546885X?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   }
+  ]
+ }
+}
