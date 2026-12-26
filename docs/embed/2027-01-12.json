@@ -156,13 +156,13 @@
     "volume": 2,
     "label": "サンデーうぇぶり",
     "url": "https://www.amazon.co.jp/dp/4098550849?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51M3kPmksOL._SL500_.jpg"
    },
    {
     "id": "9784098550852",
     "title": "なとりとしずは 2巻",
     "volume": 2,
-    "label": "少年サンデーコミックス",
+    "label": "サンデーうぇぶり",
     "url": "https://www.amazon.co.jp/dp/4098550857?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/41l8dluG-8L._SL500_.jpg"
    },
@@ -210,7 +210,7 @@
     "id": "9784098550791",
     "title": "俺は勉強がしたいだけなのに! 1巻",
     "volume": 1,
-    "label": "少年サンデーコミックス",
+    "label": "少年サンデーコミックススペシャル",
     "url": "https://www.amazon.co.jp/dp/4098550792?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51y0R-EjXlL._SL500_.jpg"
    },
@@ -236,7 +236,7 @@
     "volume": 1,
     "label": "マンガワンコミックス",
     "url": "https://www.amazon.co.jp/dp/4098551128?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51E2vdVL51L._SL500_.jpg"
    },
    {
     "id": "9784098550739",
