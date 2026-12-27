@@ -115,6 +115,32 @@
     "image": "https://m.media-amazon.com/images/I/51oAWAKefNL._SL500_.jpg"
    }
   ],
+  "リイド社": [
+   {
+    "id": "9784845872893",
+    "title": "はにま通信 3巻",
+    "volume": 3,
+    "label": "torch comics",
+    "url": "https://www.amazon.co.jp/dp/4845872897?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/41WPaHKjNZL._SL500_.jpg"
+   },
+   {
+    "id": "9784845872909",
+    "title": "宙に参る 6巻",
+    "volume": 6,
+    "label": "torch comics",
+    "url": "https://www.amazon.co.jp/dp/4845872900?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/41N8kRm7wjL._SL500_.jpg"
+   },
+   {
+    "id": "9784845872916",
+    "title": "宙に参る 6巻",
+    "volume": 6,
+    "label": "torch comics",
+    "url": "https://www.amazon.co.jp/dp/4845872919?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/418U0JjmYmL._SL500_.jpg"
+   }
+  ],
   "一迅社": [
    {
     "id": "9784825101470",
@@ -340,7 +366,7 @@
     "volume": 9,
     "label": "マンガワンコミックス",
     "url": "https://www.amazon.co.jp/dp/4098550962?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/61px9vQ98pL._SL500_.jpg"
    },
    {
     "id": "9784098642359",

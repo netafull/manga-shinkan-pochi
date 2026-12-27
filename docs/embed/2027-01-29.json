@@ -19,6 +19,176 @@
     "image": null
    }
   ],
+  "リイド社": [
+   {
+    "id": "9784845872985",
+    "title": "ぱらのま 1巻",
+    "volume": 1,
+    "label": "蒼天",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845872992",
+    "title": "ぱらのま 2巻",
+    "volume": 2,
+    "label": "蒼天",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845873005",
+    "title": "ぱらのま 3巻",
+    "volume": 3,
+    "label": "蒼天",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845873012",
+    "title": "ぱらのま 4巻",
+    "volume": 4,
+    "label": "蒼天",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845873029",
+    "title": "ぱらのま 5巻",
+    "volume": 5,
+    "label": "蒼天",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845873036",
+    "title": "ぱらのま 6巻",
+    "volume": 6,
+    "label": "蒼天",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845873043",
+    "title": "ぱらのま 7巻",
+    "volume": 7,
+    "label": "蒼天",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845873050",
+    "title": "ぱらのま 8巻",
+    "volume": 8,
+    "label": "蒼天",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845873067",
+    "title": "ぱらのま 9巻",
+    "volume": 9,
+    "label": "蒼天",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845872930",
+    "title": "千年ダーリン 6巻",
+    "volume": 6,
+    "label": "torch comics",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845873074",
+    "title": "微熱空間 1巻",
+    "volume": 1,
+    "label": "蒼天",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845873081",
+    "title": "微熱空間 2巻",
+    "volume": 2,
+    "label": "蒼天",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845873098",
+    "title": "微熱空間 3巻",
+    "volume": 3,
+    "label": "蒼天",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845873104",
+    "title": "微熱空間 4巻",
+    "volume": 4,
+    "label": "蒼天",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845873111",
+    "title": "微熱空間 5巻",
+    "volume": 5,
+    "label": "蒼天",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845873128",
+    "title": "微熱空間 6巻",
+    "volume": 6,
+    "label": "蒼天",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845872947",
+    "title": "衒学始終相談 1巻",
+    "volume": 1,
+    "label": "蒼天",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845872954",
+    "title": "衒学始終相談 2巻",
+    "volume": 2,
+    "label": "蒼天",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845872961",
+    "title": "衒学始終相談 3巻",
+    "volume": 3,
+    "label": "蒼天",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845872978",
+    "title": "衒学始終相談 4巻",
+    "volume": 4,
+    "label": "蒼天",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784845872923",
+    "title": "龍子 RYUKO 4巻",
+    "volume": 4,
+    "label": "torch comics",
+    "url": null,
+    "image": null
+   }
+  ],
   "双葉社": [
    {
     "id": "9784575426069",
@@ -223,6 +393,24 @@
     "title": "無用の人",
     "volume": null,
     "label": "バーズコミックス スペシャル",
+    "url": null,
+    "image": null
+   }
+  ],
+  "日本文芸社": [
+   {
+    "id": "9784537174670",
+    "title": "篝のお品書き 1巻",
+    "volume": 1,
+    "label": "ニチブンコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784537174687",
+    "title": "魔法少女じゃない! 1巻",
+    "volume": 1,
+    "label": "ニチブンコミックス",
     "url": null,
     "image": null
    }

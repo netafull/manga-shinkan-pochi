@@ -243,6 +243,56 @@
     "image": "https://m.media-amazon.com/images/I/31IOPHnMZuL._SL500_.jpg"
    }
   ],
+  "TOブックス": [
+   {
+    "id": "9784868542612",
+    "title": "あくまで怠惰な悪役貴族@COMIC 3巻",
+    "volume": 3,
+    "label": "LEVINコミックス",
+    "url": "https://www.amazon.co.jp/dp/4868542613?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/41h90iOmqhL._SL500_.jpg"
+   },
+   {
+    "id": "9784868542599",
+    "title": "ゲーム世界転生〈ダン活〉~ゲーマーは【ダンジョン就活のススメ】を〈はじめから〉プレイする~@COMIC 6巻",
+    "volume": 6,
+    "label": "LEVINコミックス",
+    "url": "https://www.amazon.co.jp/dp/4868542591?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51+5ChbhfUL._SL500_.jpg"
+   },
+   {
+    "id": "9784868541646",
+    "title": "七彩の魔術師~捨てられた少女は二度目の人生を妖精と歩む~@COMIC 1巻",
+    "volume": 1,
+    "label": "LEVINコミックス",
+    "url": "https://www.amazon.co.jp/dp/4868541641?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/515CNZ1AAZL._SL500_.jpg"
+   },
+   {
+    "id": "9784868542636",
+    "title": "居酒屋領主館@COMIC 1巻",
+    "volume": 1,
+    "label": "LEVINコミックス",
+    "url": "https://www.amazon.co.jp/dp/486854263X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/518vaaHVlVL._SL500_.jpg"
+   },
+   {
+    "id": "9784868541530",
+    "title": "廃嫡貴族のスキルマスター~追放されましたが、『スキル創造』で世界最強になりました!?~@COMIC 1巻",
+    "volume": 1,
+    "label": "LEVINコミックス",
+    "url": "https://www.amazon.co.jp/dp/4868541536?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51fz0ntIYqL._SL500_.jpg"
+   },
+   {
+    "id": "9784868542568",
+    "title": "欠けた月のメルセデス~吸血鬼の貴族に転生したけど捨てられそうなのでダンジョンを制覇する~@COMIC 7巻",
+    "volume": 7,
+    "label": "LEVINコミックス",
+    "url": "https://www.amazon.co.jp/dp/4868542567?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51+wbJt2ECL._SL500_.jpg"
+   }
+  ],
   "マッグガーデン": [
    {
     "id": "9784800018717",
@@ -391,6 +441,24 @@
     "label": "モンスターコミックス",
     "url": "https://www.amazon.co.jp/dp/4575426075?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51mL+1eYggL._SL500_.jpg"
+   }
+  ],
+  "実業之日本社": [
+   {
+    "id": "9784408642659",
+    "title": "夢見の公爵令嬢は婚約破棄をご所望です 3巻",
+    "volume": 3,
+    "label": "リュエルコミックス",
+    "url": "https://www.amazon.co.jp/dp/4408642657?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51z+0CEm1pL._SL500_.jpg"
+   },
+   {
+    "id": "9784408642413",
+    "title": "静かなるドン ― もうひとつの最終章 ― 10巻",
+    "volume": 10,
+    "label": "",
+    "url": "https://www.amazon.co.jp/dp/440864241X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51jFUa0P1dL._SL500_.jpg"
    }
   ],
   "少年画報社": [

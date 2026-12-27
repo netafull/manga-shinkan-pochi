@@ -34,7 +34,7 @@
     "volume": 33,
     "label": "",
     "url": "https://www.amazon.co.jp/dp/4098550946?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/41SH1KmqBlL._SL500_.jpg"
    },
    {
     "id": "9784091582584",
@@ -50,7 +50,7 @@
     "volume": 1,
     "label": "",
     "url": "https://www.amazon.co.jp/dp/4098550636?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51qo4jjQTyL._SL500_.jpg"
    },
    {
     "id": "9784098550623",
@@ -58,7 +58,7 @@
     "volume": 8,
     "label": "",
     "url": "https://www.amazon.co.jp/dp/4098550628?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/51idpwZe3KL._SL500_.jpg"
    },
    {
     "id": "9784091582591",
@@ -75,6 +75,24 @@
     "label": "",
     "url": "https://www.amazon.co.jp/dp/4098550768?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
+   }
+  ],
+  "日本文芸社": [
+   {
+    "id": "9784537174663",
+    "title": "RYUJI 竜二 1巻",
+    "volume": 1,
+    "label": "マンガBANGコミックス",
+    "url": "https://www.amazon.co.jp/dp/4537174668?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51832+WLorL._SL500_.jpg"
+   },
+   {
+    "id": "9784537174656",
+    "title": "俺だけ見抜ける『相性スキル』～相性Sのヒロインと武器を集めて、ステータス１０００倍！？～",
+    "volume": null,
+    "label": "マンガBANGコミックス",
+    "url": "https://www.amazon.co.jp/dp/453717465X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/513XDpSzbNL._SL500_.jpg"
    }
   ],
   "集英社": [
