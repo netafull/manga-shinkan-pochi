@@ -1064,6 +1064,284 @@ def ovl_record(d):
     }
 
 
+def _flat(s):
+    """HTML断片 → 空白をそろえた素のテキスト。"""
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
+
+
+def _jp_date(s):
+    """「2027年01月15日」「2027/01/07」→ '2027-01-15'。読めなければ None。"""
+    m = re.search(r"(\d{4})\s*[年/]\s*(\d{1,2})\s*[月/]\s*(\d{1,2})", unicodedata.normalize("NFKC", s or ""))
+    return f"{int(m.group(1)):04d}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else None
+
+
+# ---------- TOブックス ----------
+# コミックスの月指定の一覧 /contents?sp[comic]=1&release_date_from=…&release_date_to=…（今月・来月。各月最大 TOB_MAX_PAGES ページ、20件/ページ）。
+# 一覧に題名（巻数つき）・著者・レーベル（タグ）・発売日・ISBN-13・判型があるので詳細ページは取らない。価格は詳細ページにしか無いが使わない。
+# 電子書店限定版（題名末尾の【シーモア限定…】【Renta!限定…】）は紙版と同じISBNで判型が空なので載せない。
+# 既刊をまとめた「スペシャルプライスパック（1～3巻）」も新しい巻ではないので載せない。表紙・紹介文・価格は読まない・保存しない。
+# robots.txt は `*` に allow: / 。AI系ボット名にだけ /contents/*/ を禁止（このUAは当たらない）。サイト利用規約のページは無い。
+TOB_BASE = "https://tobooks.jp"
+TOB_PUB = "TOブックス"
+TOB_MAX_PAGES = 3
+_TOB_EBOOK_ONLY = re.compile(r"【[^】]*限定[^】]*】")
+_TOB_PACK = re.compile(r"プライスパック|パック\s*[（(]\s*\d")
+
+
+def tob_months(today):
+    """TOブックスの一覧で見る年月 (YYYY-MM): 今月と来月。"""
+    return sgh_months(today)
+
+
+def tob_month_url(ym, page=1):
+    import calendar
+    y, m = int(ym[:4]), int(ym[5:7])
+    last = calendar.monthrange(y, m)[1]
+    q = (f"sp%5Bcomic%5D=1&release_date_from={ym}-01&release_date_to={ym}-{last:02d}"
+         "&status%5Bpreorder%5D=1&status%5Bavailable%5D=1")
+    return f"{TOB_BASE}/contents?{q}" + (f"&page={page}" if page > 1 else "")
+
+
+def tob_has_next(page_html: str) -> bool:
+    """ページ送りに「次のページ」があるか。"""
+    return bool(re.search(r'<a [^>]*rel="next"', page_html or ""))
+
+
+def parse_tobooks_list(page_html: str, ym=None):
+    """TOブックスのコミックス一覧1ページ → レコード（一覧の順・ISBN重複は最初の1件）。ym を渡したらその月の発売日の本だけ。
+    構造が違うとき（一覧 search_ul が無い）は ValueError。本が無ければ空リスト。"""
+    if 'id="search_ul"' not in (page_html or ""):
+        raise ValueError("一覧が見つからない")
+    seg = page_html.split('id="search_ul"', 1)[1]
+    out, seen = [], set()
+    for href, blk in re.findall(r'<a class="search_ul_a[^"]*" href="([^"]+)">(.*?)</a>\s*</li>', seg, re.S):
+        cm = re.search(r"/contents/(\d+)$", href.strip())
+        tm = re.search(r'<h2 class="search_ul_ttl">(.*?)</h2>', blk, re.S)
+        im = re.search(r"ISBN：</b>\s*([\d-]{10,17})", blk)
+        rd = _jp_date((re.search(r"発売日：</b>\s*([^<]+)", blk) or [None, ""])[1])
+        if not cm or not tm or not im or not rd:
+            continue
+        title = _flat(tm.group(1))
+        isbn = im.group(1).replace("-", "")
+        if (not title or _TOB_EBOOK_ONLY.search(title) or _TOB_PACK.search(title) or not isbnlib.valid_isbn13(isbn)
+                or isbn in seen or (ym and not rd.startswith(ym))):
+            continue
+        seen.add(isbn)
+        tags = [_flat(t) for t in re.findall(r'<p class="search_ul_tag\d[^"]*">(.*?)</p>', blk, re.S)]
+        am = re.search(r'<div class="search_ul_author">(.*?)</div>', blk, re.S)
+        names = []
+        for n in re.findall(r"<p>(.*?)</p>", am.group(1) if am else "", re.S):
+            n = _flat(n)
+            if n and n not in names:
+                names.append(n)
+        out.append({
+            "isbn13": isbn, "title_raw": title, "author": " / ".join(names), "publisher": TOB_PUB,
+            "label": next((t for t in tags if "コミックス" in t), None),
+            "release_date": rd, "source_url": f"{TOB_BASE}/contents/{cm.group(1)}",
+        })
+    return out
+
+
+# ---------- リイド社 ----------
+# 「今月の新刊」/newbooks と「近刊情報（来月の発行予定）」/nextbooks の2ページだけ（一般コミックの既定タブ。アダルトコミックのタブ ?is_adult=true は使わない）。
+# 一覧に題名（巻数つき）・著者・カテゴリー・ISBN・発売日が全部あるので詳細ページは取らない（定価も一覧にあるが読まない）。
+# カテゴリーが「雑誌」「ムック」「書籍」（コミックスでない書籍）の本は載せない。label はカテゴリーのうち総称（コミックス・書籍（コミックス））と著者名を除いた最初のもの
+# （SPコミックス・torch comics・リイドカフェコミックス・ボーダーコミックス・蒼天）。
+# 蒼天は既刊の作品を巻ごとにまとめて出し直すレーベル（他社既刊の再刊とみられる。推測）。新しいISBNの紙の本として載せ、label「蒼天」で区別する。
+# robots.txt は実質無い（/robots.txt はトップページへ転送される）。サイトポリシーは無断の複製・転用を禁じるが、収集の禁止は無い。書誌事実＋出典リンクだけを保存する。
+LEED_BASE = "https://www.leed.co.jp"
+LEED_PUB = "リイド社"
+LEED_URLS = [f"{LEED_BASE}/newbooks", f"{LEED_BASE}/nextbooks"]
+_LEED_GENERIC = {"コミックス", "書籍(コミックス)"}
+_LEED_NOT_COMIC = {"雑誌", "ムック", "書籍"}
+
+
+def parse_leed_list(page_html: str):
+    """リイド社の今月の新刊・近刊情報 → レコード。構造が違うとき（見出し books-monthly-list が無い）は ValueError。本が無ければ空リスト。"""
+    if 'class="books-monthly-list"' not in (page_html or ""):
+        raise ValueError("新刊一覧が見つからない")
+    out = []
+    for blk in re.findall(r'<div class="new-next-books-R">(.*?)</dl>', page_html, re.S):
+        tm = re.search(r'<h3>\s*<a href="([^"]+)">(.*?)</a>\s*</h3>', blk, re.S)
+        if not tm:
+            continue
+        rows = {}
+        for dt, dd in re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", blk, re.S):
+            rows.setdefault(_flat(dt), dd)
+        cats = [unicodedata.normalize("NFKC", _flat(c)) for c in re.findall(r"<a [^>]*>(.*?)</a>", rows.get("カテゴリー", ""), re.S)]
+        isbn = _flat(rows.get("ISBN")).replace("-", "")
+        rd = _jp_date(_flat(rows.get("発売日")))
+        title = _flat(tm.group(2))
+        if not title or not rd or not isbnlib.valid_isbn13(isbn) or not isbn.startswith("978") or set(cats) & _LEED_NOT_COMIC:
+            continue
+        names = []
+        for li in re.findall(r"<li>(.*?)</li>", rows.get("著者", ""), re.S):
+            for n in re.split(r"[［\[][^］\]]*[］\]]", _flat(li)):
+                n = n.strip()
+                if n and n not in names:
+                    names.append(n)
+        norm_names = {unicodedata.normalize("NFKC", n) for n in names}
+        label = next((c for c in cats if c and c not in _LEED_GENERIC and c not in norm_names), None)
+        out.append({
+            "isbn13": isbn, "title_raw": title, "author": " / ".join(names), "publisher": LEED_PUB, "label": label,
+            "release_date": rd, "source_url": html.unescape(tm.group(1)).strip(),
+        })
+    return out
+
+
+# ---------- 日本文芸社 ----------
+# 新刊カレンダー /calendar/?year=YYYY&month=MM（今月・来月の2回）の「[新刊: コミックス]」だけを読む（[新刊: 書籍]・お知らせは読まない）。
+# カレンダーの題名には巻数が無く、ISBN・レーベルも無いので、前回までに載せていない本だけ詳細ページ /book/bNNNNNNNN.html を
+# 1回あたり最大 MAX_NBS_DETAILS 件取る（題名（巻数つき）・著者・ジャンル（コミックス＞レーベル）・ISBNを読む。定価・表紙・内容紹介は読まない）。
+# 発売日はカレンダーの日付を正とする（発売日が動いたらカレンダーに合わせて直る）。詳細が未取得の本は載せず、次回また試す。
+# robots.txt は `*` に /author/api/ だけ禁止。ClaudeBot・GPTBot などAI・SEO系の24種のボット名は全面禁止（このUAは当たらないが、AI学習・SEO系の収集を嫌う方針ははっきりしている）。
+# 「ご利用上の注意」はコンテンツの無断の複製・転記・販売を禁じる。書誌事実＋出典リンクだけを保存し、取得は低頻度（間隔8秒・詳細は最大5件）にする。
+NBS_BASE = "https://www.nihonbungeisha.co.jp"
+NBS_PUB = "日本文芸社"
+
+
+def nbs_months(today):
+    """日本文芸社のカレンダーで見る年月 (YYYY-MM): 今月と来月。"""
+    return sgh_months(today)
+
+
+def nbs_month_url(ym):
+    return f"{NBS_BASE}/calendar/?year={int(ym[:4])}&month={int(ym[5:7]):02d}"
+
+
+def nbs_book_id(url):
+    """出典URL（https://www.nihonbungeisha.co.jp/book/b10211489.html）→ 'b10211489'。違えば None。"""
+    m = re.search(r"nihonbungeisha\.co\.jp/book/(b\d+)\.html", url or "")
+    return m.group(1) if m else None
+
+
+def nbs_book_url(book_id):
+    return f"{NBS_BASE}/book/{book_id}.html"
+
+
+def parse_nbs_calendar(page_html: str, ym=None):
+    """日本文芸社の月別カレンダー → [{"nbs_id","title","release_date"}]（[新刊: コミックス] だけ）。
+    構造が違うとき（日の欄 <dd id="dNN"> が無い、ym を渡したのに別の月のページ）は ValueError。コミックスが無い月は空リスト。"""
+    page_html = page_html or ""
+    if not re.search(r'<dd id="d\d{2}">', page_html):
+        raise ValueError("カレンダーが見つからない")
+    if ym:
+        shown = {f"{int(y):04d}-{int(m):02d}" for y, m in re.findall(r"(\d{4})年\s*(\d{1,2})月", page_html)}
+        if ym not in shown:
+            raise ValueError(f"{ym} のカレンダーではない")
+    out = []
+    for dm in re.finditer(r'<dd id="d(\d{2})">(.*?)</dd>', page_html, re.S):
+        for li in re.findall(r"<li>(.*?)</li>", dm.group(2), re.S):
+            km = re.search(r"\[新刊:\s*([^\]]+)\]", li)
+            am = re.search(r'<a href="/book/(b\d+)\.html">(.*?)</a>', li, re.S)
+            if not km or not am or km.group(1).strip() != "コミックス":
+                continue
+            out.append({"nbs_id": am.group(1), "title": _flat(am.group(2)),
+                        "release_date": f"{ym}-{dm.group(1)}" if ym else None})
+    return out
+
+
+def parse_nbs_detail(page_html: str):
+    """日本文芸社の詳細ページ → {"title","kind","author","genre","label","isbn13","release_date"}。
+    題名 <h1>（末尾の（単行本）などは kind に分ける）と書誌表（著者・ジャンル・出版年月日・ISBN）だけを読む。題名が無い（構造が違う）ときは ValueError。"""
+    hm = re.search(r'<div class="titleWrap">\s*<h1>(.*?)</h1>', page_html or "", re.S)
+    if not hm:
+        raise ValueError("題名が見つからない")
+    title = _flat(hm.group(1))
+    km = re.search(r"\s*[（(](単行本|書籍|ムック|雑誌|電子書籍)[)）]$", title)
+    kind = km.group(1) if km else None
+    if km:
+        title = title[:km.start()].strip()
+    tbl = re.search(r'<table class="detail">(.*?)</table>', page_html[hm.end():], re.S)
+    rows = {}
+    for th, td in re.findall(r"<th>(.*?)</th>\s*<td>(.*?)</td>", tbl.group(1) if tbl else "", re.S):
+        rows.setdefault(_flat(th), td)
+    names = []
+    for a in re.findall(r"<a [^>]*>(.*?)</a>", rows.get("著者", ""), re.S):
+        n = _flat(a)
+        if n and n not in names:
+            names.append(n)
+    genre = [_flat(a) for a in re.findall(r"<a [^>]*>(.*?)</a>", rows.get("ジャンル", ""), re.S)]
+    isbn = _flat(rows.get("ISBN")).replace("-", "")
+    return {
+        "title": title, "kind": kind, "author": " / ".join(names), "genre": genre[0] if genre else None,
+        "label": genre[1] if len(genre) > 1 else None,
+        "isbn13": isbn if isbnlib.valid_isbn13(isbn) else None, "release_date": _jp_date(_flat(rows.get("出版年月日"))),
+    }
+
+
+def nbs_is_comic(d):
+    """詳細ページの内容が紙のコミックスとして載せられるか。ジャンルの先頭が「コミックス」、ISBN-13と題名があり、電子書籍でないこと。"""
+    return bool(d.get("title") and d.get("isbn13") and d.get("genre") == "コミックス" and d.get("kind") != "電子書籍")
+
+
+def nbs_record(book_id, d, release_date):
+    """詳細の解析結果＋カレンダーの発売日 → build_backbone の処理前レコード。"""
+    return {
+        "isbn13": d["isbn13"], "title_raw": d["title"], "author": d["author"], "publisher": NBS_PUB,
+        "label": re.sub(r"\s+", " ", unicodedata.normalize("NFKC", d["label"])).strip() if d.get("label") else None,
+        "release_date": release_date, "source_url": nbs_book_url(book_id),
+    }
+
+
+# ---------- 実業之日本社 ----------
+# コミックスのジャンル別一覧のうち「青年コミック」(mgenre9)と「少女コミック」(mgenre10)だけを読む（新しい順・10件/ページ、発売前の本も先頭に並ぶ）。
+# 各一覧は今月の月初より前の本が出るまで、最大 JN_MAX_PAGES ページ（たいてい1ページで足りる）。
+# コミックエッセイ(13)・その他のコミック(14。学習まんがのジュニア版など)・書籍扱いコミックス(76)・BL(11)・セクシー系(12)は読まない（載せない）。
+# 一覧に題名（巻数つき）・著者・判型・発売日・ISBNが全部あるので詳細ページは取らない（価格も一覧にあるが読まない）。レーベルはページに無く label なし。
+# robots.txt は WordPress の管理画面などだけ禁止。サイト利用規約のページは無い。書誌事実＋出典リンクだけを保存する。
+JN_BASE = "https://www.j-n.co.jp"
+JN_PUB = "実業之日本社"
+JN_GENRES = (9, 10)   # 青年コミック・少女コミック
+JN_MAX_PAGES = 2
+
+
+def jn_list_url(mgenre, page=1):
+    return f"{JN_BASE}/books/genrelist/lgenre2/mgenre{mgenre}/" + (f"page/{page}/" if page > 1 else "")
+
+
+def _jn_items(page_html: str):
+    if '<ul class="lists">' not in (page_html or ""):
+        raise ValueError("一覧が見つからない")
+    seg = page_html.split('<ul class="lists">', 1)[1]
+    return re.split(r'<li>\s*(?=<a href="https://www\.j-n\.co\.jp/books/)', seg)[1:]
+
+
+def jn_dates(page_html: str):
+    """一覧ページ（絞り込み前の全件）の発売日。ページ送りをやめる判断に使う。"""
+    out = []
+    for blk in _jn_items(page_html):
+        d = _jp_date((re.search(r'<p class="date">(.*?)</p>', blk, re.S) or [None, ""])[1])
+        if d:
+            out.append(d)
+    return out
+
+
+def parse_jn_list(page_html: str, min_date=None):
+    """実業之日本社のジャンル別一覧1ページ → レコード。min_date(YYYY-MM-DD)より前の発売日は捨てる。構造が違うときは ValueError。"""
+    out = []
+    for blk in _jn_items(page_html):
+        tm = re.search(r'<p class="title">\s*<a href="([^"]+)">(.*?)</a>', blk, re.S)
+        im = re.search(r'<p class="isbn">\s*ISBN\s*([\d-]{13,17})', blk)
+        rd = _jp_date((re.search(r'<p class="date">(.*?)</p>', blk, re.S) or [None, ""])[1])
+        if not tm or not im or not rd:
+            continue
+        isbn = im.group(1).replace("-", "")
+        title = _flat(tm.group(2))
+        if not title or not isbnlib.valid_isbn13(isbn) or (min_date and rd < min_date):
+            continue
+        names = []
+        for w in re.findall(r'<p class="writer">\s*<a [^>]*>(.*?)</a>', blk, re.S):
+            n = _flat(w)
+            if n and n not in names:
+                names.append(n)
+        out.append({
+            "isbn13": isbn, "title_raw": title, "author": " / ".join(names), "publisher": JN_PUB, "label": None,
+            "release_date": rd, "source_url": html.unescape(tm.group(1)).strip(),
+        })
+    return out
+
+
 # ---------- 巻数表記の整形（volume_hint） ----------
 _LABEL_WORDS = r"KC|コミックス|コミック|COMICS|Comics|文庫|デラックス|リミックス|キャラクターズ|講談社|集英社"
 LABEL_RE = re.compile(r"\s*[(（]([^()（）]*(?:" + _LABEL_WORDS + r")[^()（）]*)[)）]\s*$")
@@ -1115,7 +1393,9 @@ def volume_hint(raw: str, publisher: str) -> str:
     if publisher == "少年画報社":
         t = re.sub(r"\s*全\s*(\d{1,4})\s*巻\s*$", r" \1巻", t)
     t = re.sub(r"\s*[(（\[](\d{1,4})[)）\]]$", r" \1", t)
-    if publisher in ("新潮社", GEN_PUB):   # 「…の話　(上)」「(下)」→「… 上」（上・下は下の規則で巻数にする）
+    if publisher == TOB_PUB:   # 「…@COMIC 第3巻～聖女の力を…～」→「…@COMIC 3」（巻数の後ろの巻副題は捨てる）
+        t = re.sub(r"\s*第\s*(\d{1,4})\s*巻\s*[～~〜].*$", lambda m: f" {int(m.group(1))}", t)
+    if publisher in ("新潮社", GEN_PUB, LEED_PUB):   # 「…の話　(上)」「(下)」→「… 上」（上・下は下の規則で巻数にする）
         t = re.sub(r"\s*[(（]([上中下])[)）]$", r" \1", t)
     # 「X(5) キラキラスリーブケース付き特装版」「X(14)限定版」型: 括弧の巻数を取り、特典名は捨てて版表記だけ残す
     m = re.search(r"\s*[(（](\d{1,4})[)）]\s*([^()（）]*?(特装版|限定版|特別版|同梱版|通常版))$", t)
