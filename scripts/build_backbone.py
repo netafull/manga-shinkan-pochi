@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""出版社15社(小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・マッグガーデン・新潮社・アース・スター エンターテイメント・幻冬舎コミックス・オーバーラップ)の発売予定から data/books.json を更新する。
+"""出版社19社(小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・マッグガーデン・新潮社・アース・スター エンターテイメント・幻冬舎コミックス・オーバーラップ・TOブックス・リイド社・日本文芸社・実業之日本社)の発売予定から data/books.json を更新する。
 
   python3 scripts/build_backbone.py            # キャッシュのみ使う（ネットワークなし）
   python3 scripts/build_backbone.py --fetch    # 一覧ページを各1回取得して更新
@@ -33,6 +33,13 @@
 / オーバーラップ コミックの商品一覧 /Form/Product/ProductList.aspx?cat=COM&dpcnt=60 を1回だけ(発売前の本も並ぶ。60件。ISBNは商品URLにある)。
   一覧に発売日・レーベル・著者は無いので、前回までに載せていないISBNだけ商品ページ ProductDetail.aspx?shop=0&pid=ISBN を1回あたり最大10件取り、
   レーベル・発売日・著者を読む(一覧の順)。レーベルが「…コミックス」でない本は載せない。載せた本は引き継ぐ追加専用。
+/ TOブックス コミックスの月指定の一覧 今月・来月(各月、次のページが無くなるまで最大3ページ。20件/ページ)。ISBN・発売日・レーベルが一覧にあるので詳細ページは取らない。
+  電子書店限定版(【…限定…】。紙版と同じISBN)とスペシャルプライスパックは載せない。月の途中のページが失敗したらその月は前回データを保持。
+/ リイド社 今月の新刊 /newbooks と近刊情報 /nextbooks の2回。ISBN・発売日・カテゴリーが一覧にある。雑誌・ムック・書籍は載せない。蒼天(まとめ再刊)は label「蒼天」で載せる。
+/ 日本文芸社 新刊カレンダー今月・来月の2回([新刊: コミックス]だけ)。ISBN・巻数・レーベルは詳細ページにだけあるので、前回までに載せていない本だけ
+  詳細ページを1回あたり最大5件(発売日が近い順)取る。前回までに載せた本は詳細を取り直さず、発売日はカレンダーに合わせる。詳細が未取得の本は載せず次回また試す。
+/ 実業之日本社 コミックスのジャンル別一覧のうち青年コミック・少女コミックの2つ(新しい順・10件/ページ。今月の月初より前が出るまで、各最大2ページ)。
+  コミックエッセイ・その他のコミック・書籍扱いコミックス・BL・セクシー系は読まない。ISBN・発売日が一覧にあるので詳細ページは取らない。1ページでも失敗したら全体を前回データのまま。
 
 失敗に強くする:
 - ページ単位（出版社×ページ）で成功・失敗を判定する。取得失敗・パース例外・0件は「失敗」。
@@ -58,6 +65,7 @@ MAX_HOUBUN_DETAILS = 10
 MAX_ICHI_DETAILS = 30
 MAX_GEN_DETAILS = 10
 MAX_OVL_DETAILS = 10
+MAX_NBS_DETAILS = 5   # 日本文芸社はAI・SEO系ボットを全面拒否する方針がはっきりしているので、ほかの社より少なくする
 SQEX_PUB = "スクウェア・エニックス"
 SQEX_DETAIL = "https://magazine.jp.square-enix.com/top/comics/detail/{}/"   # 新刊一覧の詳細URL(末尾がISBN-13)
 MAX_TAKE_PAGES = 3
@@ -68,6 +76,10 @@ SHINCHO_PUB = pp.SHINCHO_PUB
 ES_PUB = pp.ES_PUB
 GEN_PUB = pp.GEN_PUB
 OVL_PUB = pp.OVL_PUB
+TOB_PUB = pp.TOB_PUB
+LEED_PUB = pp.LEED_PUB
+NBS_PUB = pp.NBS_PUB
+JN_PUB = pp.JN_PUB
 BOOKS = ROOT / "data" / "books.json"
 ICHI_FORMATS = ROOT / "data" / "ichijinsha_formats.json"   # 更新スクリプトが書く状態。手で編集しない
 
@@ -186,7 +198,7 @@ def run(today, prev_books, net=True, use_cache=False, log=print, ichi_formats=No
     戻り値: (books, report)。report は {出版社: {"ok":bool,"new":n,"kept":n}} と warnings のリスト。"""
     today_iso = today.isoformat()
     warnings = []
-    units = {"小学館": [], "秋田書店": [], "白泉社": [], "KADOKAWA": [], "双葉社": [], "竹書房": [], "少年画報社": [], SQEX_PUB: [], HOUBUN_PUB: [], ICHI_PUB: [], MAG_PUB: [], SHINCHO_PUB: [], ES_PUB: [], GEN_PUB: [], OVL_PUB: []}  # 出版社 -> ページ結果のリスト(None=失敗)
+    units = {"小学館": [], "秋田書店": [], "白泉社": [], "KADOKAWA": [], "双葉社": [], "竹書房": [], "少年画報社": [], SQEX_PUB: [], HOUBUN_PUB: [], ICHI_PUB: [], MAG_PUB: [], SHINCHO_PUB: [], ES_PUB: [], GEN_PUB: [], OVL_PUB: [], TOB_PUB: [], LEED_PUB: [], NBS_PUB: [], JN_PUB: []}  # 出版社 -> ページ結果のリスト(None=失敗)
 
     def page(pub, url, parser, **kw):
         try:
@@ -328,6 +340,108 @@ def run(today, prev_books, net=True, use_cache=False, log=print, ichi_formats=No
         units[OVL_PUB].append(ovl_recs or None)
     else:
         units[OVL_PUB].append(None)
+    # TOブックス: 月指定の一覧(今月・来月)を、次のページが無くなるまで最大 TOB_MAX_PAGES ページ。1ページでも失敗したらその月は失敗(前回データを保持)
+    for ym in pp.tob_months(today):
+        recs, ok = [], True
+        for pg in range(1, pp.TOB_MAX_PAGES + 1):
+            url = pp.tob_month_url(ym, pg)
+            try:
+                h = pubfetch.fetch(url, net, use_cache=use_cache)
+                items = pp.parse_tobooks_list(h, ym=ym) if h else None
+            except Exception as e:
+                warnings.append(f"{TOB_PUB}: {url} の解析に失敗 ({type(e).__name__})")
+                ok = False
+                break
+            if items is None:
+                warnings.append(f"{TOB_PUB}: {url} が取得失敗")
+                ok = False
+                break
+            recs += items
+            if not pp.tob_has_next(h):
+                break
+            if pg == pp.TOB_MAX_PAGES:
+                warnings.append(f"{TOB_PUB}: {ym} が最大ページ数({pp.TOB_MAX_PAGES})を超えています。その月は前回のデータを保持します")
+                ok = False
+        if ok and not recs:
+            warnings.append(f"{TOB_PUB}: {ym} のコミックスが0件")
+        units[TOB_PUB].append(recs if ok and recs else None)
+    # リイド社: 今月の新刊・近刊情報(来月)の2ページだけ。一覧に全項目があるので詳細ページは取らない
+    for url in pp.LEED_URLS:
+        units[LEED_PUB].append(page(LEED_PUB, url, pp.parse_leed_list))
+    # 日本文芸社: カレンダー(今月・来月)の[新刊: コミックス]。前回までに載せた本(出典URLの bNNNNNNNN で判定)は詳細を取り直さず、
+    # 書名・ISBN・レーベルを引き継いで発売日だけカレンダーに合わせる。未取得の本だけ詳細ページを最大 MAX_NBS_DETAILS 件(発売日が近い順)取る。
+    nbs_pages = [page(NBS_PUB, pp.nbs_month_url(ym), pp.parse_nbs_calendar, ym=ym) for ym in pp.nbs_months(today)]
+    nbs_prev = {pp.nbs_book_id(o.get("source_url")): o for o in prev_books if o["publisher"] == NBS_PUB and o.get("isbn13")}
+    nbs_prev.pop(None, None)
+    nbs_todo = sorted((it for r in nbs_pages for it in (r or []) if it["nbs_id"] not in nbs_prev),
+                      key=lambda it: (it["release_date"] < today_iso, it["release_date"], it["nbs_id"]))
+    nbs_got, n_nbs = {}, 0
+    for it in nbs_todo[:MAX_NBS_DETAILS]:
+        url = pp.nbs_book_url(it["nbs_id"])
+        try:
+            h = pubfetch.fetch(url, net, use_cache=use_cache)
+        except Exception:
+            h = None
+        if not h:
+            continue
+        n_nbs += 1
+        try:
+            d = pp.parse_nbs_detail(h)
+        except Exception as e:   # レイアウト変更。その本は載せず次回また試す
+            warnings.append(f"{NBS_PUB}: {url} の解析に失敗 ({type(e).__name__})")
+            continue
+        if pp.nbs_is_comic(d):
+            nbs_got[it["nbs_id"]] = d
+        else:
+            warnings.append(f"{NBS_PUB}: {url} はコミックスでないかISBNが読めないため載せません（{it['title']}）")
+    nbs_pending = 0
+    for r in nbs_pages:
+        if r is None:
+            units[NBS_PUB].append(None)
+            continue
+        recs = []
+        for it in r:
+            o = nbs_prev.get(it["nbs_id"])
+            if o:
+                recs.append({"isbn13": o["isbn13"], "title_raw": o["title"], "author": o["author"], "publisher": NBS_PUB, "label": o["label"],
+                             "release_date": it["release_date"], "source_url": o["source_url"]})
+            elif it["nbs_id"] in nbs_got:
+                recs.append(pp.nbs_record(it["nbs_id"], nbs_got[it["nbs_id"]], it["release_date"]))
+            else:
+                nbs_pending += 1
+        units[NBS_PUB].append(recs)
+    if nbs_pending:
+        warnings.append(f"{NBS_PUB}: 詳細ページが未取得の本が {nbs_pending} 件あります。載せずに次回また試します")
+    # 実業之日本社: 青年コミック・少女コミックの一覧を、今月の月初より前が出るまで(各最大 JN_MAX_PAGES ページ)。
+    # 2つの一覧は同じ月を受け持つので、1ページでも失敗したら全体を失敗にする(片方だけで月を置き換えると、もう片方の本が消えるため)
+    jn, jn_ok = [], True
+    for mg in pp.JN_GENRES:
+        got = []
+        for pg in range(1, pp.JN_MAX_PAGES + 1):
+            url = pp.jn_list_url(mg, pg)
+            try:
+                h = pubfetch.fetch(url, net, use_cache=use_cache)
+                dates = pp.jn_dates(h) if h else []
+                items = pp.parse_jn_list(h, min_date=month_start) if h else []
+            except Exception as e:
+                warnings.append(f"{JN_PUB}: {url} の解析に失敗 ({type(e).__name__})")
+                jn_ok = False
+                break
+            if not dates:
+                warnings.append(f"{JN_PUB}: {url} が0件または取得失敗")
+                jn_ok = False
+                break
+            got += items
+            if min(dates) < month_start:
+                break
+            if pg == pp.JN_MAX_PAGES:   # 月初まで届かなかった: いちばん古い月は途中までかもしれないので使わない
+                oldest = min(b["release_date"][:7] for b in got) if got else None
+                got = [b for b in got if b["release_date"][:7] != oldest]
+                warnings.append(f"{JN_PUB}: {url} で月初まで届かないまま最大ページ数に達しました。最も古い月は反映しません")
+        if not jn_ok:
+            break
+        jn += got
+    units[JN_PUB].append(jn if jn_ok and jn else None)
     for code in sorted({b["label_code"] for b in houbun if b["label"] is None}):
         n = sum(1 for b in houbun if b["label_code"] == code and b["label"] is None)
         warnings.append(f"{HOUBUN_PUB}: 未知のレーベルコード「{code}」({n}件)。レーベルなしで載せます")
@@ -560,7 +674,7 @@ def run(today, prev_books, net=True, use_cache=False, log=print, ichi_formats=No
     out.sort(key=lambda x: (x["release_date"], x["publisher"], x["title"]))
     for w in warnings:
         log("WARNING: " + w)
-    return out, {"publishers": report, "warnings": warnings, "haku_details": n_detail, "take_details": n_take, "sgh_details": n_sgh, "sqex_isbns": n_sqex, "houbun_details": n_houbun, "ichi_details": n_ichi, "gen_details": n_gen, "ovl_details": n_ovl}
+    return out, {"publishers": report, "warnings": warnings, "haku_details": n_detail, "take_details": n_take, "sgh_details": n_sgh, "sqex_isbns": n_sqex, "houbun_details": n_houbun, "ichi_details": n_ichi, "gen_details": n_gen, "ovl_details": n_ovl, "nbs_details": n_nbs}
 
 
 def main():
@@ -573,7 +687,7 @@ def main():
     books, rep = run(common.today(), prev, net=args.fetch, use_cache=not args.fetch, ichi_formats=fmts)
     common.dump_records(BOOKS, books)
     dump_ichi_formats(ICHI_FORMATS, fmts)
-    print(f"books={len(books)}", rep["publishers"], f"haku_details={rep['haku_details']} take_details={rep['take_details']} sgh_details={rep['sgh_details']} sqex_isbns={rep['sqex_isbns']} houbun_details={rep['houbun_details']} ichi_details={rep['ichi_details']} gen_details={rep['gen_details']} ovl_details={rep['ovl_details']}")
+    print(f"books={len(books)}", rep["publishers"], f"haku_details={rep['haku_details']} take_details={rep['take_details']} sgh_details={rep['sgh_details']} sqex_isbns={rep['sqex_isbns']} houbun_details={rep['houbun_details']} ichi_details={rep['ichi_details']} gen_details={rep['gen_details']} ovl_details={rep['ovl_details']} nbs_details={rep['nbs_details']}")
 
 
 if __name__ == "__main__":

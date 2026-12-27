@@ -21,7 +21,12 @@ CACHE = ROOT / "cache" / "pub"
 LOG = ROOT / "logs" / "publisher_requests.jsonl"
 MIN_GAP = 3.0
 HOST_GAP = {"www.shogakukan.co.jp": 10.0,   # Crawl-delay に合わせる
-            "www.kadokawa.co.jp": 20.0}    # robots.txt の Crawl-delay: 20
+            "www.kadokawa.co.jp": 20.0,    # robots.txt の Crawl-delay: 20
+            # 2026-12-27 追加の4社は同じホストへ8秒以上あける（オーナー承認時の条件）
+            "tobooks.jp": 8.0, "www.leed.co.jp": 8.0, "www.nihonbungeisha.co.jp": 8.0, "www.j-n.co.jp": 8.0}
+# 403/429 を返したら、その実行のあいだは二度とアクセスしないホスト（2026-12-27 追加の4社だけ。既存の社の挙動は変えない）
+STOP_ON_BLOCK_HOSTS = {"tobooks.jp", "www.leed.co.jp", "www.nihonbungeisha.co.jp", "www.j-n.co.jp"}
+_blocked = {}   # host -> status
 _last = {"any": 0.0}
 _last_host = {}
 
@@ -46,6 +51,8 @@ def fetch(url: str, allow_network: bool = True, use_cache: bool = True):
         return p.read_text(encoding="utf-8")
     if not allow_network:
         return None
+    if host in _blocked:   # 403/429 を返したホストには、この実行ではもう行かない
+        return None
     wait = max(MIN_GAP - (time.time() - _last["any"]),
                HOST_GAP.get(host, 0) - (time.time() - _last_host.get(host, 0)))
     if wait > 0:
@@ -61,6 +68,8 @@ def fetch(url: str, allow_network: bool = True, use_cache: bool = True):
     except Exception as e:
         status = f"error:{type(e).__name__}"
     _last["any"] = _last_host[host] = time.time()
+    if status in (403, 429) and host in STOP_ON_BLOCK_HOSTS:
+        _blocked[host] = status
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with LOG.open("a", encoding="utf-8") as f:
         f.write(json.dumps({"t": time.strftime("%F %T"), "url": url, "status": status}, ensure_ascii=False) + "\n")
