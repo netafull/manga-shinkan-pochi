@@ -1,5 +1,6 @@
 import datetime
 import os
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -263,6 +264,47 @@ class BuildSmokeTest(unittest.TestCase):
         self.assertIn("最新刊%d巻の発売日" % build.latest_book(w)["volume"], h)
         self.assertIn('"@type":"ItemList"', h)
         self.assertIn('"@type":"Book"', h)
+
+    def test_label_pages(self):
+        labels = build.group_labels(self.books)
+        self.assertGreaterEqual(len(labels), 50)
+        jump = next(g for g in labels.values() if g["label"] == "ジャンプコミックス")
+        h = (self.docs / "label" / jump["slug"] / "index.html").read_text(encoding="utf-8")
+        self.assertIn("<title>ジャンプコミックスのコミック新刊 発売日一覧｜マンガ新刊ポチ</title>", h)
+        self.assertIn("<h1>ジャンプコミックスのコミック新刊 発売日一覧</h1>", h)
+        self.assertIn("集英社のレーベル「ジャンプコミックス」", h)
+        self.assertIn('href="/publisher/shueisha/"', h)  # パンくず
+        self.assertIn('"@type":"ItemList"', h)
+        # カードと出版社ページ・トップからレーベルページへ辿れる
+        pub = (self.docs / "publisher/shueisha/index.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="/label/{jump["slug"]}/"', pub)
+        top = (self.docs / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="labels"', top)
+        # sitemap にも入る
+        sm = (self.docs / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn(f"<loc>https://shinkan.netaful.jp/label/{jump['slug']}/</loc>", sm)
+        # 号そのものの情報は持っていないので、号別ページのような断定はしない
+        self.assertNotIn("合併号", h)
+
+    def test_label_descriptions_stay_short(self):
+        # 同じ日に何十冊も出るレーベルでも、説明文に全作品を並べない
+        for f in (self.docs / "label").glob("*/index.html"):
+            desc = re.search(r'<meta name="description" content="([^"]*)"', f.read_text(encoding="utf-8")).group(1)
+            self.assertLess(len(desc), 330, f)
+
+    def test_group_labels_merges_variants_and_threshold(self):
+        def b(label, i):
+            return {"publisher": "講談社", "label": label, "release_date": "2026-12-01",
+                    "series_title": f"作品{i}", "volume": 1, "title": f"作品{i} 1"}
+        books = [b("モーニングKC", i) for i in range(3)] + [b("モーニング KC", i) for i in range(3, 6)]
+        books += [b("小さいレーベル", i) for i in range(4)]  # 5冊未満は作らない
+        books += [dict(b("", 99)), dict(b(None, 98))]
+        labels = build.group_labels(books)
+        self.assertEqual(len(labels), 1)
+        g = next(iter(labels.values()))
+        self.assertEqual(len(g["books"]), 6)
+        self.assertIn(g["label"], ("モーニングKC", "モーニング KC"))
+        self.assertEqual(build.norm_label("モーニング KC"), build.norm_label("モーニングＫＣ"))
 
     def test_website_jsonld_on_top(self):
         h = (self.docs / "index.html").read_text(encoding="utf-8")

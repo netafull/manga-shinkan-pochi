@@ -28,8 +28,8 @@ h2.band { background: var(--accent-soft); border-left: 0; padding: 6px 10px; bor
 .crumbs { font-size: 0.8rem; color: var(--muted); margin: 12px 0 0; }
 .crumbs a { text-decoration: none; }
 .empty { color: var(--muted); }
-.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 20px; }
-@media (min-width: 700px) { .cards { grid-template-columns: 1fr 1fr; } }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 20px; }
+@media (min-width: 700px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .card { display: flex; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
 .cover { flex: 0 0 64px; width: 64px; height: auto; align-self: flex-start; border-radius: 4px; background: var(--card); }
 .card-main { flex: 1; min-width: 0; }
