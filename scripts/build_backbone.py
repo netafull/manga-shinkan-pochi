@@ -25,7 +25,7 @@
   ※電子専売の本はISBN無しなので載せない。
 / 新潮社(バンチコミックス) シリーズ一覧 /series/bunch/ を1回(発売日の新しい順・50件)。ISBN-13は書籍ページIDから作る(978-4-10-ID)ので詳細ページは取らない。
   今月初日以降の本だけ載せる(過去月は前回データが残る)。雑誌・記念号・編集部の「編」は除く。/search/ 系は robots 禁止なので使わない。
-/ アース・スター エンターテイメント https://comic-earthstar.com/comics を1回だけ(今月・先月の約20点。Next.js の __NEXT_DATA__ の Paperback)。
+/ アース・スター エンターテイメント https://comic-earthstar.com/comics を1回だけ(今月・先月の約20点。Next.js の self.__next_f の Paperback)。
   ISBN-13は purchaseUrl(amazon.co.jp/dp/ISBN-10)から検証して作る。B0…などISBNでないものはスキップ(件数をログに出す)。label なし。詳細ページは取らない。
 / 幻冬舎コミックス コミックスの書籍検索 /search/?order=book_date_desc&search_genre=16321&amount=60 を1回だけ(新しい順・60件。札が「コミックス」の紙の本だけ。電子書籍のみは除く)。
   一覧にISBN・発売日は無いので、前回までに載せていない本だけ商品ページ /book/bNNNNNN.html を1回あたり最大10件取り、ISBN・発売日・著者・レーベルを読む(一覧の順)。
