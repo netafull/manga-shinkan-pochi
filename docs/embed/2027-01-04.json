@@ -157,6 +157,56 @@
     "image": null
    }
   ],
+  "白泉社": [
+   {
+    "id": "9784592231899",
+    "title": "100回まわって愛を啼け 2巻",
+    "volume": 2,
+    "label": "花とゆめコミックス",
+    "url": "https://www.amazon.co.jp/dp/4592231899?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/515xUuL2lvL._SL500_.jpg"
+   },
+   {
+    "id": "9784592222989",
+    "title": "ぼくは地球と歌う 「ぼく地球」次世代編II 11巻",
+    "volume": 11,
+    "label": "花とゆめコミックス",
+    "url": "https://www.amazon.co.jp/dp/4592222989?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51re85DlsIL._SL500_.jpg"
+   },
+   {
+    "id": "9784592231721",
+    "title": "彼方から 愛蔵版 7巻",
+    "volume": 7,
+    "label": "花とゆめコミックススペシャル",
+    "url": "https://www.amazon.co.jp/dp/4592231724?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/512kXcI2IML._SL500_.jpg"
+   },
+   {
+    "id": "9784592222842",
+    "title": "春夏秋冬代行者 春の舞 9巻",
+    "volume": 9,
+    "label": "花とゆめコミックス",
+    "url": "https://www.amazon.co.jp/dp/4592222849?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51bEaoNMCNL._SL500_.jpg"
+   },
+   {
+    "id": "9784592231905",
+    "title": "極道令嬢、猫を拾う。 2巻",
+    "volume": 2,
+    "label": "花とゆめコミックス",
+    "url": "https://www.amazon.co.jp/dp/4592231902?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784592222965",
+    "title": "転生悪女の黒歴史 20巻",
+    "volume": 20,
+    "label": "花とゆめコミックス",
+    "url": "https://www.amazon.co.jp/dp/4592222962?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51MlC9u5fZL._SL500_.jpg"
+   }
+  ],
   "講談社": [
    {
     "id": "9784065465172",
@@ -164,7 +214,7 @@
     "volume": 16,
     "label": "ヤンマガKCスペシャル",
     "url": "https://www.amazon.co.jp/dp/4065465176?tag=natafull-22&linkCode=osi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/61M6zWX2NeL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/41xnBCuu6PL._SL500_.jpg"
    },
    {
     "id": "9784065465158",
@@ -172,7 +222,7 @@
     "volume": null,
     "label": "プレミアムKC",
     "url": "https://www.amazon.co.jp/dp/406546515X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-    "image": "https://m.media-amazon.com/images/I/51zAF-6nwNL._SL500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/418Q3aVMsqL._SL500_.jpg"
    }
   ],
   "集英社": [

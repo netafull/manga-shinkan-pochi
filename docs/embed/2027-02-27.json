@@ -1,0 +1,31 @@
+{
+ "date": "2027-02-27",
+ "publishers": {
+  "講談社": [
+   {
+    "id": "9784065470664",
+    "title": "転生したらスライムだった件 34巻",
+    "volume": 34,
+    "label": "講談社キャラクターズA",
+    "url": "https://www.amazon.co.jp/dp/4065470668?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065468029",
+    "title": "転生したらスライムだった件 34巻",
+    "volume": 34,
+    "label": "シリウスKC",
+    "url": "https://www.amazon.co.jp/dp/4065468027?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065467947",
+    "title": "転生したらスライムだった件 異聞 ~魔国暮らしのトリニティ 15巻",
+    "volume": 15,
+    "label": "シリウスKC",
+    "url": "https://www.amazon.co.jp/dp/4065467942?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   }
+  ]
+ }
+}

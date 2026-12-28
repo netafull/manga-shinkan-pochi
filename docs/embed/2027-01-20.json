@@ -81,7 +81,7 @@
     "title": "マザーパラサイト 19巻",
     "volume": 19,
     "label": "ゼノンコミックス",
-    "url": "https://www.amazon.co.jp/dp/4867209619?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "url": "https://www.amazon.co.jp/dp/4867209619?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    },
    {
@@ -89,7 +89,7 @@
     "title": "モブ子の恋 27巻",
     "volume": 27,
     "label": "ゼノンコミックス",
-    "url": "https://www.amazon.co.jp/dp/4867209627?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "url": "https://www.amazon.co.jp/dp/4867209627?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": null
    }
   ],
@@ -117,6 +117,64 @@
     "label": "カラフルハピネス",
     "url": "https://www.amazon.co.jp/dp/4825102891?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51UdNQfBLrL._SL500_.jpg"
+   }
+  ],
+  "白泉社": [
+   {
+    "id": "9784592226147",
+    "title": "なつかないで虎くん 2巻",
+    "volume": 2,
+    "label": "花とゆめコミックス",
+    "url": "https://www.amazon.co.jp/dp/4592226143?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/5108UXuPvVL._SL500_.jpg"
+   },
+   {
+    "id": "9784592231912",
+    "title": "ゴッド チャイルド 異邦人-伯爵カイン The Lost Story 1巻",
+    "volume": 1,
+    "label": "花とゆめコミックススペシャル",
+    "url": "https://www.amazon.co.jp/dp/4592231910?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51Kj4t4AduL._SL500_.jpg"
+   },
+   {
+    "id": "9784592226123",
+    "title": "人の余命で青春するな 7巻",
+    "volume": 7,
+    "label": "花とゆめコミックス",
+    "url": "https://www.amazon.co.jp/dp/4592226127?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51EZrNX+f4L._SL500_.jpg"
+   },
+   {
+    "id": "9784592226130",
+    "title": "千景くんのてのひらの上。 1巻",
+    "volume": 1,
+    "label": "花とゆめコミックス",
+    "url": "https://www.amazon.co.jp/dp/4592226135?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784592226116",
+    "title": "君を呪わば 1巻",
+    "volume": 1,
+    "label": "花とゆめコミックス",
+    "url": "https://www.amazon.co.jp/dp/4592226119?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51zOHO3rZOL._SL500_.jpg"
+   },
+   {
+    "id": "9784592231936",
+    "title": "君を映して離さない 4巻",
+    "volume": 4,
+    "label": "花とゆめコミックススペシャル",
+    "url": "https://www.amazon.co.jp/dp/4592231937?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/41AC0ucLxjL._SL500_.jpg"
+   },
+   {
+    "id": "9784592231929",
+    "title": "営業部の高杉さんは心臓に悪い 6巻",
+    "volume": 6,
+    "label": "花とゆめコミックススペシャル",
+    "url": "https://www.amazon.co.jp/dp/4592231929?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51H7es-ipVL._SL500_.jpg"
    }
   ],
   "秋田書店": [

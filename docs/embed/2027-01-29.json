@@ -353,6 +353,14 @@
     "image": null
    },
    {
+    "id": "9784098551385",
+    "title": "漫画家本　真造圭伍本",
+    "volume": null,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
     "id": "9784098638307",
     "title": "諸星大二郎短編集成 7巻",
     "volume": 7,
@@ -399,6 +407,14 @@
   ],
   "日本文芸社": [
    {
+    "id": "9784537174717",
+    "title": "ヤンキーのリアルくんが異世界で魔法使い始めました! 1巻",
+    "volume": 1,
+    "label": "ニチブンコミックス",
+    "url": null,
+    "image": null
+   },
+   {
     "id": "9784537174670",
     "title": "篝のお品書き 1巻",
     "volume": 1,
@@ -411,6 +427,56 @@
     "title": "魔法少女じゃない! 1巻",
     "volume": 1,
     "label": "ニチブンコミックス",
+    "url": null,
+    "image": null
+   }
+  ],
+  "白泉社": [
+   {
+    "id": "haku:81208",
+    "title": "きみと一緒に通いたい 3巻",
+    "volume": 3,
+    "label": "ヤングアニマルコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "haku:81214",
+    "title": "サキュバス代行 1巻",
+    "volume": 1,
+    "label": "ヤングアニマルコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "haku:81212",
+    "title": "変女 ~変な女子高生 甘栗千子 23巻",
+    "volume": 23,
+    "label": "ヤングアニマルコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "haku:81210",
+    "title": "愛の流星カウーパ 5巻",
+    "volume": 5,
+    "label": "ヤングアニマルコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "haku:81206",
+    "title": "放課後のアイドルには秘密がある 11巻",
+    "volume": 11,
+    "label": "ヤングアニマルコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "haku:81204",
+    "title": "星を継ぐアイドル 1巻",
+    "volume": 1,
+    "label": "ヤングアニマルコミックス",
     "url": null,
     "image": null
    }

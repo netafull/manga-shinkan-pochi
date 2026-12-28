@@ -11,6 +11,64 @@
     "image": null
    }
   ],
+  "白泉社": [
+   {
+    "id": "haku:81620",
+    "title": "出来損ないの魔女は獅子公爵と蜜婚する 2巻",
+    "volume": 2,
+    "label": "花とゆめコミックススペシャル",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "haku:81612",
+    "title": "天堂家物語 18巻",
+    "volume": 18,
+    "label": "花とゆめコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "haku:81610",
+    "title": "帝国の恋嫁 10巻",
+    "volume": 10,
+    "label": "花とゆめコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "haku:81608",
+    "title": "文目さん家の下宿人 2巻",
+    "volume": 2,
+    "label": "花とゆめコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "haku:81616",
+    "title": "無自覚な天才少女は気付かない 8巻",
+    "volume": 8,
+    "label": "花とゆめコミックススペシャル",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "haku:81618",
+    "title": "社交界の毒婦とよばれる私~素敵な辺境伯令息に腕を折られたので、責任とってもらいます 4巻",
+    "volume": 4,
+    "label": "花とゆめコミックススペシャル",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "haku:81614",
+    "title": "絶望令嬢の華麗なる離婚~幼馴染の大公閣下の溺愛が止まらないのです 7巻",
+    "volume": 7,
+    "label": "花とゆめコミックススペシャル",
+    "url": null,
+    "image": null
+   }
+  ],
   "講談社": [
    {
     "id": "9784065467572",
@@ -42,6 +100,14 @@
     "volume": 7,
     "label": "ヤンマガKCスペシャル",
     "url": "https://www.amazon.co.jp/dp/4065467489?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065466209",
+    "title": "ドラハチ 12巻",
+    "volume": 12,
+    "label": "講談社コミックス月刊マガジン",
+    "url": "https://www.amazon.co.jp/dp/4065466202?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": null
    },
    {
