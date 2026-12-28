@@ -16,7 +16,7 @@
 - `scripts/update.py` 毎日の更新のエントリ（上の3つ＋ビルド）。
 - `scripts/make_pochi_titles.py` 漫画ポチの題名→catalogId 表 `data/manga_pochi_titles.json`（旧・題名のみの照合。build.py は使わない）。
 - `scripts/verify_pochi_links.py` 漫画ポチの題名→候補（catalogId・サイト・著者）を `data/manga_pochi_candidates.json` に作る。手元でだけ実行（ネットワークなし、manga-rss-reader は読み取りのみ）。採否は build.py が build 時に `pochi_verify.pick_candidate`（著者の重なり・出版社の整合）で決めるので、新しい作品もリンクされる。判定の記録は `data/manga_pochi_verify_report.json`。
-- `build.py` → `docs/`（`/`, `/date/YYYY-MM-DD/`, `/month/YYYY-MM/`, `/publisher/<slug>/`, `/work/`, `/work/<slug>/`, `404.html`, `sitemap.xml`, `robots.txt`, `CNAME`）。
+- `build.py` → `docs/`（`/`, `/date/YYYY-MM-DD/`, `/month/YYYY-MM/`, `/publisher/<slug>/`, `/label/<slug>/`（把握している本が5冊以上のレーベルだけ。表記ゆれは空白・全角半角をそろえてまとめる）, `/work/`, `/work/<slug>/`, `404.html`, `sitemap.xml`, `robots.txt`, `CNAME`）。
 - `make_icons.py` ロゴ・favicon・apple-touch-icon・OGP を `static/assets/` に作る（pochi-branding の関数を流用。専用色 `BRAND_COLOR` = #5E35B1）。ヘッドレスChromeとネット接続（Googleフォント）が必要。画像は作り直さない限り `static/assets/` のものを `docs/` にコピーする。
 - `test_build.py`（パーサ・サイト生成）、`test_pipeline.py`（上限・429・出版社の失敗・資格情報の扱い。すべてモックでネットワークなし）。
 

@@ -2,7 +2,7 @@
 """data/ から docs/ 一式を書き出す。標準ライブラリのみ。
 実行: python3 build.py            （今日は日本時間。SHINKAN_TODAY=YYYY-MM-DD で上書き可）
       GA4_ID=G-XXXX python3 build.py   （GA4_ID があるときだけ計測タグを出す。付けないと消える）
-ページ: / , /date/YYYY-MM-DD/ , /month/YYYY-MM/ , /publisher/<slug>/ , /work/ , /work/<slug>/ , 404.html
+ページ: / , /date/YYYY-MM-DD/ , /month/YYYY-MM/ , /publisher/<slug>/ , /label/<slug>/ , /work/ , /work/<slug>/ , 404.html
 他: sitemap.xml , robots.txt , CNAME , .nojekyll
 """
 import datetime
@@ -189,6 +189,49 @@ def group_works(books, pochi):
                 if pick:
                     w["pochi"] = pick["catalogId"]
     return works
+
+
+LABEL_MIN_BOOKS = 5  # レーベルページを作る下限（薄いページを量産しない）
+_label_pages = {}  # (出版社, 正規化したレーベル名) -> slug。build() が毎回作り直す（card のリンク用）
+
+
+def norm_label(s):
+    """レーベル名の表記ゆれ（空白・全角半角・大小）をそろえる。例: モーニングKC / モーニング KC。"""
+    return "".join(unicodedata.normalize("NFKC", s or "").split()).lower()
+
+
+def label_slug(publisher, label):
+    return hashlib.sha1(f"label|{publisher}|{norm_label(label)}".encode()).hexdigest()[:10]
+
+
+def group_labels(books):
+    """レーベルページの対象を返す。slug -> {slug, publisher, label, books}。
+    雑誌の号そのもののデータは持っていないので、号別ページは作らない。代わりに
+    既存データのレーベル（ジャンプコミックス・少年マガジンKCなど、掲載誌由来の
+    単行本レーベル）ごとに、発売日と作品を先頭に置く一覧ページを作る。"""
+    groups = {}
+    for b in books:
+        label = (b.get("label") or "").strip()
+        if not label:
+            continue
+        key = (b["publisher"], norm_label(label))
+        g = groups.setdefault(key, {"publisher": b["publisher"], "books": [], "forms": {}})
+        g["books"].append(b)
+        g["forms"][label] = g["forms"].get(label, 0) + 1
+    out = {}
+    for (publisher, _norm), g in groups.items():
+        if len(g["books"]) < LABEL_MIN_BOOKS:
+            continue
+        label = max(g["forms"].items(), key=lambda kv: (kv[1], -len(kv[0])))[0]
+        slug = label_slug(publisher, label)
+        g["books"].sort(key=lambda b: (b["release_date"], b["series_title"], b["volume"] or 0))
+        out[slug] = {"slug": slug, "publisher": publisher, "label": label, "books": g["books"]}
+    return out
+
+
+def label_href(b):
+    slug = _label_pages.get((b["publisher"], norm_label(b.get("label"))))
+    return f"/label/{slug}/" if slug else None
 
 
 def apply_yomi(works, data=None):
@@ -425,7 +468,9 @@ def card(b, show_date=False):
         src = "Amazon の商品情報より"
     else:
         src = f'出典: <a href="{escape(b["source_url"])}" rel="noopener" target="_blank">{escape(b["publisher"])}公式</a>'
-    label = f' / {escape(b["label"])}' if b.get("label") else ""
+    href = label_href(b)
+    label = (f' / <a href="{href}">{escape(b["label"])}</a>' if href
+             else f' / {escape(b["label"])}' if b.get("label") else "")
     return f"""<li class="card">
 {cover}
 <div class="card-main">
@@ -654,6 +699,9 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
     books, pochi = load_all(data)
     works = group_works(books, pochi)
     apply_yomi(works, data)
+    labels = group_labels(books)
+    _label_pages.clear()
+    _label_pages.update({(g["publisher"], norm_label(g["label"])): g["slug"] for g in labels.values()})
     if DOCS.exists():
         shutil.rmtree(DOCS)
     (DOCS / "static").mkdir(parents=True)
@@ -699,6 +747,13 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
     body += '<h2 class="band" id="nextweek">来週</h2>' + ("".join(day_section(d, bs, True, plan[d]) for d, bs in next_week) or '<p class="empty">来週は登録がありません。</p>')
     body += '<h2 class="band" id="months">月別</h2><ul class="chips">' + "".join(
         f'<li><a href="/month/{m}/">{m[:4]}年{int(m[5:])}月</a></li>' for m in months) + "</ul>"
+    # レーベルで探す: これから発売の多い順に上位だけ（全件は出版社ページから辿れる）
+    top_labels = sorted(labels.values(),
+                          key=lambda g: (-sum(1 for b in g["books"] if b["release_date"] >= iso),
+                                         -len(g["books"]), g["label"]))[:24]
+    if top_labels:
+        body += '<h2 class="band" id="labels">レーベルで探す</h2><ul class="chips">' + "".join(
+            f'<li><a href="/label/{g["slug"]}/">{escape(g["label"])}</a></li>' for g in top_labels) + "</ul>"
     page(f"{NAME}｜コミック新刊の発売日一覧（今日・今週・来週）", DESCRIPTION, "index.html", body,
          jsonld({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE_URL + "/",
                  "inLanguage": "ja", "description": DESCRIPTION}), header_ad=True)
@@ -740,6 +795,12 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
         crumb_html, crumb_ld = crumbs([("トップ", "/"), (name, None)])
         body = (crumb_html + f'<h1>{escape(name)}のコミック新刊 発売日一覧</h1>'
                 f'<p class="intro">{src}</p>')
+        pub_labels = sorted((g for g in labels.values() if g["publisher"] == name),
+                              key=lambda g: (-len(g["books"]), g["label"]))
+        if pub_labels:
+            body += ('<ul class="chips">' + "".join(
+                f'<li><a href="/label/{g["slug"]}/">{escape(g["label"])}（{len(g["books"])}冊）</a></li>'
+                for g in pub_labels) + "</ul>")
         if upcoming:
             plan = compute_ad_plan([len(bs) for _, bs in upcoming])
             body += "".join(day_section(d, bs, True, plan[i]) for i, (d, bs) in enumerate(upcoming))
@@ -750,6 +811,44 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
              + (f"{name}公式の発売予定ページをもとに、今日以降に発売される作品の書名・巻数・発売日を確認できます。" if url
                 else f"Amazonの商品情報から拾っているため網羅はしていませんが、今日以降に発売される作品の書名・巻数・発売日を確認できます。"),
              f"publisher/{slug}/index.html", body, jsonld(crumb_ld), header_ad=True)
+
+    for g in labels.values():
+        lb = g["books"]
+        upcoming = [(d, bs) for d, bs in sorted(by_date(lb).items()) if d >= iso]
+        past = [(d, bs) for d, bs in sorted(by_date(lb).items(), reverse=True) if d < iso]
+        pub_path = f'/publisher/{PUB_SLUG[g["publisher"]]}/'
+        crumb_html, crumb_ld = crumbs([("トップ", "/"), (g["publisher"], pub_path), (g["label"], None)])
+        # 先頭に「次の発売日と作品」を置く（号別クエリで効いていた発売タイミングの型を、
+        # 実データのあるレーベル単位で再現する。号そのものは推測で書かない）
+        d0, bs0 = upcoming[0] if upcoming else past[0]
+        titles0 = "、".join(b["series_title"] + (f' {b["volume"]}巻' if b.get("volume") else "") for b in bs0)
+        head_plain = (f'{"次の発売" if upcoming else "直近の発売"}は{date_label(d0, t)}'
+                      f'（{WEEKDAYS[datetime.date.fromisoformat(d0).weekday()]}）で、{titles0}です。'
+                      + ("" if upcoming else "次の発売予定はまだ登録がありません。"))
+        head_line = escape(head_plain)
+        body = (crumb_html + f'<h1>{escape(g["label"])}のコミック新刊 発売日一覧</h1>'
+                f'<p class="intro">{escape(g["publisher"])}のレーベル「{escape(g["label"])}」の紙のコミックスを発売日順にまとめた一覧です。{head_line}</p>')
+        days = upcoming + past
+        plan = compute_ad_plan([len(bs) for _d, bs in days])
+        if upcoming:
+            body += '<h2 class="band">これから発売</h2>' + "".join(
+                day_section(d, bs, True, plan[i]) for i, (d, bs) in enumerate(upcoming))
+        if past:
+            body += '<h2 class="band">最近発売された本</h2>' + "".join(
+                day_section(d, bs, True, plan[len(upcoming) + i]) for i, (d, bs) in enumerate(past))
+        items = []
+        for i, b in enumerate(lb, 1):
+            book = {"@type": "Book", "name": b["title"], "datePublished": b["release_date"]}
+            if b.get("isbn13"):
+                book["isbn"] = b["isbn13"]
+            items.append({"@type": "ListItem", "position": i, "item": book})
+        page(f'{g["label"]}のコミック新刊 発売日一覧｜{NAME}',
+             f'{g["publisher"]}「{g["label"]}」のコミック新刊{len(lb)}冊を発売日順にまとめた一覧です。'
+             + head_plain + SOURCE_NOTE,
+             f'label/{g["slug"]}/index.html', body,
+             jsonld({"@type": "ItemList", "@context": "https://schema.org",
+                     "name": f'{g["label"]}のコミック新刊 発売日一覧', "itemListElement": items})
+             + jsonld(crumb_ld), header_ad=True)
 
     for w in works.values():
         bs = sorted(w["books"], key=lambda b: (b["release_date"], b["volume"] or 0))
@@ -800,7 +899,7 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
           + '<h1>ページが見つかりません</h1><p><a href="/">トップへ</a></p>' + foot())
     n_sitemap = write_sitemap_and_robots(data / "page_lastmod.json" if write_lastmod else None, t)
     n_works = sum(1 for w in works.values() if w["pochi"])
-    print(f"books={len(books)} works={len(works)} dates={len(dd)} months={len(months)} "
+    print(f"books={len(books)} works={len(works)} labels={len(labels)} dates={len(dd)} months={len(months)} "
           f"pochi_matched={n_works} sitemap_urls={n_sitemap} embed={embed_stats}")
     return books, works
 
