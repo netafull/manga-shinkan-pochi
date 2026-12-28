@@ -38,6 +38,15 @@ def page(*items, wrap=True):
             + json.dumps(data, ensure_ascii=False) + "</script></body></html>")
 
 
+def flight_page(*items, cut=97):
+    """2026年12月中旬からの形。データが self.__next_f.push([1,"…"]) に、項目の途中でも切れて分かれている。"""
+    row = "6:" + json.dumps(["$", "div", None, {"tabs": [{"label": "{今月}", "items": list(items)}]}], ensure_ascii=False, separators=(",", ":")) + "\n"
+    text = '1:"$Sreact.fragment"\n5:T5,{"a"}' + row
+    parts = [text[i:i + cut] for i in range(0, len(text), cut)]
+    return ("<html><body><script>(self.__next_f=self.__next_f||[]).push([0])</script>"
+            + "".join(f"<script>self.__next_f.push({json.dumps([1, p], ensure_ascii=False)})</script>" for p in parts) + "</body></html>")
+
+
 def isbn_of(isbn10):
     return isbnlib.isbn10_to_isbn13(isbn10)
 
@@ -116,6 +125,19 @@ class EarthStarParserTest(unittest.TestCase):
                              "purchaseUrl": "https://www.amazon.co.jp/dp/4803024367"}}]}
         h2 = '<script id="__NEXT_DATA__" type="application/json">' + json.dumps(data) + "</script>"
         self.assertEqual([b["title_raw"] for b in pp.parse_earthstar_comics(h2)], ["F①"])     # Paperback 以外は読まない
+
+    def test_flight_data_same_result_as_next_data(self):
+        items = [paper("貴婦人{たち}の噂話①", "4803024359", author="原作：甲 漫画：乙"), paper('"引用"の本②', "4803024367"),
+                 dict(reversed(list(paper("C③", "4803024375").items()))),          # キーの並び順に頼らない
+                 paper("神使の番人③", url="https://www.amazon.co.jp/dp/B0H8PLMHCH")]
+        st = {}
+        r = pp.parse_earthstar_comics(flight_page(*items), st)
+        self.assertEqual(r, pp.parse_earthstar_comics(page(*items)))
+        self.assertEqual((len(r), st), (3, {"skipped": 1, "total": 4}))
+
+    def test_flight_data_without_paperback_raises(self):
+        with self.assertRaises(ValueError):
+            pp.parse_earthstar_comics(flight_page({"__typename": "Episode", "title": "第1話"}))
 
     def test_structure_change_raises_and_all_skipped_is_empty(self):
         for h in ("<html></html>", '<script id="__NEXT_DATA__" type="application/json">{broken</script>',

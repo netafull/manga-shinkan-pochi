@@ -31,7 +31,8 @@ def haku_months(today):
 
 
 def haku_url(y, m):
-    return f"https://www.hakusensha.co.jp/shinkan/?shinkan_year={y}&shinkan_month={m}"
+    # 月は2けた（公式のリンクと同じ）。「1」だと公式は0件のページを返す
+    return f"https://www.hakusensha.co.jp/shinkan/?shinkan_year={y}&shinkan_month={m:02d}"
 
 
 # ---------- 小学館 ----------
@@ -777,7 +778,7 @@ def parse_shinchosha_series(page_html: str, today=None):
 
 # ---------- アース・スター エンターテイメント（コミック アース・スター） ----------
 # 公式の「コミックス」一覧 https://comic-earthstar.com/comics を1日1回、この1ページだけ取る（詳細ページ・エピソードページは取らない）。
-# Next.js のページで、<script id="__NEXT_DATA__" type="application/json"> のJSONの中に "__typename": "Paperback" の項目が並ぶ
+# Next.js のページで、self.__next_f.push(…)（2026年12月中旬より前は <script id="__NEXT_DATA__" type="application/json">）のJSONの中に "__typename": "Paperback" の項目が並ぶ
 # （今月発売・先月発売の計20点ほど）。JSONをたどって Paperback の dict を集めるので、入れ物の構造が変わっても動く。
 # 使うのは title・authorName・publicationDate・purchaseUrl だけ。coverImageUrl などの画像・紹介文・価格は読まない・保存しない。
 # purchaseUrl は https://www.amazon.co.jp/dp/<10桁>。10桁がISBN-10ならチェックディジットを検証してISBN-13にする。
@@ -833,18 +834,47 @@ def _es_authors(text):
     return names
 
 
+def _es_flight_paperbacks(page_html):
+    """Next.js（App Router）が self.__next_f.push([1,"…"]) に分けて埋め込むデータをつなぎ、Paperback の dict を順に返す。"""
+    chunks = []
+    for s in re.findall(r"<script[^>]*>\s*self\.__next_f\.push\((.*?)\)\s*;?\s*</script>", page_html, re.S):
+        try:
+            c = json.loads(s)
+        except ValueError:
+            continue
+        if isinstance(c, list) and len(c) > 1 and isinstance(c[1], str):
+            chunks.append(c[1])
+    text, dec, out = "".join(chunks), json.JSONDecoder(), []
+    for m in re.finditer(r'"__typename"\s*:\s*"Paperback"', text):
+        i = m.start()
+        while (i := text.rfind("{", 0, i)) >= 0:      # この項目を囲む { までさかのぼる（キーの並び順に頼らない）
+            try:
+                o, end = dec.raw_decode(text, i)
+            except ValueError:
+                continue
+            if end > m.start():
+                if isinstance(o, dict) and o.get("__typename") == "Paperback":
+                    out.append(o)
+                break
+    return out
+
+
 def parse_earthstar_comics(page_html: str, stats=None):
     """アース・スターのコミックス一覧 → レコード。ISBN-13にできない本（B0…・検証失敗）は除く（stats["skipped"] に件数を入れる）。
-    __NEXT_DATA__ が無い・JSONが読めない・Paperback が1点も無いときは構造変更とみて ValueError。
+    データは self.__next_f（2026年12月中旬から）と __NEXT_DATA__（それ以前）のどちらでも読む。
+    どちらも無い・JSONが読めない・Paperback が1点も無いときは構造変更とみて ValueError。
     Paperback はあるがISBNが取れる本が0のときは空リスト。どちらも呼び出し側が「失敗」として前回データを保持する。"""
     m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', page_html or "", re.S)
-    if not m:
-        raise ValueError("__NEXT_DATA__ が見つからない")
-    try:
-        data = json.loads(m.group(1))
-    except ValueError:
-        raise ValueError("__NEXT_DATA__ のJSONが読めない")
-    items = list(_es_paperbacks(data))
+    if m:
+        try:
+            data = json.loads(m.group(1))
+        except ValueError:
+            raise ValueError("__NEXT_DATA__ のJSONが読めない")
+        items = list(_es_paperbacks(data))
+    elif "self.__next_f" in (page_html or ""):
+        items = _es_flight_paperbacks(page_html)
+    else:
+        raise ValueError("__NEXT_DATA__ も self.__next_f も見つからない")
     if not items:
         raise ValueError("Paperback が見つからない")
     out, seen, skipped = [], set(), 0

@@ -80,6 +80,10 @@ class CacheParseTest(unittest.TestCase):
         self.assertGreater(len(r), 30)
         self.assertTrue(all(isbnlib.valid_isbn13(b["isbn13"]) for b in r))
 
+    def test_hakusensha_url_month_is_two_digits(self):
+        self.assertTrue(pp.haku_url(2027, 1).endswith("?shinkan_year=2027&shinkan_month=01"))   # 「1」だと0件のページが返る
+        self.assertTrue(pp.haku_url(2026, 12).endswith("&shinkan_month=12"))
+
     def test_hakusensha(self):
         r = pp.parse_haku_month(self._page(pp.haku_url(2026, 12)))
         self.assertGreater(len(r), 10)
