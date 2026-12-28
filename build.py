@@ -192,6 +192,7 @@ def group_works(books, pochi):
 
 
 LABEL_MIN_BOOKS = 5  # レーベルページを作る下限（薄いページを量産しない）
+LABEL_LEAD_TITLES = 3  # 冒頭文と meta description に書く、次の発売日の作品数
 _label_pages = {}  # (出版社, 正規化したレーベル名) -> slug。build() が毎回作り直す（card のリンク用）
 
 
@@ -821,7 +822,10 @@ def build(today=None, data=None, docs=None, write_lastmod=True):
         # 先頭に「次の発売日と作品」を置く（号別クエリで効いていた発売タイミングの型を、
         # 実データのあるレーベル単位で再現する。号そのものは推測で書かない）
         d0, bs0 = upcoming[0] if upcoming else past[0]
-        titles0 = "、".join(b["series_title"] + (f' {b["volume"]}巻' if b.get("volume") else "") for b in bs0)
+        names0 = list(dict.fromkeys(b["series_title"] + (f' {b["volume"]}巻' if b.get("volume") else "") for b in bs0))
+        titles0 = "、".join(names0[:LABEL_LEAD_TITLES])   # 同じ日に何十冊も出るレーベルがあるので、先頭だけ書く
+        if len(names0) > LABEL_LEAD_TITLES:
+            titles0 += f"ほか{len(names0) - LABEL_LEAD_TITLES}作品"
         head_plain = (f'{"次の発売" if upcoming else "直近の発売"}は{date_label(d0, t)}'
                       f'（{WEEKDAYS[datetime.date.fromisoformat(d0).weekday()]}）で、{titles0}です。'
                       + ("" if upcoming else "次の発売予定はまだ登録がありません。"))

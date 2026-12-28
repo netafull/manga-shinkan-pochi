@@ -1,5 +1,6 @@
 import datetime
 import os
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -280,6 +281,12 @@ class BuildSmokeTest(unittest.TestCase):
         self.assertIn(f"<loc>https://shinkan.netaful.jp/label/{jump['slug']}/</loc>", sm)
         # 号そのものの情報は持っていないので、号別ページのような断定はしない
         self.assertNotIn("合併号", h)
+
+    def test_label_descriptions_stay_short(self):
+        # 同じ日に何十冊も出るレーベルでも、説明文に全作品を並べない
+        for f in (self.docs / "label").glob("*/index.html"):
+            desc = re.search(r'<meta name="description" content="([^"]*)"', f.read_text(encoding="utf-8")).group(1)
+            self.assertLess(len(desc), 330, f)
 
     def test_group_labels_merges_variants_and_threshold(self):
         def b(label, i):
