@@ -3,8 +3,20 @@
  "site": "shinkan",
  "site_name": "マンガ新刊ポチ",
  "site_url": "https://shinkan.netaful.jp/",
- "generated": "2026-12-30T05:59:02+09:00",
+ "generated": "2026-12-31T05:56:58+09:00",
  "items": [
+  {
+   "id": "shinkan:9784868542438",
+   "title": "不遇令嬢ですが、自らの手で幸せを掴みたい! アンソロジーコミック 3巻",
+   "url": "https://shinkan.netaful.jp/work/ae5e4147e7/",
+   "date": "2027-01-01",
+   "note": "明日発売",
+   "image": "https://m.media-amazon.com/images/I/51dw9f3JkJL._SL500_.jpg",
+   "image_link": "https://www.amazon.co.jp/dp/4868542435?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+   "source": "shinkan",
+   "source_name": "マンガ新刊ポチ",
+   "icon": null
+  },
   {
    "id": "shinkan:9784088853192",
    "title": "カグラバチ 13巻",
@@ -225,18 +237,6 @@
    "note": "12月28日発売",
    "image": "https://m.media-amazon.com/images/I/51PhtH8OZsL._SL500_.jpg",
    "image_link": "https://www.amazon.co.jp/dp/4098641976?tag=natafull-22&linkCode=ogi&th=1&psc=1",
-   "source": "shinkan",
-   "source_name": "マンガ新刊ポチ",
-   "icon": null
-  },
-  {
-   "id": "shinkan:9784098642090",
-   "title": "東京貧困女子。 19巻",
-   "url": "https://shinkan.netaful.jp/work/1be0da81ba/",
-   "date": "2026-12-28",
-   "note": "12月28日発売",
-   "image": "https://m.media-amazon.com/images/I/51vS1bEnmBL._SL500_.jpg",
-   "image_link": "https://www.amazon.co.jp/dp/4098642093?tag=natafull-22&linkCode=ogi&th=1&psc=1",
    "source": "shinkan",
    "source_name": "マンガ新刊ポチ",
    "icon": null
