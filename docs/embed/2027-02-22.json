@@ -1,6 +1,300 @@
 {
  "date": "2027-02-22",
  "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784049526653",
+    "title": "「ねえ、俺だけにして?」 1巻",
+    "volume": 1,
+    "label": "シルフコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609922",
+    "title": "めめんともりと奇妙なゲーム 1巻",
+    "volume": 1,
+    "label": "MFC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046605221",
+    "title": "アザミヤコを好きになる 4巻",
+    "volume": 4,
+    "label": "MFC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046608949",
+    "title": "イズミと竜の図鑑 4巻",
+    "volume": 4,
+    "label": "MFコミックス フラッパーシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610454",
+    "title": "ガールズ&パンツァー もっとらぶらぶ作戦です! 27巻",
+    "volume": 27,
+    "label": "MFコミックス アライブシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609649",
+    "title": "クソバイトカナデ 2巻",
+    "volume": 2,
+    "label": "MFC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046608901",
+    "title": "ニトの怠惰な異世界症候群 ~最弱職<ヒーラー>なのに最強はチートですか? 9巻",
+    "volume": 9,
+    "label": "MFC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609878",
+    "title": "リコリス・リコイル 10巻",
+    "volume": 10,
+    "label": "MFコミックス フラッパーシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610461",
+    "title": "令和のダラさん 9巻",
+    "volume": 9,
+    "label": "MFC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049169492",
+    "title": "作戦名は純情 1巻",
+    "volume": 1,
+    "label": "シルフコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609960",
+    "title": "俺、悪役騎士団長に転生する。 3巻",
+    "volume": 3,
+    "label": "MFC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046606532",
+    "title": "俺の追放されたい願望、全員に好かれて叶わない 1巻",
+    "volume": 1,
+    "label": "MFC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046604934",
+    "title": "先日勇者から助けて頂いた聖剣ですが 2巻",
+    "volume": 2,
+    "label": "MFC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610072",
+    "title": "反逆コメンテーターエンドウさん 5巻",
+    "volume": 5,
+    "label": "MFC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046611079",
+    "title": "史上最高の領地設計士 4巻",
+    "volume": 4,
+    "label": "MFC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046608178",
+    "title": "君になれたら 2巻",
+    "volume": 2,
+    "label": "MFコミックス フラッパーシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609908",
+    "title": "塔の管理をしてみよう 32巻",
+    "volume": 32,
+    "label": "MFC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526196",
+    "title": "幼馴染コンプレックス 1巻",
+    "volume": 1,
+    "label": "シルフコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526202",
+    "title": "幼馴染コンプレックス 2巻",
+    "volume": 2,
+    "label": "シルフコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610584",
+    "title": "志乃と恋 7巻",
+    "volume": 7,
+    "label": "MFC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610195",
+    "title": "忘れられ令嬢は気ままに暮らしたい 2巻",
+    "volume": 2,
+    "label": "MFC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049527032",
+    "title": "柊二さんの至れり尽くせり ~目が覚めたら無愛想な先輩が溺愛彼氏に 1巻",
+    "volume": 1,
+    "label": "シルフコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049527049",
+    "title": "柊二さんの至れり尽くせり ~目が覚めたら無愛想な先輩が溺愛彼氏に 2巻",
+    "volume": 2,
+    "label": "シルフコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526639",
+    "title": "猫又さんと不器用な恋 2巻",
+    "volume": 2,
+    "label": "シルフコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609939",
+    "title": "異世界サムライ 9巻",
+    "volume": 9,
+    "label": "MFC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609946",
+    "title": "異世界サムライ 10巻",
+    "volume": 10,
+    "label": "MFC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046608222",
+    "title": "転生程度で胸の穴は埋まらない 1巻",
+    "volume": 1,
+    "label": "MFC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046611307",
+    "title": "追放系の悪役パーティのリーダーに転生したので、ざまぁされる前に自分を追放しました。 ~スキルを奪う『スティール』って悪役過ぎるけど強すぎる 2巻",
+    "volume": 2,
+    "label": "MFC",
+    "url": null,
+    "image": null
+   }
+  ],
+  "少年画報社": [
+   {
+    "id": "sgh:20270222-fe779240",
+    "title": "あなたのストーカー500円で×します。 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270222-42149923",
+    "title": "ギャングキング 5巻",
+    "volume": 5,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270222-b33ffa66",
+    "title": "サチとユーカ 4巻",
+    "volume": 4,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270222-cb0667d1",
+    "title": "僕×スター 12巻",
+    "volume": 12,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270222-21456c16",
+    "title": "撮るに足らない 7巻",
+    "volume": 7,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270222-16c35abc",
+    "title": "最狂ボンノ兄弟 －スモーキング・サベージ外伝－",
+    "volume": null,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270222-cd37a628",
+    "title": "罰 6巻",
+    "volume": 6,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
+  "竹書房": [
+   {
+    "id": "take:10210982",
+    "title": "チート転生した猫は嫁の膝で丸くなりたい 7巻",
+    "volume": 7,
+    "label": "竹コミ！",
+    "url": null,
+    "image": null
+   }
+  ],
   "講談社": [
    {
     "id": "9784065464939",

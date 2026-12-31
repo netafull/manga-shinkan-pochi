@@ -1,6 +1,234 @@
 {
  "date": "2027-02-12",
  "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784049724172",
+    "title": "Inked-インクド-　1・２巻セット",
+    "volume": null,
+    "label": "MANGAバル コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049722819",
+    "title": "くまぐらし 8巻",
+    "volume": 8,
+    "label": "MANGAバル コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049725056",
+    "title": "しのぶれど SHINOBI BLADE 2巻",
+    "volume": 2,
+    "label": "MANGAバル コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045004148",
+    "title": "てだれもんら 4巻",
+    "volume": 4,
+    "label": "ビームコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045004285",
+    "title": "まなうらの恋人 2巻",
+    "volume": 2,
+    "label": "ビームコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045004254",
+    "title": "ネリヤカナヤ 1巻",
+    "volume": 1,
+    "label": "ビームコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045004261",
+    "title": "ネリヤカナヤ 2巻",
+    "volume": 2,
+    "label": "ビームコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045004278",
+    "title": "ブラッドフレンド 2巻",
+    "volume": 2,
+    "label": "ビームコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045003479",
+    "title": "プラガ エス プラガ 2巻",
+    "volume": 2,
+    "label": "ビームコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045004155",
+    "title": "ポンコツ悪霊 闇子ちゃん 2巻",
+    "volume": 2,
+    "label": "ビームコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041179734",
+    "title": "新装版 店番のスピス 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041179741",
+    "title": "新装版 店番のスピス 2巻",
+    "volume": 2,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045004223",
+    "title": "王様ランキング 24巻",
+    "volume": 24,
+    "label": "ビームコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049725070",
+    "title": "聖剣とビキニアーマー 4巻",
+    "volume": 4,
+    "label": "MANGAバル コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045003455",
+    "title": "臓腑の花束 2巻",
+    "volume": 2,
+    "label": "ビームコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045004582",
+    "title": "鞭打ち少年",
+    "volume": null,
+    "label": "ビームコミックス",
+    "url": null,
+    "image": null
+   }
+  ],
+  "マッグガーデン": [
+   {
+    "id": "9784800018793",
+    "title": "いいご身分だな、俺にくれよ ~下剋上揺籃編 4巻",
+    "volume": 4,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784800018823",
+    "title": "かすハピ 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784800018892",
+    "title": "グライフトゥルム戦記~微笑みの軍師マティアスの救国戦略~ THE COMIC 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784800018861",
+    "title": "ネタキャラ転生とかあんまりだ!THE COMIC 9巻",
+    "volume": 9,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784800018779",
+    "title": "僕らの地球の歩き方 8巻",
+    "volume": 8,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784800018786",
+    "title": "元探索者のおじいちゃん~孫にせがまれてダンジョン配信を始めたんじゃが、なぜかバズりおったわい 4巻",
+    "volume": 4,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784800018854",
+    "title": "君とは一緒に死ねない~警視庁怪異調査室 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784800018847",
+    "title": "器用貧乏、城を建てる~開拓学園の劣等生なのに、上級職のスキルと魔法がすべて使えます~@COMIC 9巻",
+    "volume": 9,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784800018885",
+    "title": "後宮小説 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784800018762",
+    "title": "東京つけものがたり 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784800018830",
+    "title": "異世界でも無難に生きたい症候群 8巻",
+    "volume": 8,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784800018878",
+    "title": "辺境下級貴族の逆転ライフ 弟妹が大事な兄なので邪魔ものは排除します 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
   "小学館": [
    {
     "id": "9784098551279",
@@ -127,6 +355,48 @@
     "title": "異世界リーマン 3巻",
     "volume": 3,
     "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
+  "芳文社": [
+   {
+    "id": "houbun:20270212-820df6c2",
+    "title": "アオのひと 1巻",
+    "volume": 1,
+    "label": "芳文社コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270212-401abb97",
+    "title": "アオバとカノン 1巻",
+    "volume": 1,
+    "label": "まんがタイムKRコミックスフォワードシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270212-5162af90",
+    "title": "子連れオーク 4巻",
+    "volume": 4,
+    "label": "芳文社コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270212-379b3a10",
+    "title": "海賊×少女 5巻",
+    "volume": 5,
+    "label": "芳文社コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270212-c74500e6",
+    "title": "瓜を破る 15巻",
+    "volume": 15,
+    "label": "芳文社コミックス",
     "url": null,
     "image": null
    }

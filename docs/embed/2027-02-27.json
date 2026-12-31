@@ -1,6 +1,362 @@
 {
  "date": "2027-02-27",
  "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784049724325",
+    "title": "Re:ゼロから始める異世界生活 第五章 水の都と英雄の詩 4巻",
+    "volume": 4,
+    "label": "アライブ＋",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526714",
+    "title": "S級ギルドを追放されたけど、実は俺だけドラゴンの言葉がわかるので、気付いたときには竜騎士の頂点を極めてました。 9巻",
+    "volume": 9,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049527087",
+    "title": "Unnamed Memory 12巻",
+    "volume": 12,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049724356",
+    "title": "おねえさんと猫を飼う 2巻",
+    "volume": 2,
+    "label": "アライブ＋",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610744",
+    "title": "どれが恋かがわからない 8巻",
+    "volume": 8,
+    "label": "MFC キューンシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526912",
+    "title": "ぷちます! 16巻",
+    "volume": 16,
+    "label": "電撃コミックスEX",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049724523",
+    "title": "イートインワンダーランド 2巻",
+    "volume": 2,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526646",
+    "title": "シンコンクエスト 3巻",
+    "volume": 3,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526882",
+    "title": "ズルして彼女と付き合う話 MAJIMENARIN GAMESTART 1巻",
+    "volume": 1,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610812",
+    "title": "ダウナー上司は外呑みしたい... 1巻",
+    "volume": 1,
+    "label": "MFC キューンシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610782",
+    "title": "呪われ勇者と解きたい聖女 1巻",
+    "volume": 1,
+    "label": "MFC キューンシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049527124",
+    "title": "嘆きの亡霊は引退したい ~最弱ハンターによる最強パーティ育成術 14巻",
+    "volume": 14,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526738",
+    "title": "外れスキル「影が薄い」を持つギルド職員が、実は伝説の暗殺者 10巻",
+    "volume": 10,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049724899",
+    "title": "奈落ちゃんはコミュ凶です。 ~超難度ダンジョン『奈落』と知らず特訓した結果、モンスターより人間が怖い最凶探索者になりました 1巻",
+    "volume": 1,
+    "label": "アライブ＋",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610751",
+    "title": "姫ヶ崎櫻子は今日も不憫可愛い 8巻",
+    "volume": 8,
+    "label": "MFC キューンシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049527063",
+    "title": "幼なじみの高校生のあいだに肉体関係は成立するか。 6巻",
+    "volume": 6,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526776",
+    "title": "忍者と殺し屋のふたりぐらし 7巻",
+    "volume": 7,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526721",
+    "title": "悪人面したB級冒険者 主人公とその幼馴染たちのパパになる 6巻",
+    "volume": 6,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526813",
+    "title": "未実装のラスボス達が仲間になりました。 8巻",
+    "volume": 8,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049527292",
+    "title": "東方Project二次創作シリーズ 今夜は夜雀の屋台で 1巻",
+    "volume": 1,
+    "label": "電撃コミックスEX",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049527285",
+    "title": "東方智霊奇伝 反則探偵さとり サンサーラ編 2巻",
+    "volume": 2,
+    "label": "電撃コミックスEX",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526899",
+    "title": "校内三大美女のヒモしてます 1巻",
+    "volume": 1,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526707",
+    "title": "水魔法ぐらいしか取り柄がないけど現代知識があれば充分だよね? 4巻",
+    "volume": 4,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049527070",
+    "title": "男子禁制ゲーム世界で俺がやるべき唯一のこと 4巻",
+    "volume": 4,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046611529",
+    "title": "異世界では子どもができるとわかり、浮かれポンチになった僕がワンナイトラブしてみた話 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049527131",
+    "title": "盗賊少女に転生したけど、周回ボーナスで楽勝です! 1巻",
+    "volume": 1,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610775",
+    "title": "真夜中に愛してよ 1巻",
+    "volume": 1,
+    "label": "MFC キューンシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049724363",
+    "title": "神聖騎士ディアンナの贖罪 2巻",
+    "volume": 2,
+    "label": "アライブ＋",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610805",
+    "title": "紫蘭さまにはなびきません! 1巻",
+    "volume": 1,
+    "label": "MFC キューンシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526844",
+    "title": "腹ぺこサキュバスちゃんは満たされたい 1巻",
+    "volume": 1,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526486",
+    "title": "藍渓鎮 羅小黒戦記外伝 6巻",
+    "volume": 6,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526493",
+    "title": "藍渓鎮 羅小黒戦記外伝 7巻",
+    "volume": 7,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526905",
+    "title": "辺境の魔法薬師 ~自由気ままな異世界ものづくり日記 3巻",
+    "volume": 3,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526806",
+    "title": "配信に致命的に向いていない女の子が迷宮で黙々と人助けする配信 3巻",
+    "volume": 3,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049527094",
+    "title": "野人転生 13巻",
+    "volume": 13,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049724349",
+    "title": "錬金術師のハンドメイド ~フリマやってるだけなのに伝説的な扱いされてました 1巻",
+    "volume": 1,
+    "label": "アライブ＋",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049527100",
+    "title": "隣の太ももさん 1巻",
+    "volume": 1,
+    "label": "電撃コミックスNEXT",
+    "url": null,
+    "image": null
+   }
+  ],
+  "少年画報社": [
+   {
+    "id": "sgh:20270227-bda1a35b",
+    "title": "ドッグ・タイムズ 4巻",
+    "volume": 4,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270227-5b789ef0",
+    "title": "ロストステラの滞在者たち 3巻",
+    "volume": 3,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270227-edda19bb",
+    "title": "怪怪怪怪 1巻",
+    "volume": 1,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270227-e8ad774e",
+    "title": "蒼き鋼のアルペジオ 32巻",
+    "volume": 32,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270227-0b984605",
+    "title": "蒼き鋼のアルペジオ ~海洋技術総合学院タカオ部 3巻",
+    "volume": 3,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270227-9b1936d2",
+    "title": "馬姫様と鹿王子 6巻",
+    "volume": 6,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270227-8b49844a",
+    "title": "馬姫様と鹿王子 7巻",
+    "volume": 7,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
   "講談社": [
    {
     "id": "9784065470664",

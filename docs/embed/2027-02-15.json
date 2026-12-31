@@ -1,0 +1,165 @@
+{
+ "date": "2027-02-15",
+ "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784045002571",
+    "title": "クプルムの花嫁 9巻",
+    "volume": 9,
+    "label": "ハルタコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045002687",
+    "title": "悪魔二世 3巻",
+    "volume": 3,
+    "label": "ハルタコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045002670",
+    "title": "極楽にはまだ早い 3巻",
+    "volume": 3,
+    "label": "ハルタコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045002663",
+    "title": "煙と蜜　第八集",
+    "volume": null,
+    "label": "ハルタコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045003387",
+    "title": "現象X 超常現象捜査録 4巻",
+    "volume": 4,
+    "label": "ハルタコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045002700",
+    "title": "船長、問題ありません! 3巻",
+    "volume": 3,
+    "label": "ハルタコミックス",
+    "url": null,
+    "image": null
+   }
+  ],
+  "TOブックス": [
+   {
+    "id": "9784868542940",
+    "title": "やり込んだ乙女ゲームの悪役モブですが、断罪は嫌なので真っ当に生きます@COMIC 6巻",
+    "volume": 6,
+    "label": "LEVINコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784868542995",
+    "title": "学園のマドンナの渡辺さんが、なぜか毎週予定を聞いてくる@COMIC 3巻",
+    "volume": 3,
+    "label": "LEVINコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784868542988",
+    "title": "店長!エルフちゃんがまたクレーム出してます!@COMIC 2巻",
+    "volume": 2,
+    "label": "LEVINコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784868543008",
+    "title": "楠先輩の不思議な園芸部@COMIC 1巻",
+    "volume": 1,
+    "label": "LEVINコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784868542957",
+    "title": "蒼焔の魔女@COMIC 1巻",
+    "volume": 1,
+    "label": "LEVINコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784868542964",
+    "title": "転生者は斧を極めます@COMIC 2巻",
+    "volume": 2,
+    "label": "コロナ・コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784868542971",
+    "title": "追放された俺が外れギフト『翻訳』で最強パーティー無双!~魔物や魔族と話せる能力を駆使して成り上がる~@COMIC 4巻",
+    "volume": 4,
+    "label": "LEVINコミックス",
+    "url": null,
+    "image": null
+   }
+  ],
+  "マッグガーデン": [
+   {
+    "id": "9784800018908",
+    "title": "優等生だった子爵令嬢は、恋を知りたい。 THE COMIC 3巻",
+    "volume": 3,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784800018915",
+    "title": "騎士団長! 私は不審者ではありません! まして、婚約者になんてなれません! THE COMIC 2巻",
+    "volume": 2,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
+  "双葉社": [
+   {
+    "id": "9784575426137",
+    "title": "ゲーム中盤で裏切る糸目関西弁の悪役貴族に転生したので、固有魔法を極めて破滅フラグを回避します 1巻",
+    "volume": 1,
+    "label": "モンスターコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575426250",
+    "title": "勇者伝説の裏側で俺は英雄伝説を作ります ~王道殺しの英雄譚 13巻",
+    "volume": 13,
+    "label": "モンスターコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575426144",
+    "title": "最強宮廷指南役のおっさん、追放された僻地で無双する ~幻となった種族の美少女たちを育てて辺境を開拓 6巻",
+    "volume": 6,
+    "label": "モンスターコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575426267",
+    "title": "村人転生 最強のスローライフ 19巻",
+    "volume": 19,
+    "label": "モンスターコミックス",
+    "url": null,
+    "image": null
+   }
+  ]
+ }
+}

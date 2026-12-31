@@ -1,11 +1,309 @@
 {
  "date": "2027-02-17",
  "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784046609052",
+    "title": "【神回】イケメン配信者にリア凸してみた 2巻",
+    "volume": 2,
+    "label": "フルールコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049724691",
+    "title": "とりあえず、ヤりましょう 4巻",
+    "volume": 4,
+    "label": "Pomme Comics",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609205",
+    "title": "まきこまれ料理番の異世界ごはん 3巻",
+    "volume": 3,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610003",
+    "title": "わたくしのことが大嫌いな義弟が護衛騎士になりました 5巻",
+    "volume": 5,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610324",
+    "title": "アラサー聖女、異世界で引退王と保育園を開きまして 1巻",
+    "volume": 1,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049724998",
+    "title": "俺を好きじゃない君の奥まで入りたい 1巻",
+    "volume": 1,
+    "label": "Pomme Comics",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609915",
+    "title": "団長改め狂犬騎士のしつけ役 2巻",
+    "volume": 2,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046608062",
+    "title": "堅物リーマンの楽しい推し活。",
+    "volume": null,
+    "label": "フルールコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610010",
+    "title": "夜会で『適当に』ハンカチを渡しただけなのに、騎士様から婚約を迫られています 2巻",
+    "volume": 2,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046601049",
+    "title": "契約結婚は、先に離婚を言い出したほうの勝ち 1巻",
+    "volume": 1,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610157",
+    "title": "婚約回避のため、声を出さないと決めました!! 4巻",
+    "volume": 4,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609991",
+    "title": "後宮妃の管理人 10巻",
+    "volume": 10,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609977",
+    "title": "復讐を誓った白猫は竜王の膝の上で惰眠をむさぼる 7巻",
+    "volume": 7,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610096",
+    "title": "悪役をやめたら義弟に溺愛されました 4巻",
+    "volume": 4,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609069",
+    "title": "懐いた人魚と溺愛交尾をする話 2巻",
+    "volume": 2,
+    "label": "フルールコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610386",
+    "title": "接吻したら即結婚!? 1巻",
+    "volume": 1,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046601278",
+    "title": "推しの執着心を舐めていた 6巻",
+    "volume": 6,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046601285",
+    "title": "推しの執着心を舐めていた 7巻",
+    "volume": 7,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046607898",
+    "title": "最強魔術師は死んだ妻しか愛せない 1巻",
+    "volume": 1,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610393",
+    "title": "死にたがりの王女 1巻",
+    "volume": 1,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610133",
+    "title": "氷の侯爵令嬢は、魔狼騎士に甘やかに溶かされる 3巻",
+    "volume": 3,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609625",
+    "title": "無能才女は悪女になりたい 5巻",
+    "volume": 5,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609083",
+    "title": "王都の行き止まりカフェ『隠れ家』 ~うっかり魔法使いになった私の店に筆頭文官様がくつろぎに来ます 4巻",
+    "volume": 4,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046606990",
+    "title": "生贄として捨てられたので、辺境伯家に自分を売ります いつの間にか聖女と呼ばれ、溺愛されていました 6巻",
+    "volume": 6,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046611826",
+    "title": "田中家、転生する。 9巻",
+    "volume": 9,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046607171",
+    "title": "皇帝の一人娘 18巻",
+    "volume": 18,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046607409",
+    "title": "皇帝の一人娘 18巻",
+    "volume": 18,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049724981",
+    "title": "秀くんはうみちゃんにいじめられたい!! 1巻",
+    "volume": 1,
+    "label": "Pomme Comics",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610768",
+    "title": "蜂蜜令嬢の契約結婚 雇われ妻に甘い恋は不要です!? volume 2巻",
+    "volume": 2,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046603524",
+    "title": "魔力がないからと面倒事を押しつけられた私、次の仕事は公爵夫人らしいです 3巻",
+    "volume": 3,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046611499",
+    "title": "魔王さま、おいしいごはんを召し上がれ! 2巻",
+    "volume": 2,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610591",
+    "title": "魔王の娘ですが、拾った勇者に懐かれました ~禁断の恋? それっておいしいの? 1巻",
+    "volume": 1,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   }
+  ],
   "竹書房": [
+   {
+    "id": "take:10210993",
+    "title": "ぎゃるばいつ",
+    "volume": null,
+    "label": "竹コミ！",
+    "url": null,
+    "image": null
+   },
    {
     "id": "take:10210988",
     "title": "クールな英国美少女は俺ん家に異文化同棲したいらしい 1巻",
     "volume": 1,
+    "label": "竹コミ！",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "take:10210992",
+    "title": "リコーダーとランドセル 24巻",
+    "volume": 24,
+    "label": "竹コミ！",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "take:10210991",
+    "title": "仕上げ男子のクロモジ 3巻",
+    "volume": 3,
+    "label": "竹コミ！",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "take:10210990",
+    "title": "胡桃ちのPresents モノズキ散歩、お茶してハッピー",
+    "volume": null,
+    "label": "竹コミ！",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "take:10210989",
+    "title": "舞ちゃんのお姉さん飼育ごはん。 8巻",
+    "volume": 8,
     "label": "竹コミ！",
     "url": null,
     "image": null

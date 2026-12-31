@@ -1,6 +1,80 @@
 {
  "date": "2027-02-24",
  "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784041182833",
+    "title": "1キロ先の信号は赤 1巻",
+    "volume": 1,
+    "label": "あすかコミックスDX",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041182802",
+    "title": "DDNAngels 2巻",
+    "volume": 2,
+    "label": "あすかコミックスDX",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041182826",
+    "title": "きらめきのDolphin Line 1巻",
+    "volume": 1,
+    "label": "あすかコミックスDX",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526998",
+    "title": "ラブライブ！サンシャイン!! Find Our 沼津２～Aqoursのいる風景～",
+    "volume": null,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041182819",
+    "title": "怪異、はじめました。 2巻",
+    "volume": 2,
+    "label": "あすかコミックスDX",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041181225",
+    "title": "王の庭 1巻",
+    "volume": 1,
+    "label": "あすかコミックスDX",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041181232",
+    "title": "王の庭 2巻",
+    "volume": 2,
+    "label": "あすかコミックスDX",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041180983",
+    "title": "神仙桃娘 宮廷の贄　第三巻",
+    "volume": null,
+    "label": "あすかコミックスDX",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609984",
+    "title": "聖女の魔力は万能です 12巻",
+    "volume": 12,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   }
+  ],
   "小学館": [
    {
     "id": "9784778033941",

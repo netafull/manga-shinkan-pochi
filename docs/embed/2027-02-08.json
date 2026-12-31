@@ -1,6 +1,80 @@
 {
  "date": "2027-02-08",
  "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784040767529",
+    "title": "50年後の老人ホーム",
+    "volume": null,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610041",
+    "title": "ひのでクリニックは夜に開いています ～精神科ナースさゆみの夜間看護記録～",
+    "volume": null,
+    "label": "BRIDGE COMICS",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049212389",
+    "title": "カードゲームで世界が滅ぶ世界に転生してカードショップを開店したら、周囲から前作主人公だと思われている 2巻",
+    "volume": 2,
+    "label": "ブシロードコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049212396",
+    "title": "カードファイト!! ヴァンガード Divinez 幻真覚醒編 3巻",
+    "volume": 3,
+    "label": "ブシロードコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049212372",
+    "title": "不運な転生者 ~酒造りで領地改革しちゃいました!? 1巻",
+    "volume": 1,
+    "label": "ブシロードコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049212419",
+    "title": "偶然助けた美少女がなぜか俺に懐いてしまった件について 2巻",
+    "volume": 2,
+    "label": "ブシロードコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049212297",
+    "title": "公爵令嬢は我が道を場当たり的に行く 6巻",
+    "volume": 6,
+    "label": "ブシロードコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049212402",
+    "title": "執着された令嬢ですが、ヤバ男に溺愛されるのも悪くありません！ アンソロジーコミック",
+    "volume": null,
+    "label": "ブシロードコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046611482",
+    "title": "暴かれて、あい描く 1巻",
+    "volume": 1,
+    "label": "BRIDGE COMICS",
+    "url": null,
+    "image": null
+   }
+  ],
   "オーバーラップ": [
    {
     "id": "9784824020338",
@@ -56,6 +130,64 @@
     "id": "9784091795373",
     "title": "ハートカクテル　ｔｗｅｌｖｅ",
     "volume": null,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
+  "少年画報社": [
+   {
+    "id": "sgh:20270208-9c302491",
+    "title": "あくまで聖女 2巻",
+    "volume": 2,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270208-0c42ca94",
+    "title": "ふうふよきかな ~夫婦善哉 3巻",
+    "volume": 3,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270208-ffa3252d",
+    "title": "ようこそ!うららか食堂へ 6巻",
+    "volume": 6,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270208-c0fba458",
+    "title": "イケナイ菜々子さん 13巻",
+    "volume": 13,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270208-820beee1",
+    "title": "元カノたちとヤReなおし!? 5巻",
+    "volume": 5,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270208-e0a741a9",
+    "title": "和庵のひと肴 小料理屋おかみ・志緒さんのほろ酔いレシピ 5巻",
+    "volume": 5,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "sgh:20270208-154ec7df",
+    "title": "描季師 3巻",
+    "volume": 3,
     "label": "",
     "url": null,
     "image": null

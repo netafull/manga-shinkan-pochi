@@ -1,6 +1,16 @@
 {
  "date": "2027-02-18",
  "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784046608864",
+    "title": "あお高競泳部 課外活動録",
+    "volume": null,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
   "小学館": [
    {
     "id": "9784098551477",
@@ -79,6 +89,24 @@
     "title": "麗の世界で有栖川 12巻",
     "volume": 12,
     "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
+  "日本文芸社": [
+   {
+    "id": "9784537174762",
+    "title": "天牌 120巻",
+    "volume": 120,
+    "label": "ニチブンコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784537174779",
+    "title": "白竜HADOU 52巻",
+    "volume": 52,
+    "label": "ニチブンコミックス",
     "url": null,
     "image": null
    }

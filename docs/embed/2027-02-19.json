@@ -1,6 +1,72 @@
 {
  "date": "2027-02-19",
  "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784045003967",
+    "title": "たらちねパラドクス",
+    "volume": null,
+    "label": "青騎士コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045004308",
+    "title": "つらねこ 5巻",
+    "volume": 5,
+    "label": "青騎士コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046856579",
+    "title": "ところば・すぺ～しゃる",
+    "volume": null,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045003868",
+    "title": "ダストライト・パリ",
+    "volume": null,
+    "label": "青騎士コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045004315",
+    "title": "不思議で奇妙な動物を愛でる。",
+    "volume": null,
+    "label": "青騎士コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045004292",
+    "title": "学者と狩人 1巻",
+    "volume": 1,
+    "label": "青騎士コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784045003974",
+    "title": "月のテネメント",
+    "volume": null,
+    "label": "青騎士コミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049525977",
+    "title": "高野聖",
+    "volume": null,
+    "label": "",
+    "url": null,
+    "image": null
+   }
+  ],
   "コアミックス": [
    {
     "id": "9784867209684",
@@ -32,6 +98,16 @@
     "volume": 19,
     "label": "ゼノンコミックス",
     "url": "https://www.amazon.co.jp/dp/4867209694?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   }
+  ],
+  "双葉社": [
+   {
+    "id": "9784575441420",
+    "title": "二人一組になってください 3巻",
+    "volume": 3,
+    "label": "",
+    "url": null,
     "image": null
    }
   ],

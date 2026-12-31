@@ -1,6 +1,274 @@
 {
  "date": "2027-02-26",
  "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784041181102",
+    "title": "LV999の村人 22巻",
+    "volume": 22,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041182048",
+    "title": "おひとり様のナナイさん 2巻",
+    "volume": 2,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049526264",
+    "title": "この世界の攻略本を拾ってしまいました 4巻",
+    "volume": 4,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041181751",
+    "title": "のだ 2巻",
+    "volume": 2,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041182017",
+    "title": "ケロロ軍曹 36巻",
+    "volume": 36,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041179550",
+    "title": "ソードアート・オンライン ユナイタル・リング 5巻",
+    "volume": 5,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041182093",
+    "title": "一式さんは恋を知りたい。 12巻",
+    "volume": 12,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041182024",
+    "title": "世界最速のレベルアップ 11巻",
+    "volume": 11,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041170779",
+    "title": "勇者召喚に巻き込まれたけど、異世界は平和でした 11巻",
+    "volume": 11,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610218",
+    "title": "夕凛ちゃんの忠犬くん 1巻",
+    "volume": 1,
+    "label": "MFコミックス ジーンシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610256",
+    "title": "天使のあしあと 1巻",
+    "volume": 1,
+    "label": "MFコミックス ジーンシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041172247",
+    "title": "宇宙戦艦ヤマト2199 10巻",
+    "volume": 10,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041178904",
+    "title": "幼女戦記 36巻",
+    "volume": 36,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610225",
+    "title": "憧れの作家は人間じゃありませんでした 3巻",
+    "volume": 3,
+    "label": "MFコミックス ジーンシリーズ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041179420",
+    "title": "新機動戦記ガンダムW 0.5 PREVENTER-7 2巻",
+    "volume": 2,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041181058",
+    "title": "東方酔蝶華 ~ロータスイーター達の酔醒 11巻",
+    "volume": 11,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041182789",
+    "title": "機動戦士ガンダム 水星の魔女 ヴァナディースハート 4巻",
+    "volume": 4,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041179413",
+    "title": "機動戦士ガンダム 閃光のハサウェイ 5巻",
+    "volume": 5,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041182796",
+    "title": "機動戦士ガンダムF90クラスター 6巻",
+    "volume": 6,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041181980",
+    "title": "機動戦士ガンダムF91 エターナルウインド 3巻",
+    "volume": 3,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049724509",
+    "title": "機動新世紀ガンダムX FLASH 1巻",
+    "volume": 1,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041182079",
+    "title": "田舎のホームセンター男の自由な異世界生活 17巻",
+    "volume": 17,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041181119",
+    "title": "陰の実力者になりたくて!マスターオブガーデン~七陰列伝 5巻",
+    "volume": 5,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041183113",
+    "title": "陰キャの俺が席替えでS級美少女に囲まれたら秘密の関係が始まった。 5巻",
+    "volume": 5,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   }
+  ],
+  "双葉社": [
+   {
+    "id": "9784575426243",
+    "title": "Aランク冒険者のスローライフ 14巻",
+    "volume": 14,
+    "label": "モンスターコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575426021",
+    "title": "のんべんだらりな転生者~貧乏農家を満喫す 8巻",
+    "volume": 8,
+    "label": "モンスターコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575426229",
+    "title": "クラスごと異世界転移したら、僕だけ夜の経験値でレベルアップする件 3巻",
+    "volume": 3,
+    "label": "モンスターコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575426212",
+    "title": "世界で唯一ダンジョン最下層に到達した男、美少女配信者に晒される ~キャンプしていただけなのに、なぜかバズり散らかしてるんですが 2巻",
+    "volume": 2,
+    "label": "モンスターコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575426236",
+    "title": "冒険家になろう! ~スキルボードでダンジョン攻略 14巻",
+    "volume": 14,
+    "label": "モンスターコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575426298",
+    "title": "勇者パーティーにかわいい子がいたので、告白してみた。 15巻",
+    "volume": 15,
+    "label": "モンスターコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575426304",
+    "title": "学園物の乙女ゲームの世界に転生したけど、チート持ちの背景男子生徒だったようです。 11巻",
+    "volume": 11,
+    "label": "モンスターコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575426311",
+    "title": "転生したら才能があった件 ~異世界行っても努力する 8巻",
+    "volume": 8,
+    "label": "モンスターコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784575426205",
+    "title": "追放された書記官は、辺境の地で最強と成る ~王命をも改竄する禁術が世の不条理を打ち砕く 1巻",
+    "volume": 1,
+    "label": "モンスターコミックス",
+    "url": null,
+    "image": null
+   }
+  ],
   "小学館": [
    {
     "id": "9784098642342",
@@ -239,6 +507,48 @@
     "image": null
    }
   ],
+  "芳文社": [
+   {
+    "id": "houbun:20270226-8943c7bb",
+    "title": "ご注文はうさぎですか?Complete Blend 6巻",
+    "volume": 6,
+    "label": "まんがタイムKRコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270226-f35d041e",
+    "title": "となりの雪娘はよく溶ける 1巻",
+    "volume": 1,
+    "label": "まんがタイムKRコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270226-4462bce3",
+    "title": "はるか咲きそふ、刻どきの 2巻",
+    "volume": 2,
+    "label": "まんがタイムKRコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270226-23660e5f",
+    "title": "十字トンボは空を飛ばない 2巻",
+    "volume": 2,
+    "label": "まんがタイムKRコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270226-3b2c07ef",
+    "title": "押しかけ女房、コドモ付き! 2巻",
+    "volume": 2,
+    "label": "まんがタイムKRコミックス",
+    "url": null,
+    "image": null
+   }
+  ],
   "講談社": [
    {
     "id": "9784065469156",
@@ -321,11 +631,27 @@
     "image": null
    },
    {
+    "id": "9784065467893",
+    "title": "第六王子付き家庭教師アンナ・フューレンの情熱 1巻",
+    "volume": 1,
+    "label": "KCx",
+    "url": "https://www.amazon.co.jp/dp/4065467896?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
     "id": "9784065468111",
     "title": "闇の悪役令嬢は愛されすぎる 2巻",
     "volume": 2,
     "label": "KCx",
     "url": "https://www.amazon.co.jp/dp/4065468116?tag=natafull-22&linkCode=osi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784065462416",
+    "title": "魔法律学校の麗人執事 1巻",
+    "volume": 1,
+    "label": "KCx",
+    "url": "https://www.amazon.co.jp/dp/406546241X?tag=natafull-22&linkCode=osi&th=1&psc=1",
     "image": null
    }
   ]

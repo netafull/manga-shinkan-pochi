@@ -1,6 +1,176 @@
 {
  "date": "2027-02-05",
  "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784046610355",
+    "title": "「死んでみろ」と言われたので死にました。 7巻",
+    "volume": 7,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049724295",
+    "title": "お憑かれごはん~千代といくこのコンビニかけあわせ料理帖 1巻",
+    "volume": 1,
+    "label": "カドコミ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046611062",
+    "title": "セレナ 3巻",
+    "volume": 3,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049724226",
+    "title": "バディマネタイズ 1巻",
+    "volume": 1,
+    "label": "カドコミ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049723830",
+    "title": "人外カルテ 2巻",
+    "volume": 2,
+    "label": "カドコミ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049724257",
+    "title": "令嬢VTuberはメイドの夜食に蹂躙される~禁断ご飯で食レポ生配信 2巻",
+    "volume": 2,
+    "label": "カドコミ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046611055",
+    "title": "元夫の番犬を手なずけた 7巻",
+    "volume": 7,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049724370",
+    "title": "全滅エンドを死に物狂いで回避した。パーティが病んだ。 2巻",
+    "volume": 2,
+    "label": "カドコミ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610119",
+    "title": "冷酷皇帝は人質王女を溺愛中 3巻",
+    "volume": 3,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610515",
+    "title": "契約王妃 1巻",
+    "volume": 1,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609557",
+    "title": "幸せを掴んだ有能令嬢ですが、溺愛は想定外です!?アンソロジーコミック",
+    "volume": null,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609830",
+    "title": "怪物公爵と契約公女 10巻",
+    "volume": 10,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046600493",
+    "title": "搾取された私は夫も親友も捨てることにしました 1巻",
+    "volume": 1,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610362",
+    "title": "淫靡な洞窟のその奥で 11巻",
+    "volume": 11,
+    "label": "ヴァンプコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609540",
+    "title": "異世界で○○からの執着愛が止まらない!?アンソロジーコミック 2巻",
+    "volume": 2,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046607263",
+    "title": "異世界で再会した彼の愛が重すぎます！ 琴子原作コミカライズ短編集",
+    "volume": null,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046610720",
+    "title": "神隠しの楽園 11巻",
+    "volume": 11,
+    "label": "ヴァンプコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046611109",
+    "title": "私の愛する圧制者 9巻",
+    "volume": 9,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609564",
+    "title": "身代わり侍女は冷酷皇帝の『癒し係』を拝命中 1巻",
+    "volume": 1,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046607270",
+    "title": "転生令嬢は悪名高い子爵家当主 3巻",
+    "volume": 3,
+    "label": "FLOS COMIC",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784049724240",
+    "title": "追放令嬢、クラフトしながらキャンピングカーで異世界を旅します 2巻",
+    "volume": 2,
+    "label": "カドコミ",
+    "url": null,
+    "image": null
+   }
+  ],
   "コアミックス": [
    {
     "id": "9784867209646",
@@ -65,6 +235,66 @@
     "title": "絶望令嬢の華麗なる離婚~幼馴染の大公閣下の溺愛が止まらないのです 7巻",
     "volume": 7,
     "label": "花とゆめコミックススペシャル",
+    "url": null,
+    "image": null
+   }
+  ],
+  "竹書房": [
+   {
+    "id": "take:10210996",
+    "title": "チート薬師のスローライフ 15巻",
+    "volume": 15,
+    "label": "バンブーコミックス 異世界ＢＣ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "take:10210999",
+    "title": "伝説の盗賊王、Fランク冒険者を始めて無双する 裏社会最強の存在は表の世界でも最強でした 2巻",
+    "volume": 2,
+    "label": "バンブーコミックス 異世界ＢＣ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "take:10210997",
+    "title": "完全不可知の外道テイマー ダンジョンの最強モンスター娘を俺のスキルで支配する 2巻",
+    "volume": 2,
+    "label": "バンブーコミックス 異世界ＢＣ",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "take:10210995",
+    "title": "異世界バトルロイヤル 7巻",
+    "volume": 7,
+    "label": "バンブーコミックス 異世界ＢＣ",
+    "url": null,
+    "image": null
+   }
+  ],
+  "芳文社": [
+   {
+    "id": "houbun:20270205-4a909921",
+    "title": "サレ妻お江戸リコカツ録 3巻",
+    "volume": 3,
+    "label": "まんがタイムコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270205-67058448",
+    "title": "ハルと雪の番台 1巻",
+    "volume": 1,
+    "label": "まんがタイムコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "houbun:20270205-c1256b9c",
+    "title": "遠恋カノジョとおとなり上司! 2巻",
+    "volume": 2,
+    "label": "まんがタイムコミックス",
     "url": null,
     "image": null
    }

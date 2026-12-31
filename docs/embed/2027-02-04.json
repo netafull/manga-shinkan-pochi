@@ -1,6 +1,72 @@
 {
  "date": "2027-02-04",
  "publishers": {
+  "KADOKAWA": [
+   {
+    "id": "9784041167878",
+    "title": "Fate/Grand Order ‐Epic of Remnant‐ 亜種特異点EX 深海電脳楽土 SE.RA.PH 9巻",
+    "volume": 9,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041181485",
+    "title": "ghost/夜の果て 1巻",
+    "volume": 1,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609861",
+    "title": "名代辻そば異世界店 6巻",
+    "volume": 6,
+    "label": "ヒューコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041180532",
+    "title": "幼馴染を幸せにするまで死ねない!! 1巻",
+    "volume": 1,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046611475",
+    "title": "永久機関シマエナガ‐シマエナガとカラスさん‐ろっぱいめっ！",
+    "volume": null,
+    "label": "",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041179390",
+    "title": "烏衣の華 2巻",
+    "volume": 2,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784046609953",
+    "title": "異世界帰りの勇者は、ダンジョンが出現した現実世界で、インフルエンサーになって金を稼ぎます! 8巻",
+    "volume": 8,
+    "label": "ヒューコミックス",
+    "url": null,
+    "image": null
+   },
+   {
+    "id": "9784041181461",
+    "title": "黒鷺死体宅配便 (33) シーズン-1.0 時代劇編 1巻",
+    "volume": 1,
+    "label": "角川コミックス・エース",
+    "url": null,
+    "image": null
+   }
+  ],
   "集英社": [
    {
     "id": "9784088853574",
