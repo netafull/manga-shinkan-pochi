@@ -1,6 +1,32 @@
 {
  "date": "2027-01-06",
  "publishers": {
+  "一二三書房": [
+   {
+    "id": "9784824208491",
+    "title": "お局様！三十路OLの転職１",
+    "volume": null,
+    "label": "ラヴァーレコミックス",
+    "url": "https://www.amazon.co.jp/dp/4824208491?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51KpS2YyrEL._SL500_.jpg"
+   },
+   {
+    "id": "9784824208507",
+    "title": "裏庭のドア、異世界に繋がる３",
+    "volume": null,
+    "label": "ラヴァーレコミックス",
+    "url": "https://www.amazon.co.jp/dp/4824208505?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/511u6wJb2SL._SL500_.jpg"
+   },
+   {
+    "id": "9784824208477",
+    "title": "転生した女マフィアは異世界で平凡に暮らしたい７",
+    "volume": null,
+    "label": "ラヴァーレコミックス",
+    "url": "https://www.amazon.co.jp/dp/4824208475?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51sSgYA+JXL._SL500_.jpg"
+   }
+  ],
   "講談社": [
    {
     "id": "9784065464847",

@@ -124,6 +124,24 @@
     "url": "https://www.amazon.co.jp/dp/409461205X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
     "image": "https://m.media-amazon.com/images/I/51pgprPsOPL._SL500_.jpg"
    }
+  ],
+  "文藝春秋": [
+   {
+    "id": "9784160902725",
+    "title": "ある日から使えるようになった転移魔法が万能で生きるのが楽しくなりました6",
+    "volume": null,
+    "label": "",
+    "url": "https://www.amazon.co.jp/dp/4160902723?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51v+UAUXRCL._SL500_.jpg"
+   },
+   {
+    "id": "9784160902732",
+    "title": "人魚のあわ恋 5巻",
+    "volume": 5,
+    "label": "",
+    "url": "https://www.amazon.co.jp/dp/4160902731?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51z8iiwUfeL._SL500_.jpg"
+   }
   ]
  }
 }

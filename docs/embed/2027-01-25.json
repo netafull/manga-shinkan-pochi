@@ -157,6 +157,88 @@
     "image": null
    }
   ],
+  "一二三書房": [
+   {
+    "id": "9784824208576",
+    "title": "八咫烏寮の神憑師１",
+    "volume": null,
+    "label": "ノヴァコミックス",
+    "url": "https://www.amazon.co.jp/dp/4824208572?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51AAcM0+vXL._SL500_.jpg"
+   },
+   {
+    "id": "9784824208569",
+    "title": "国に捨てられた烙印勇者、幼女に拾われて幸せなスローライフを始める２",
+    "volume": null,
+    "label": "ノヴァコミックス",
+    "url": "https://www.amazon.co.jp/dp/4824208564?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51ZGeMdPTPL._SL500_.jpg"
+   },
+   {
+    "id": "9784824208606",
+    "title": "恋AIフラグ１",
+    "volume": null,
+    "label": "ノヴァコミックス",
+    "url": "https://www.amazon.co.jp/dp/4824208602?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/510D9Lfv2lL._SL500_.jpg"
+   },
+   {
+    "id": "9784824208354",
+    "title": "最強ギフトで領地経営スローライフ７",
+    "volume": null,
+    "label": "ノヴァコミックス",
+    "url": "https://www.amazon.co.jp/dp/4824208351?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784824208552",
+    "title": "派遣デバッガーの異世界検証譚１",
+    "volume": null,
+    "label": "ノヴァコミックス",
+    "url": "https://www.amazon.co.jp/dp/4824208556?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51GUrbAw2qL._SL500_.jpg"
+   },
+   {
+    "id": "9784824208996",
+    "title": "略奪使いの成り上がり３",
+    "volume": null,
+    "label": "ノヴァコミックス",
+    "url": "https://www.amazon.co.jp/dp/4824208998?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784824208590",
+    "title": "私だけが知らない１",
+    "volume": null,
+    "label": "ノヴァコミックス",
+    "url": "https://www.amazon.co.jp/dp/4824208599?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51bGHPxKxDL._SL500_.jpg"
+   },
+   {
+    "id": "9784824208613",
+    "title": "羽無しのフェリーゼ１",
+    "volume": null,
+    "label": "ノヴァコミックス",
+    "url": "https://www.amazon.co.jp/dp/4824208610?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51d4zeNVsZL._SL500_.jpg"
+   },
+   {
+    "id": "9784824208989",
+    "title": "育成上手な冒険者、幼女を拾い、セカンドライフを育児に捧げる７",
+    "volume": null,
+    "label": "ノヴァコミックス",
+    "url": "https://www.amazon.co.jp/dp/482420898X?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": null
+   },
+   {
+    "id": "9784824208583",
+    "title": "魔法少女は今日も穿けない１",
+    "volume": null,
+    "label": "ノヴァコミックス",
+    "url": "https://www.amazon.co.jp/dp/4824208580?tag=natafull-22&linkCode=ogi&th=1&psc=1",
+    "image": "https://m.media-amazon.com/images/I/51z3RqjDSyL._SL500_.jpg"
+   }
+  ],
   "一迅社": [
    {
     "id": "9784825102972",
