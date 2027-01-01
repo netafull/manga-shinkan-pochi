@@ -294,5 +294,19 @@ class BuildSiteTest(unittest.TestCase):
             self.assertIn("25社", (docs / "month/2027-01/index.html").read_text(encoding="utf-8"))
 
 
+class GluedVolumeTest(unittest.TestCase):
+    """一二三書房・文藝春秋は巻数が空白なしで題名に付く（2027-01-02の実データで巻数が読めていなかった）。"""
+    def test_glued_volume(self):
+        for raw, pub, exp in [("お局様！三十路OLの転職１", pp.HIFUMI_PUB, ("お局様!三十路OLの転職", 1)),
+                              ("コミック 鬼平犯科帳129", pp.BUNSHUN_PUB, ("コミック 鬼平犯科帳", 129)),
+                              ("たいていのことはめんどくさい 3", pp.BUNSHUN_PUB, ("たいていのことはめんどくさい", 3)),
+                              ("夜をまたいで", pp.BUNSHUN_PUB, ("夜をまたいで", None))]:
+            _k, vol, disp, _f = pp.parse_title(pp.volume_hint(raw, pub))
+            self.assertEqual((disp, vol), exp)
+
+    def test_other_publishers_unchanged(self):
+        self.assertEqual(pp.volume_hint("物語2", "小学館"), "物語2")
+
+
 if __name__ == "__main__":
     unittest.main()
