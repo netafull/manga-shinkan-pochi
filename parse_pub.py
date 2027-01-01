@@ -1581,7 +1581,7 @@ def volume_hint(raw: str, publisher: str) -> str:
     """parse_title に渡す前の巻数表記の整形（全出版社共通）。
     末尾のレーベル括弧・全集の番号を外し、「…（12）」「…vol.02」「…[2]」「VOLUME 2 TWO」「上・下」「二・VII」
     「N ～副題～」「（N） 副題」などを「… N」の形にそろえる。
-    KADOKAWA・一迅社だけ「物語2」（空白なしで付く数字）も巻数とみなす。少年画報社の「全１巻」は「１巻」にする。
+    KADOKAWA・一迅社・一二三書房・文藝春秋だけ「物語2」（空白なしで付く数字）も巻数とみなす。少年画報社の「全１巻」は「１巻」にする。
     すでに末尾から巻数が取れる題名は、中途の数字を見ずにそのまま返す。"""
     if publisher == ES_PUB:   # 「…運命を覆す～①」「戦国小町苦労譚㉑　北近江の愁嘆」→「… 1」「戦国小町苦労譚 21」（丸数字の後ろの巻副題は捨てる）
         m = re.fullmatch(r"(.*?)([" + _ES_CIRCLED + r"])(?:[\s　].*)?", raw, re.S)
@@ -1605,7 +1605,7 @@ def volume_hint(raw: str, publisher: str) -> str:
     t = re.sub(r"\s*VOLUME\s*(\d{1,4})(?:\s+[A-Za-z]+)?$", lambda m: " " + str(int(m.group(1))), t)
     if publisher == "一迅社":   # 「…ですよ？４ 小冊子付特装版」: 巻数のあとに版表記が続く型は「… 4 特装版」にする
         t = re.sub(r"(?<=[^\d\s])(\d{1,3})\s+\S*?(特装版|限定版|特別版|同梱版|通常版)$", r" \1 \2", t)
-    if publisher in ("KADOKAWA", "一迅社"):
+    if publisher in ("KADOKAWA", "一迅社", HIFUMI_PUB, BUNSHUN_PUB):
         t = re.sub(r"(?<=[^\d\s])(\d{1,3})$", r" \1", t)   # 「物語2」→「物語 2」（一迅社の「…。１４」も。NFKCで半角になっている）
     if _tail_has_volume(t):
         return t
