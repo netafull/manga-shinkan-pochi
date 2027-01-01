@@ -1372,6 +1372,175 @@ def parse_jn_list(page_html: str, min_date=None):
     return out
 
 
+# ---------- 一二三書房 ----------
+# 刊行予定表 /release-list/ の1ページだけ（今月・来月の予定作品。小説レーベルも混ざる）。
+# レーベル名に「コミックス」を含む本だけ載せる（ノヴァコミックス・ラヴァーレコミックス・ポルカコミックス等。
+# サーガフォレスト・メルティアブックス・ブレイブ文庫は小説なので読まない。ひふコミ・その他は未確認のため載せない）。
+# 一覧に題名（巻数つき）・著者（役割つき）・レーベル・発売日・ISBNが全部あるので詳細ページは取らない（定価は読まない）。
+# 発売日欄に「（電子版先行販売 YYYY/MM/DD）」が付くことがある。紙の発売日は先頭の日付を採る。
+# ISBNが無い本（電子書籍のみ）は載せない。robots.txt は /wp-admin/ のみ禁止。利用規約ページは見つからず未確認（2027-01-01確認）。
+# 書誌事実＋出典リンクだけを保存し、表紙・紹介文・価格は読まない・保存しない。
+HIFUMI_BASE = "https://hifumi.co.jp"
+HIFUMI_PUB = "一二三書房"
+HIFUMI_URL = f"{HIFUMI_BASE}/release-list/"
+
+
+def parse_hifumi_list(page_html: str):
+    """一二三書房の刊行予定表 → レコード（レーベルに「コミックス」を含む本だけ）。
+    構造が違うとき（予定作品の見出しが無い）は ValueError。コミックスが無ければ空リスト。"""
+    if "予定作品" not in (page_html or "") or 'class="col-md-list"' not in page_html:
+        raise ValueError("刊行予定表が見つからない")
+    out, seen = [], set()
+    for blk in re.split(r'<div class="col-md-list">', page_html)[1:]:
+        lm = re.search(r'<span class="label-badge[^"]*">(.*?)</span>', blk, re.S)
+        label = _flat(lm.group(1)) if lm else ""
+        if "コミックス" not in label:
+            continue
+        tm = re.search(r'<h3 class="book-title-mini">(.*?)</h3>', blk, re.S)
+        rows = {}
+        for lab, val in re.findall(r'<span class="biblio-label">(.*?)</span>：([^<]*)</p>', blk, re.S):
+            rows.setdefault(_flat(lab), _flat(val))
+        isbn = rows.get("ISBN", "").replace("-", "")
+        rd = _jp_date(rows.get("発売日", ""))   # 先頭が紙の発売日（電子版先行の注記は後ろ）
+        title = _flat(tm.group(1)) if tm else ""
+        if not title or not rd or not isbnlib.valid_isbn13(isbn) or isbn in seen:
+            continue
+        seen.add(isbn)
+        names = []
+        for role, name in re.findall(r'<p class="author-item"><span class="role-label">(.*?)</span>([^<]*)</p>', blk, re.S):
+            n = _flat(name)
+            if n and n not in names:
+                names.append(n)
+        out.append({
+            "isbn13": isbn, "title_raw": title, "author": " / ".join(names), "publisher": HIFUMI_PUB,
+            "label": re.sub(r"\s+", " ", unicodedata.normalize("NFKC", label)).strip(),
+            "release_date": rd, "source_url": f"{HIFUMI_BASE}/lineup/{isbn}/",
+        })
+    return out
+
+
+# ---------- 文藝春秋 ----------
+# コミック専用一覧3本（今月の新刊 /list/comic/latest・発売前 /list/comic/soon・前月分 /list/comic/monthly）を各1回。
+# 一覧に題名・著者・発売日があり、詳細リンクURLにISBN-13が含まれるので詳細ページは取らない
+# （詳細ページには発売日の記載が無く、発売日の正本は一覧側。価格・紹介文は読まない）。
+# ジャンルは「コミック・コミックエッセイ」でエッセイも混ざるが、公式のコミック一覧としてそのまま載せる。label なし。
+# robots.txt は対象パス可。専用の利用規約は見つからず未確認（2027-01-01確認。関連文書にスクレイピング名指し禁止なし）。
+# 書誌事実＋出典リンクだけを保存する。
+BUNSHUN_BASE = "https://books.bunshun.jp"
+BUNSHUN_PUB = "文藝春秋"
+BUNSHUN_URLS = [f"{BUNSHUN_BASE}/list/comic/latest", f"{BUNSHUN_BASE}/list/comic/soon", f"{BUNSHUN_BASE}/list/comic/monthly"]
+
+
+def parse_bunshun_list(page_html: str):
+    """文藝春秋のコミック一覧1ページ → レコード。構造が違うとき（一覧の項目が無い）は ValueError。本が無ければ空リスト。"""
+    if 'class="books-list-text__item"' not in (page_html or ""):
+        raise ValueError("コミック一覧が見つからない")
+    out, seen = [], set()
+    for blk in re.split(r'<div class="books-list-text__item">', page_html)[1:]:
+        am = re.search(r'<a href="/ud/book/num/(\d{13})"', blk)
+        tm = re.search(r'<h4 class="books-list-text__title[^"]*">(.*?)</h4>', blk, re.S)
+        dm = re.search(r'<span class="books-list-text__date">(.*?)</span>', blk, re.S)
+        if not am or not tm or not dm:
+            continue
+        isbn = am.group(1)
+        title = _flat(tm.group(1))
+        rd = _jp_date(_flat(dm.group(1)))
+        if not title or not rd or not isbnlib.valid_isbn13(isbn) or isbn in seen:
+            continue
+        seen.add(isbn)
+        au = re.search(r'<div class="books-list-text__author">(.*?)</div>', blk, re.S)
+        out.append({
+            "isbn13": isbn, "title_raw": title, "author": _flat(au.group(1)) if au else "",
+            "publisher": BUNSHUN_PUB, "label": None,
+            "release_date": rd, "source_url": f"{BUNSHUN_BASE}/ud/book/num/{isbn}",
+        })
+    return out
+
+
+# ---------- マイクロマガジン社 ----------
+# コミック検索一覧 /search/?search_genre=4… の1ページ目だけ（全665件・30件/ページ。発売日の新しい順に概ね並ぶが厳密ではない）。
+# 一覧に題名・著者・レーベルはあるが発売日・ISBNは無いので、前回までに載せていない本だけ詳細ページ /book/?book_no=N を
+# 1回あたり最大 MAX_MICRO_DETAILS 件（build_backbone。一覧の順）取り、発売日・ISBN・レーベル・著者を読む
+# （価格・表紙・紹介文は読まない・保存しない）。載せた本は前回の記録を引き継ぐ追加専用（一覧1ページで月の途中で切れるため。
+# そのぶん発売日の変更は反映されない）。発売日が仮の日付（2030年など今日から1年超先）の本は載せず、次回また試す。
+# レーベル公式（release.comicride.jp）は robots.txt 取得時に403だったため触らない。出版社公式1ドメインに閉じる。
+# robots.txt は /wp-admin/ のみ禁止で対象パス可。利用規約ページは見つからず未確認（2027-01-01確認）。
+# 書誌事実＋出典リンクだけを保存する。
+MICRO_BASE = "https://micromagazine.co.jp"
+MICRO_PUB = "マイクロマガジン社"
+MICRO_LIST_URL = f"{MICRO_BASE}/search/?search_genre=4&search_label=&search_series=&search_freeword="
+
+
+def micro_book_id(url):
+    """出典URL（https://micromagazine.co.jp/book/?book_no=2295）→ '2295'。違えば None。"""
+    m = re.search(r"micromagazine\.co\.jp/book/\?book_no=(\d+)", url or "")
+    return m.group(1) if m else None
+
+
+def micro_book_url(book_id):
+    return f"{MICRO_BASE}/book/?book_no={book_id}"
+
+
+def parse_micro_list(page_html: str):
+    """マイクロマガジン社のコミック一覧1ページ → [{"micro_id","title"}]（一覧の順・重複は最初の1件）。
+    構造が違うとき（商品一覧 thumb-list が無い）は ValueError。本が無ければ空リスト。"""
+    if 'class="thumb-list' not in (page_html or ""):
+        raise ValueError("コミック一覧が見つからない")
+    out, seen = [], set()
+    for blk in re.split(r'<div class="thumb">', page_html)[1:]:
+        tm = re.search(r'<div class="tn-title"><span><a href="https://micromagazine\.co\.jp/book/\?book_no=(\d+)">(.*?)</a>', blk, re.S)
+        if not tm or tm.group(1) in seen:
+            continue
+        seen.add(tm.group(1))
+        out.append({"micro_id": tm.group(1), "title": _flat(tm.group(2))})
+    return out
+
+
+def parse_micro_detail(page_html: str):
+    """マイクロマガジン社の詳細ページ → {"title","author","label","isbn13","release_date"}。
+    題名・著者・レーベルと書誌表（発売日・ISBN）だけを読む。題名が無い（構造が違う）ときは ValueError。"""
+    hm = re.search(r'<h2 class="-title">(.*?)</h2>', page_html or "", re.S)
+    if not hm:
+        raise ValueError("題名が見つからない")
+    rows = {}
+    for dt, dd in re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", page_html, re.S):
+        rows.setdefault(_flat(dt), dd)
+    isbn = _flat(rows.get("ISBN")).replace("-", "")
+    names = []
+    am = re.search(r'<p class="-author">(.*?)</p>', page_html, re.S)
+    for a in re.findall(r"<a [^>]*>(.*?)</a>", am.group(1) if am else "", re.S):
+        n = _flat(a)
+        if n and n not in names:
+            names.append(n)
+    lm = re.search(r'<div class="d-label">.*?<h3><span>(.*?)</span></h3>', page_html, re.S)
+    return {
+        "title": _flat(hm.group(1)), "author": " / ".join(names),
+        "label": _flat(lm.group(1)) if lm else None,
+        "isbn13": isbn if isbnlib.valid_isbn13(isbn) else None,
+        "release_date": _jp_date(_flat(rows.get("発売日"))),
+    }
+
+
+def micro_is_comic(d, today_iso=None):
+    """詳細の内容が紙のコミックスとして載せられるか。ISBN・発売日・題名があり、発売日が仮の日付（今日から1年超先）でないこと。"""
+    if not (d.get("title") and d.get("isbn13") and d.get("release_date")):
+        return False
+    if today_iso:
+        limit = (datetime.date.fromisoformat(today_iso) + datetime.timedelta(days=366)).isoformat()
+        if d["release_date"] > limit:
+            return False
+    return True
+
+
+def micro_record(book_id, d):
+    """詳細の解析結果 → build_backbone の処理前レコード。"""
+    return {
+        "isbn13": d["isbn13"], "title_raw": d["title"], "author": d["author"], "publisher": MICRO_PUB,
+        "label": re.sub(r"\s+", " ", unicodedata.normalize("NFKC", d["label"])).strip() if d.get("label") else None,
+        "release_date": d["release_date"], "source_url": micro_book_url(book_id),
+    }
+
+
 # ---------- 巻数表記の整形（volume_hint） ----------
 _LABEL_WORDS = r"KC|コミックス|コミック|COMICS|Comics|文庫|デラックス|リミックス|キャラクターズ|講談社|集英社"
 LABEL_RE = re.compile(r"\s*[(（]([^()（）]*(?:" + _LABEL_WORDS + r")[^()（）]*)[)）]\s*$")

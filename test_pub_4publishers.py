@@ -453,7 +453,7 @@ class BuildSiteTest(unittest.TestCase):
             self.assertEqual(build.PUBLISHERS[slug][0], name)
             self.assertEqual(build.PUB_SLUG[name], slug)
             self.assertIn(name, build.DESCRIPTION)
-        self.assertIn("22社", build.SOURCE_NOTE)
+        self.assertIn("25社", build.SOURCE_NOTE)
 
     def test_books_appear_in_build(self):
         recs = [build_backbone._process(b) for b in (
@@ -476,7 +476,7 @@ class BuildSiteTest(unittest.TestCase):
             self.assertIn("欠けた月のメルセデス", (docs / "publisher/tobooks/index.html").read_text(encoding="utf-8"))
             self.assertIn("異世界でテイムした", (docs / "publisher/jitsugyo/index.html").read_text(encoding="utf-8"))
             self.assertIn("https://www.j-n.co.jp/books/genrelist/lgenre2/", (docs / "publisher/jitsugyo/index.html").read_text(encoding="utf-8"))
-            self.assertIn("22社", (docs / "month/2027-01/index.html").read_text(encoding="utf-8"))
+            self.assertIn("25社", (docs / "month/2027-01/index.html").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

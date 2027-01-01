@@ -22,10 +22,12 @@ LOG = ROOT / "logs" / "publisher_requests.jsonl"
 MIN_GAP = 3.0
 HOST_GAP = {"www.shogakukan.co.jp": 10.0,   # Crawl-delay に合わせる
             "www.kadokawa.co.jp": 20.0,    # robots.txt の Crawl-delay: 20
-            # 2026-12-27 追加の4社は同じホストへ8秒以上あける（オーナー承認時の条件）
-            "tobooks.jp": 8.0, "www.leed.co.jp": 8.0, "www.nihonbungeisha.co.jp": 8.0, "www.j-n.co.jp": 8.0}
-# 403/429 を返したら、その実行のあいだは二度とアクセスしないホスト（2026-12-27 追加の4社だけ。既存の社の挙動は変えない）
-STOP_ON_BLOCK_HOSTS = {"tobooks.jp", "www.leed.co.jp", "www.nihonbungeisha.co.jp", "www.j-n.co.jp"}
+            # 2026-12-27 追加の4社と2027-01-01 追加の3社は同じホストへ8秒以上あける（オーナー承認時の条件）
+            "tobooks.jp": 8.0, "www.leed.co.jp": 8.0, "www.nihonbungeisha.co.jp": 8.0, "www.j-n.co.jp": 8.0,
+            "hifumi.co.jp": 8.0, "books.bunshun.jp": 8.0, "micromagazine.co.jp": 8.0}
+# 403/429 を返したら、その実行のあいだは二度とアクセスしないホスト（2026-12-27 追加の4社と2027-01-01 追加の3社だけ。既存の社の挙動は変えない）
+STOP_ON_BLOCK_HOSTS = {"tobooks.jp", "www.leed.co.jp", "www.nihonbungeisha.co.jp", "www.j-n.co.jp",
+                       "hifumi.co.jp", "books.bunshun.jp", "micromagazine.co.jp"}
 _blocked = {}   # host -> status
 _last = {"any": 0.0}
 _last_host = {}
