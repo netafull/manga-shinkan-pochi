@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""出版社19社(小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・マッグガーデン・新潮社・アース・スター エンターテイメント・幻冬舎コミックス・オーバーラップ・TOブックス・リイド社・日本文芸社・実業之日本社)の発売予定から data/books.json を更新する。
+"""出版社22社(小学館・秋田書店・白泉社・KADOKAWA・双葉社・竹書房・少年画報社・スクウェア・エニックス・芳文社・一迅社・マッグガーデン・新潮社・アース・スター エンターテイメント・幻冬舎コミックス・オーバーラップ・TOブックス・リイド社・日本文芸社・実業之日本社・一二三書房・文藝春秋・マイクロマガジン社)の発売予定から data/books.json を更新する。
 
   python3 scripts/build_backbone.py            # キャッシュのみ使う（ネットワークなし）
   python3 scripts/build_backbone.py --fetch    # 一覧ページを各1回取得して更新
@@ -40,6 +40,11 @@
   詳細ページを1回あたり最大5件(発売日が近い順)取る。前回までに載せた本は詳細を取り直さず、発売日はカレンダーに合わせる。詳細が未取得の本は載せず次回また試す。
 / 実業之日本社 コミックスのジャンル別一覧のうち青年コミック・少女コミックの2つ(新しい順・10件/ページ。今月の月初より前が出るまで、各最大2ページ)。
   コミックエッセイ・その他のコミック・書籍扱いコミックス・BL・セクシー系は読まない。ISBN・発売日が一覧にあるので詳細ページは取らない。1ページでも失敗したら全体を前回データのまま。
+/ 一二三書房 刊行予定表 /release-list/ を1回だけ(今月・来月の予定作品)。レーベルに「コミックス」を含む本だけ。
+  一覧に題名・著者・レーベル・発売日・ISBNが全部あるので詳細ページは取らない。電子版先行の注記があっても紙の発売日を採る。
+/ 文藝春秋 コミック一覧3本(今月の新刊・発売前・前月分)を各1回。一覧に題名・著者・発売日がありISBNは詳細リンクURLにあるので詳細ページは取らない。label なし。
+/ マイクロマガジン社 コミック検索一覧の1ページ目だけ(30件)。発売日・ISBNは詳細ページにだけあるので、
+  前回までに載せていない本だけ詳細ページを1回あたり最大10件取る。載せた本は引き継ぐ追加専用。発売日が仮の日付(1年超先)の本は載せず次回また試す。
 
 失敗に強くする:
 - ページ単位（出版社×ページ）で成功・失敗を判定する。取得失敗・パース例外・0件は「失敗」。
@@ -66,6 +71,7 @@ MAX_ICHI_DETAILS = 30
 MAX_GEN_DETAILS = 10
 MAX_OVL_DETAILS = 10
 MAX_NBS_DETAILS = 5   # 日本文芸社はAI・SEO系ボットを全面拒否する方針がはっきりしているので、ほかの社より少なくする
+MAX_MICRO_DETAILS = 10
 SQEX_PUB = "スクウェア・エニックス"
 SQEX_DETAIL = "https://magazine.jp.square-enix.com/top/comics/detail/{}/"   # 新刊一覧の詳細URL(末尾がISBN-13)
 MAX_TAKE_PAGES = 3
@@ -80,6 +86,9 @@ TOB_PUB = pp.TOB_PUB
 LEED_PUB = pp.LEED_PUB
 NBS_PUB = pp.NBS_PUB
 JN_PUB = pp.JN_PUB
+HIFUMI_PUB = pp.HIFUMI_PUB
+BUNSHUN_PUB = pp.BUNSHUN_PUB
+MICRO_PUB = pp.MICRO_PUB
 BOOKS = ROOT / "data" / "books.json"
 ICHI_FORMATS = ROOT / "data" / "ichijinsha_formats.json"   # 更新スクリプトが書く状態。手で編集しない
 
@@ -198,7 +207,7 @@ def run(today, prev_books, net=True, use_cache=False, log=print, ichi_formats=No
     戻り値: (books, report)。report は {出版社: {"ok":bool,"new":n,"kept":n}} と warnings のリスト。"""
     today_iso = today.isoformat()
     warnings = []
-    units = {"小学館": [], "秋田書店": [], "白泉社": [], "KADOKAWA": [], "双葉社": [], "竹書房": [], "少年画報社": [], SQEX_PUB: [], HOUBUN_PUB: [], ICHI_PUB: [], MAG_PUB: [], SHINCHO_PUB: [], ES_PUB: [], GEN_PUB: [], OVL_PUB: [], TOB_PUB: [], LEED_PUB: [], NBS_PUB: [], JN_PUB: []}  # 出版社 -> ページ結果のリスト(None=失敗)
+    units = {"小学館": [], "秋田書店": [], "白泉社": [], "KADOKAWA": [], "双葉社": [], "竹書房": [], "少年画報社": [], SQEX_PUB: [], HOUBUN_PUB: [], ICHI_PUB: [], MAG_PUB: [], SHINCHO_PUB: [], ES_PUB: [], GEN_PUB: [], OVL_PUB: [], TOB_PUB: [], LEED_PUB: [], NBS_PUB: [], JN_PUB: [], HIFUMI_PUB: [], BUNSHUN_PUB: [], MICRO_PUB: []}  # 出版社 -> ページ結果のリスト(None=失敗)
 
     def page(pub, url, parser, **kw):
         try:
@@ -442,6 +451,41 @@ def run(today, prev_books, net=True, use_cache=False, log=print, ichi_formats=No
             break
         jn += got
     units[JN_PUB].append(jn if jn_ok and jn else None)
+    # 一二三書房: 刊行予定表1ページだけ。一覧に全項目があるので詳細ページは取らない
+    units[HIFUMI_PUB].append(page(HIFUMI_PUB, pp.HIFUMI_URL, pp.parse_hifumi_list))
+    # 文藝春秋: コミック一覧3本（今月・発売前・前月分）。一覧に全項目があるので詳細ページは取らない
+    for url in pp.BUNSHUN_URLS:
+        units[BUNSHUN_PUB].append(page(BUNSHUN_PUB, url, pp.parse_bunshun_list))
+    # マイクロマガジン社: 一覧1ページ目のうち前回までに載せていない本だけ詳細ページを取る(最大 MAX_MICRO_DETAILS 件・一覧の順)。
+    # 幻冬舎コミックス・オーバーラップと同じ追加専用。発売日が仮の日付の本・ISBNが読めない本は載せず次回また試す。
+    n_micro = 0
+    micro_items = page(MICRO_PUB, pp.MICRO_LIST_URL, pp.parse_micro_list)
+    if micro_items:
+        micro_prev = [o for o in prev_books if o["publisher"] == MICRO_PUB]
+        micro_known = {pp.micro_book_id(o.get("source_url")) for o in micro_prev} - {None}
+        micro_recs = [{"isbn13": o["isbn13"], "title_raw": o["title"], "author": o["author"], "publisher": MICRO_PUB, "label": o["label"],
+                       "release_date": o["release_date"], "source_url": o["source_url"]} for o in micro_prev if o.get("isbn13")]
+        for it in [x for x in micro_items if x["micro_id"] not in micro_known][:MAX_MICRO_DETAILS]:
+            url = pp.micro_book_url(it["micro_id"])
+            try:
+                h = pubfetch.fetch(url, net, use_cache=use_cache)
+            except Exception:
+                h = None
+            if not h:
+                continue
+            n_micro += 1
+            try:
+                d = pp.parse_micro_detail(h)
+            except Exception as e:   # レイアウト変更。その本は載せず次回また試す
+                warnings.append(f"{MICRO_PUB}: {url} の解析に失敗 ({type(e).__name__})")
+                continue
+            if pp.micro_is_comic(d, today_iso):
+                micro_recs.append(pp.micro_record(it["micro_id"], d))
+            else:
+                warnings.append(f"{MICRO_PUB}: {url} はISBN・発売日が読めないか発売日が仮の日付のため載せません（{d['title']}）")
+        units[MICRO_PUB].append(micro_recs or None)
+    else:
+        units[MICRO_PUB].append(None)
     for code in sorted({b["label_code"] for b in houbun if b["label"] is None}):
         n = sum(1 for b in houbun if b["label_code"] == code and b["label"] is None)
         warnings.append(f"{HOUBUN_PUB}: 未知のレーベルコード「{code}」({n}件)。レーベルなしで載せます")
@@ -674,7 +718,7 @@ def run(today, prev_books, net=True, use_cache=False, log=print, ichi_formats=No
     out.sort(key=lambda x: (x["release_date"], x["publisher"], x["title"]))
     for w in warnings:
         log("WARNING: " + w)
-    return out, {"publishers": report, "warnings": warnings, "haku_details": n_detail, "take_details": n_take, "sgh_details": n_sgh, "sqex_isbns": n_sqex, "houbun_details": n_houbun, "ichi_details": n_ichi, "gen_details": n_gen, "ovl_details": n_ovl, "nbs_details": n_nbs}
+    return out, {"publishers": report, "warnings": warnings, "haku_details": n_detail, "take_details": n_take, "sgh_details": n_sgh, "sqex_isbns": n_sqex, "houbun_details": n_houbun, "ichi_details": n_ichi, "gen_details": n_gen, "ovl_details": n_ovl, "nbs_details": n_nbs, "micro_details": n_micro}
 
 
 def main():
@@ -687,7 +731,7 @@ def main():
     books, rep = run(common.today(), prev, net=args.fetch, use_cache=not args.fetch, ichi_formats=fmts)
     common.dump_records(BOOKS, books)
     dump_ichi_formats(ICHI_FORMATS, fmts)
-    print(f"books={len(books)}", rep["publishers"], f"haku_details={rep['haku_details']} take_details={rep['take_details']} sgh_details={rep['sgh_details']} sqex_isbns={rep['sqex_isbns']} houbun_details={rep['houbun_details']} ichi_details={rep['ichi_details']} gen_details={rep['gen_details']} ovl_details={rep['ovl_details']} nbs_details={rep['nbs_details']}")
+    print(f"books={len(books)}", rep["publishers"], f"haku_details={rep['haku_details']} take_details={rep['take_details']} sgh_details={rep['sgh_details']} sqex_isbns={rep['sqex_isbns']} houbun_details={rep['houbun_details']} ichi_details={rep['ichi_details']} gen_details={rep['gen_details']} ovl_details={rep['ovl_details']} nbs_details={rep['nbs_details']} micro_details={rep['micro_details']}")
 
 
 if __name__ == "__main__":

@@ -275,7 +275,7 @@ class OverlapBuildSiteTest(unittest.TestCase):
         self.assertEqual(build.PUBLISHERS["overlap"][1], "https://over-lap.co.jp/Form/Product/ProductList.aspx?cat=COM")
         self.assertEqual(build.PUB_SLUG[PUB], "overlap")
         self.assertIn(PUB, build.DESCRIPTION)
-        self.assertIn("22社", build.SOURCE_NOTE)
+        self.assertIn("25社", build.SOURCE_NOTE)
 
     def test_book_appears_in_build(self):
         rec = build_backbone._process(pp.ovl_record(pp.parse_overlap_detail(fx("detail_9784824019462_gardo_tokusou.html"))))
@@ -295,7 +295,7 @@ class OverlapBuildSiteTest(unittest.TestCase):
             self.assertIn("https://over-lap.co.jp/Form/Product/ProductList.aspx?cat=COM", h)
             self.assertIn("オーバーラップ", (docs / "index.html").read_text(encoding="utf-8"))
             self.assertIn("お気楽領主の楽しい領地防衛", (docs / "date/2026-11-20/index.html").read_text(encoding="utf-8"))
-            self.assertIn("22社", (docs / "month/2026-11/index.html").read_text(encoding="utf-8"))
+            self.assertIn("25社", (docs / "month/2026-11/index.html").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
